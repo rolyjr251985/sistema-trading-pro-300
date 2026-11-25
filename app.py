@@ -19,13 +19,6 @@ st.set_page_config(
 st.markdown("""
 <style>
     .main { background-color: #0e1117; }
-    .metric-card {
-        background-color: #1e2130;
-        padding: 15px;
-        border-radius: 10px;
-        border-left: 4px solid #00f2fe;
-        margin-bottom: 10px;
-    }
     .stButton>button {
         width: 100%;
         border-radius: 6px;
@@ -35,109 +28,583 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # =========================================================================
-# DICCIONARIO DE ACTIVOS (300 INSTRUMENTOS)
+# UNIVERSO DE ACTIVOS: TOP 10 CRIPTO + 300 ACTIVOS DE BOLSA EE. UU.
 # =========================================================================
-diccionario_activos = {
-    # Criptomonedas
-    "BTC-USD": "Bitcoin", "ETH-USD": "Ethereum", "SOL-USD": "Solana",
-    "BNB-USD": "Binance Coin", "XRP-USD": "Ripple", "ADA-USD": "Cardano",
-    "DOGE-USD": "Dogecoin", "TRX-USD": "TRON", "DOT-USD": "Polkadot",
-    "LINK-USD": "Chainlink", "MATIC-USD": "Polygon", "SHIB-USD": "Shiba Inu",
-    "LTC-USD": "Litecoin", "BCH-USD": "Bitcoin Cash", "UNI7083-USD": "Uniswap",
-    "ATOM-USD": "Cosmos", "XLM-USD": "Stellar", "ETC-USD": "Ethereum Classic",
-    "FIL-USD": "Filecoin", "HBAR-USD": "Hedera", "APT21794-USD": "Aptos",
-    "ARB11841-USD": "Arbitrum", "OP-USD": "Optimism", "NEAR-USD": "NEAR Protocol",
-    "INJ-USD": "Injective", "AAVE-USD": "Aave", "ALGO-USD": "Algorand",
-    "VET-USD": "VeChain", "ICP-USD": "Internet Computer", "GRT6719-USD": "The Graph",
-    "SAND-USD": "The Sandbox", "MANA-USD": "Decentraland", "AXS-USD": "Axie Infinity",
-    "THETA-USD": "Theta Network", "EGLD-USD": "MultiversX", "XTZ-USD": "Tezos",
-    "EOS-USD": "EOS", "SNX-USD": "Synthetix", "MKR-USD": "Maker",
-    "CRV-USD": "Curve DAO", "LDO-USD": "Lido DAO", "RUNE-USD": "THORChain",
-    "FTM-USD": "Fantom", "KAVA-USD": "Kava", "ZEC-USD": "Zcash",
-    "DASH-USD": "Dash", "NEO-USD": "Neo", "IOTA-USD": "IOTA", "QNT-USD": "Quant",
-
-    # Acciones Tecnológicas y Mega Caps
-    "AAPL": "Apple Inc.", "MSFT": "Microsoft Corp.", "NVDA": "NVIDIA Corp.",
-    "GOOGL": "Alphabet Inc. (A)", "AMZN": "Amazon.com Inc.", "META": "Meta Platforms",
-    "TSLA": "Tesla Inc.", "BRK-B": "Berkshire Hathaway", "TSM": "Taiwan Semiconductor",
-    "AVGO": "Broadcom Inc.", "ORCL": "Oracle Corp.", "ADBE": "Adobe Inc.",
-    "CRM": "Salesforce Inc.", "AMD": "Advanced Micro Devices", "INTC": "Intel Corp.",
-    "QCOM": "Qualcomm Inc.", "TXN": "Texas Instruments", "AMAT": "Applied Materials",
-    "MU": "Micron Technology", "LRCX": "Lam Research", "KLAC": "KLA Corp.",
-    "ASML": "ASML Holding", "ARM": "Arm Holdings", "SMCI": "Super Micro Computer",
-    "PLTR": "Palantir Technologies", "SNOW": "Snowflake Inc.", "NET": "Cloudflare",
-    "CRWD": "CrowdStrike", "PANW": "Palo Alto Networks", "FTNT": "Fortinet",
-    "ZS": "Zscaler", "DDOG": "Datadog", "MDB": "MongoDB", "SHOP": "Shopify",
-    "SQ": "Block Inc.", "PYPL": "PayPal Holdings", "COIN": "Coinbase Global",
-    "HOOD": "Robinhood Markets", "UBER": "Uber Technologies", "ABNB": "Airbnb Inc.",
-    "NFLX": "Netflix Inc.", "SPOT": "Spotify Technology", "DIS": "Walt Disney Co.",
-    "RBLX": "Roblox Corp.", "EA": "Electronic Arts", "TTWO": "Take-Two Interactive",
-    "SONY": "Sony Group", "BABA": "Alibaba Group", "JD": "JD.com", "PDD": "PDD Holdings",
-
-    # Finanzas y Banca
-    "JPM": "JPMorgan Chase", "BAC": "Bank of America", "WFC": "Wells Fargo",
-    "C": "Citigroup Inc.", "GS": "Goldman Sachs", "MS": "Morgan Stanley",
-    "BLK": "BlackRock Inc.", "SCHW": "Charles Schwab", "AXP": "American Express",
-    "V": "Visa Inc.", "MA": "Mastercard Inc.", "COF": "Capital One",
-    "USB": "U.S. Bancorp", "PNC": "PNC Financial", "TFC": "Truist Financial",
-    "BK": "BNY Mellon", "STT": "State Street", "AIG": "American Intl Group",
-    "MET": "MetLife Inc.", "PRU": "Prudential Financial", "ALL": "Allstate Corp.",
-    "CB": "Chubb Limited", "PGR": "Progressive Corp.", "TRV": "Travelers Companies",
-    "MMC": "Marsh & McLennan", "AON": "Aon plc", "ICE": "Intercontinental Exchange",
-    "CME": "CME Group", "NDAQ": "Nasdaq Inc.", "SPGI": "S&P Global",
-
-    # Salud y Farmacéuticas
-    "LLY": "Eli Lilly and Co.", "UNH": "UnitedHealth Group", "JNJ": "Johnson & Johnson",
-    "ABBV": "AbbVie Inc.", "MRK": "Merck & Co.", "PFE": "Pfizer Inc.",
-    "TMO": "Thermo Fisher", "ABT": "Abbott Laboratories", "DHR": "Danaher Corp.",
-    "BMY": "Bristol-Myers Squibb", "AMGN": "Amgen Inc.", "GILD": "Gilead Sciences",
-    "VRTX": "Vertex Pharma", "REGN": "Regeneron Pharma", "ISRG": "Intuitive Surgical",
-    "SYK": "Stryker Corp.", "BSX": "Boston Scientific", "MDT": "Medtronic plc",
-    "ELV": "Elevance Health", "CI": "The Cigna Group", "CVS": "CVS Health",
-    "HUM": "Humana Inc.", "ZTS": "Zoetis Inc.", "BDX": "Becton Dickinson",
-    "MRNA": "Moderna Inc.", "BNTX": "BioNTech SE", "NVO": "Novo Nordisk",
-    "AZN": "AstraZeneca", "NVS": "Novartis AG", "GSK": "GSK plc",
-
-    # Consumo Masivo y Discrecional
-    "WMT": "Walmart Inc.", "COST": "Costco Wholesale", "HD": "Home Depot",
-    "LOW": "Lowe's Companies", "TGT": "Target Corp.", "PG": "Procter & Gamble",
-    "KO": "Coca-Cola Co.", "PEP": "PepsiCo Inc.", "MCD": "McDonald's Corp.",
-    "SBUX": "Starbucks Corp.", "NKE": "NIKE Inc.", "LULU": "Lululemon Athletica",
-    "TJX": "TJX Companies", "ROST": "Ross Stores", "DG": "Dollar General",
-    "DLTR": "Dollar Tree", "PM": "Philip Morris", "MO": "Altria Group",
-    "MDLZ": "Mondelez Intl", "KHC": "Kraft Heinz", "GIS": "General Mills",
-    "K": "Kellanova", "CL": "Colgate-Palmolive", "EL": "Estee Lauder",
-    "F": "Ford Motor Co.", "GM": "General Motors", "TM": "Toyota Motor",
-    "RIVN": "Rivian Automotive", "LCID": "Lucid Group", "NIO": "NIO Inc.",
-
-    # Energía, Industria y Materiales
-    "XOM": "Exxon Mobil", "CVX": "Chevron Corp.", "COP": "ConocoPhillips",
-    "SLB": "Schlumberger", "EOG": "EOG Resources", "MPC": "Marathon Petroleum",
-    "PSX": "Phillips 66", "VLO": "Valero Energy", "OXY": "Occidental Petroleum",
-    "HAL": "Halliburton Co.", "BKR": "Baker Hughes", "CAT": "Caterpillar Inc.",
-    "DE": "Deere & Company", "BA": "Boeing Company", "LMT": "Lockheed Martin",
-    "RTX": "RTX Corp.", "NOC": "Northrop Grumman", "GD": "General Dynamics",
-    "GE": "GE Aerospace", "HON": "Honeywell Intl", "UNP": "Union Pacific",
-    "UPS": "United Parcel Service", "FDX": "FedEx Corp.", "MMM": "3M Company",
-    "LIN": "Linde plc", "APD": "Air Products", "SHW": "Sherwin-Williams",
-    "FCX": "Freeport-McMoRan", "NEM": "Newmont Corp.", "SCCO": "Southern Copper",
-
-    # ETFs, Índices, Materias Primas y Forex
-    "SPY": "SPDR S&P 500 ETF", "QQQ": "Invesco QQQ Trust", "IWM": "iShares Russell 2000",
-    "DIA": "SPDR Dow Jones ETF", "EEM": "iShares MSCI Emerging", "EFA": "iShares MSCI EAFE",
-    "GLD": "SPDR Gold Shares", "SLV": "iShares Silver Trust", "TLT": "iShares 20+ Yr Treasury",
-    "HYG": "iShares High Yield Bond", "ARKK": "ARK Innovation ETF", "IBIT": "iShares Bitcoin Trust",
-    "MSTR": "MicroStrategy Inc.", "^GSPC": "S&P 500 Index", "^IXIC": "NASDAQ Composite",
-    "^DJI": "Dow Jones Industrial", "^RUT": "Russell 2000 Index", "^VIX": "CBOE Volatility VIX",
-    "GC=F": "Oro (Futuros)", "SI=F": "Plata (Futuros)", "CL=F": "Petróleo WTI (Futuros)",
-    "BZ=F": "Petróleo Brent", "NG=F": "Gas Natural", "HG=F": "Cobre (Futuros)",
-    "ZC=F": "Maíz (Futuros)", "ZW=F": "Trigo (Futuros)", "ZS=F": "Soja (Futuros)",
-    "EURUSD=X": "EUR/USD", "GBPUSD=X": "GBP/USD", "USDJPY=X": "USD/JPY",
-    "USDCAD=X": "USD/CAD", "AUDUSD=X": "AUD/USD", "USDCHF=X": "USD/CHF",
-    "USDMXN=X": "USD/MXN", "USDBRL=X": "USD/BRL", "DX-Y.NYB": "Índice Dólar (DXY)"
+TOP_10_CRIPTOS = {
+    "BTC-USD": "Bitcoin",
+    "ETH-USD": "Ethereum",
+    "USDT-USD": "Tether",
+    "BNB-USD": "BNB",
+    "SOL-USD": "Solana",
+    "USDC-USD": "USD Coin",
+    "XRP-USD": "XRP",
+    "TON-USD": "Toncoin",
+    "DOGE-USD": "Dogecoin",
+    "ADA-USD": "Cardano",
 }
 
+BOLSA_EEUU_300 = {
+    # ETFs Principales, Índices y Materias Primas Clave
+    "SPY": "SPDR S&P 500 ETF Trust",
+    "QQQ": "Invesco QQQ Trust",
+    "IWM": "iShares Russell 2000 ETF",
+    "DIA": "SPDR Dow Jones Industrial Average ETF",
+    "GLD": "SPDR Gold Shares",
+    "SLV": "iShares Silver Trust",
+    "TLT": "iShares 20+ Year Treasury Bond ETF",
+    "IEF": "iShares 7-10 Year Treasury Bond ETF",
+    "HYG": "iShares iBoxx High Yield Corporate Bond ETF",
+    "LQD": "iShares iBoxx Investment Grade Corporate Bond ETF",
+    "EEM": "iShares MSCI Emerging Markets ETF",
+    "EFA": "iShares MSCI EAFE ETF",
+    "XLF": "Financial Select Sector SPDR Fund",
+    "XLK": "Technology Select Sector SPDR Fund",
+    "XLE": "Energy Select Sector SPDR Fund",
+    "XLV": "Health Care Select Sector SPDR Fund",
+    "XLI": "Industrial Select Sector SPDR Fund",
+    "XLY": "Consumer Discretionary Select Sector SPDR Fund",
+    "XLP": "Consumer Staples Select Sector SPDR Fund",
+    "XLU": "Utilities Select Sector SPDR Fund",
+    "XLB": "Materials Select Sector SPDR Fund",
+    "XLRE": "Real Estate Select Sector SPDR Fund",
+    "XLC": "Communication Services Select Sector SPDR Fund",
+    "SMH": "VanEck Semiconductor ETF",
+    "SOXX": "iShares Semiconductor ETF",
+    "XBI": "SPDR S&P Biotech ETF",
+    "KRE": "SPDR S&P Regional Banking ETF",
+    "GDX": "VanEck Gold Miners ETF",
+    "GDXJ": "VanEck Junior Gold Miners ETF",
+    "USO": "United States Oil Fund",
+    "UNG": "United States Natural Gas Fund",
+    "ARKK": "ARK Innovation ETF",
+    "IBIT": "iShares Bitcoin Trust ETF",
+    "^GSPC": "S&P 500 Index",
+    "^IXIC": "NASDAQ Composite",
+    "^DJI": "Dow Jones Industrial Average",
+    "^RUT": "Russell 2000 Index",
+    "^NDX": "Nasdaq-100 Index",
+    "^VIX": "CBOE Volatility Index",
+    "GC=F": "Gold Futures",
+    "SI=F": "Silver Futures",
+    "CL=F": "Crude Oil WTI Futures",
+    "BZ=F": "Brent Crude Oil Futures",
+    "NG=F": "Natural Gas Futures",
+    "HG=F": "Copper Futures",
+    "PL=F": "Platinum Futures",
+    "PA=F": "Palladium Futures",
+
+    # Mega Caps y Tecnología (NYSE / NASDAQ)
+    "AAPL": "Apple Inc.",
+    "MSFT": "Microsoft Corporation",
+    "NVDA": "NVIDIA Corporation",
+    "GOOGL": "Alphabet Inc. (Class A)",
+    "GOOG": "Alphabet Inc. (Class C)",
+    "AMZN": "Amazon.com Inc.",
+    "META": "Meta Platforms Inc.",
+    "TSLA": "Tesla Inc.",
+    "BRK-B": "Berkshire Hathaway Inc. (Class B)",
+    "BRK-A": "Berkshire Hathaway Inc. (Class A)",
+    "AVGO": "Broadcom Inc.",
+    "TSM": "Taiwan Semiconductor Manufacturing",
+    "ORCL": "Oracle Corporation",
+    "NFLX": "Netflix Inc.",
+    "CRM": "Salesforce Inc.",
+    "ADBE": "Adobe Inc.",
+    "AMD": "Advanced Micro Devices Inc.",
+    "INTC": "Intel Corporation",
+    "QCOM": "Qualcomm Incorporated",
+    "TXN": "Texas Instruments Incorporated",
+    "AMAT": "Applied Materials Inc.",
+    "MU": "Micron Technology Inc.",
+    "LRCX": "Lam Research Corporation",
+    "KLAC": "KLA Corporation",
+    "ASML": "ASML Holding N.V.",
+    "ARM": "Arm Holdings plc",
+    "MRVL": "Marvell Technology Inc.",
+    "SNPS": "Synopsys Inc.",
+    "CDNS": "Cadence Design Systems Inc.",
+    "PLTR": "Palantir Technologies Inc.",
+    "NOW": "ServiceNow Inc.",
+    "INTU": "Intuit Inc.",
+    "PANW": "Palo Alto Networks Inc.",
+    "CRWD": "CrowdStrike Holdings Inc.",
+    "FTNT": "Fortinet Inc.",
+    "SNOW": "Snowflake Inc.",
+    "DDOG": "Datadog Inc.",
+    "NET": "Cloudflare Inc.",
+    "SHOP": "Shopify Inc.",
+    "COIN": "Coinbase Global Inc.",
+    "MSTR": "MicroStrategy Incorporated",
+    "HOOD": "Robinhood Markets Inc.",
+    "UBER": "Uber Technologies Inc.",
+    "ABNB": "Airbnb Inc.",
+    "BKNG": "Booking Holdings Inc.",
+    "SPOT": "Spotify Technology S.A.",
+    "PANW": "Palo Alto Networks Inc.",
+    "CSCO": "Cisco Systems Inc.",
+    "IBM": "International Business Machines",
+    "ACN": "Accenture plc",
+    "ADP": "Automatic Data Processing Inc.",
+    "FI": "Fiserv Inc.",
+    "FIS": "Fidelity National Information Services",
+    "PYPL": "PayPal Holdings Inc.",
+    "SQ": "Block Inc.",
+    "MELI": "MercadoLibre Inc.",
+    "SE": "Sea Limited",
+    "BIDU": "Baidu Inc.",
+    "PDD": "PDD Holdings Inc.",
+    "BABA": "Alibaba Group Holding Ltd.",
+    "JD": "JD.com Inc.",
+
+    # Finanzas, Banca y Seguros
+    "JPM": "JPMorgan Chase & Co.",
+    "BAC": "Bank of America Corporation",
+    "WFC": "Wells Fargo & Company",
+    "C": "Citigroup Inc.",
+    "GS": "Goldman Sachs Group Inc.",
+    "MS": "Morgan Stanley",
+    "BLK": "BlackRock Inc.",
+    "SCHW": "Charles Schwab Corporation",
+    "AXP": "American Express Company",
+    "V": "Visa Inc.",
+    "MA": "Mastercard Incorporated",
+    "COF": "Capital One Financial Corp.",
+    "USB": "U.S. Bancorp",
+    "PNC": "PNC Financial Services Group",
+    "TFC": "Truist Financial Corporation",
+    "BK": "Bank of New York Mellon Corp.",
+    "STT": "State Street Corporation",
+    "SPGI": "S&P Global Inc.",
+    "CME": "CME Group Inc.",
+    "ICE": "Intercontinental Exchange Inc.",
+    "MCO": "Moody's Corporation",
+    "MSCI": "MSCI Inc.",
+    "NDAQ": "Nasdaq Inc.",
+    "BX": "Blackstone Inc.",
+    "KKR": "KKR & Co. Inc.",
+    "APO": "Apollo Global Management Inc.",
+    "ARES": "Ares Management Corporation",
+    "CB": "Chubb Limited",
+    "PGR": "Progressive Corporation",
+    "MMC": "Marsh & McLennan Companies",
+    "AON": "Aon plc",
+    "AJG": "Arthur J. Gallagher & Co.",
+    "MET": "MetLife Inc.",
+    "PRU": "Prudential Financial Inc.",
+    "ALL": "Allstate Corporation",
+    "TRV": "Travelers Companies Inc.",
+    "AIG": "American International Group",
+
+    # Salud y Farmacéuticas
+    "LLY": "Eli Lilly and Company",
+    "UNH": "UnitedHealth Group Incorporated",
+    "JNJ": "Johnson & Johnson",
+    "ABBV": "AbbVie Inc.",
+    "MRK": "Merck & Co. Inc.",
+    "PFE": "Pfizer Inc.",
+    "TMO": "Thermo Fisher Scientific Inc.",
+    "ABT": "Abbott Laboratories",
+    "DHR": "Danaher Corporation",
+    "AMGN": "Amgen Inc.",
+    "GILD": "Gilead Sciences Inc.",
+    "VRTX": "Vertex Pharmaceuticals Inc.",
+    "REGN": "Regeneron Pharmaceuticals Inc.",
+    "ISRG": "Intuitive Surgical Inc.",
+    "SYK": "Stryker Corporation",
+    "BSX": "Boston Scientific Corporation",
+    "MDT": "Medtronic plc",
+    "ELV": "Elevance Health Inc.",
+    "CI": "The Cigna Group",
+    "CVS": "CVS Health Corporation",
+    "HUM": "Humana Inc.",
+    "HCA": "HCA Healthcare Inc.",
+    "MCK": "McKesson Corporation",
+    "COR": "Cencora Inc.",
+    "CAH": "Cardinal Health Inc.",
+    "ZTS": "Zoetis Inc.",
+    "BDX": "Becton, Dickinson and Company",
+    "EW": "Edwards Lifesciences Corp.",
+    "IDXX": "IDEXX Laboratories Inc.",
+    "IQV": "IQVIA Holdings Inc.",
+    "A": "Agilent Technologies Inc.",
+    "MTD": "Mettler-Toledo International",
+    "WAT": "Waters Corporation",
+    "RMD": "ResMed Inc.",
+    "ALGN": "Align Technology Inc.",
+    "DXCM": "DexCom Inc.",
+    "MRNA": "Moderna Inc.",
+    "NVO": "Novo Nordisk A/S",
+    "AZN": "AstraZeneca PLC",
+    "NVS": "Novartis AG",
+    "SNY": "Sanofi",
+    "GSK": "GSK plc",
+    "TAK": "Takeda Pharmaceutical",
+
+    # Consumo Masivo y Discrecional
+    "WMT": "Walmart Inc.",
+    "COST": "Costco Wholesale Corporation",
+    "HD": "Home Depot Inc.",
+    "LOW": "Lowe's Companies Inc.",
+    "TGT": "Target Corporation",
+    "PG": "Procter & Gamble Company",
+    "KO": "Coca-Cola Company",
+    "PEP": "PepsiCo Inc.",
+    "MCD": "McDonald's Corporation",
+    "SBUX": "Starbucks Corporation",
+    "NKE": "NIKE Inc.",
+    "TJX": "TJX Companies Inc.",
+    "ROST": "Ross Stores Inc.",
+    "LULU": "Lululemon Athletica Inc.",
+    "ORLY": "O'Reilly Automotive Inc.",
+    "AZO": "AutoZone Inc.",
+    "CMG": "Chipotle Mexican Grill Inc.",
+    "MAR": "Marriott International Inc.",
+    "HLT": "Hilton Worldwide Holdings Inc.",
+    "DIS": "Walt Disney Company",
+    "CMCSA": "Comcast Corporation",
+    "NFLX": "Netflix Inc.",
+    "PM": "Philip Morris International Inc.",
+    "MO": "Altria Group Inc.",
+    "MDLZ": "Mondelez International Inc.",
+    "KHC": "Kraft Heinz Company",
+    "GIS": "General Mills Inc.",
+    "K": "Kellanova",
+    "CL": "Colgate-Palmolive Company",
+    "KMB": "Kimberly-Clark Corporation",
+    "EL": "Estée Lauder Companies Inc.",
+    "F": "Ford Motor Company",
+    "GM": "General Motors Company",
+    "TM": "Toyota Motor Corporation",
+    "HMC": "Honda Motor Co. Ltd.",
+    "RIVN": "Rivian Automotive Inc.",
+    "LCID": "Lucid Group Inc.",
+    "DLTR": "Dollar Tree Inc.",
+    "DG": "Dollar General Corporation",
+    "BBY": "Best Buy Co. Inc.",
+    "EBAY": "eBay Inc.",
+    "ETSY": "Etsy Inc.",
+
+    # Energía, Industria, Materiales y Servicios Públicos
+    "XOM": "Exxon Mobil Corporation",
+    "CVX": "Chevron Corporation",
+    "COP": "ConocoPhillips",
+    "SLB": "SLB",
+    "EOG": "EOG Resources Inc.",
+    "MPC": "Marathon Petroleum Corporation",
+    "PSX": "Phillips 66",
+    "VLO": "Valero Energy Corporation",
+    "OXY": "Occidental Petroleum Corporation",
+    "HAL": "Halliburton Company",
+    "BKR": "Baker Hughes Company",
+    "KMI": "Kinder Morgan Inc.",
+    "WMB": "Williams Companies Inc.",
+    "OKE": "ONEOK Inc.",
+    "TRGP": "Targa Resources Corp.",
+    "EQT": "EQT Corporation",
+    "DVN": "Devon Energy Corporation",
+    "FANG": "Diamondback Energy Inc.",
+    "GE": "GE Aerospace",
+    "GEV": "GE Vernova Inc.",
+    "CAT": "Caterpillar Inc.",
+    "DE": "Deere & Company",
+    "BA": "Boeing Company",
+    "LMT": "Lockheed Martin Corporation",
+    "RTX": "RTX Corporation",
+    "NOC": "Northrop Grumman Corporation",
+    "GD": "General Dynamics Corporation",
+    "HON": "Honeywell International Inc.",
+    "UNP": "Union Pacific Corporation",
+    "CSX": "CSX Corporation",
+    "NSC": "Norfolk Southern Corporation",
+    "UPS": "United Parcel Service Inc.",
+    "FDX": "FedEx Corporation",
+    "MMM": "3M Company",
+    "ETN": "Eaton Corporation plc",
+    "EMR": "Emerson Electric Co.",
+    "ITW": "Illinois Tool Works Inc.",
+    "PH": "Parker-Hannifin Corporation",
+    "ROK": "Rockwell Automation Inc.",
+    "WM": "Waste Management Inc.",
+    "RSG": "Republic Services Inc.",
+    "LIN": "Linde plc",
+    "APD": "Air Products and Chemicals Inc.",
+    "ECL": "Ecolab Inc.",
+    "SHW": "Sherwin-Williams Company",
+    "FCX": "Freeport-McMoRan Inc.",
+    "NEM": "Newmont Corporation",
+    "SCCO": "Southern Copper Corporation",
+    "NUE": "Nucor Corporation",
+    "STLD": "Steel Dynamics Inc.",
+    "VMC": "Vulcan Materials Company",
+    "MLM": "Martin Marietta Materials Inc.",
+    "DOW": "Dow Inc.",
+    "DD": "DuPont de Nemours Inc.",
+    "CTVA": "Corteva Inc.",
+    "CF": "CF Industries Holdings Inc.",
+    "MOS": "Mosaic Company",
+    "NEE": "NextEra Energy Inc.",
+    "SO": "Southern Company",
+    "DUK": "Duke Energy Corporation",
+    "AEP": "American Electric Power Co.",
+    "SRE": "Sempra",
+    "D": "Dominion Energy Inc.",
+    "PCG": "PG&E Corporation",
+    "EXC": "Exelon Corporation",
+    "XEL": "Xcel Energy Inc.",
+    "ED": "Consolidated Edison Inc.",
+    "WEC": "WEC Energy Group Inc.",
+    "ES": "Eversource Energy",
+    "PEG": "Public Service Enterprise Group",
+    "AWK": "American Water Works Co.",
+    "AMT": "American Tower Corporation",
+    "PLD": "Prologis Inc.",
+    "EQIX": "Equinix Inc.",
+    "CCI": "Crown Castle Inc.",
+    "PSA": "Public Storage",
+    "O": "Realty Income Corporation",
+    "WELL": "Welltower Inc.",
+    "SPG": "Simon Property Group Inc.",
+    "VICI": "VICI Properties Inc.",
+    "DLR": "Digital Realty Trust Inc.",
+    "T": "AT&T Inc.",
+    "VZ": "Verizon Communications Inc.",
+    "TMUS": "T-Mobile US Inc.",
+    "CHTR": "Charter Communications Inc.",
+    "WBD": "Warner Bros. Discovery Inc.",
+    "FOXA": "Fox Corporation",
+    "NWSA": "News Corporation",
+    "DAL": "Delta Air Lines Inc.",
+    "UAL": "United Airlines Holdings Inc.",
+    "AAL": "American Airlines Group Inc.",
+    "LUV": "Southwest Airlines Co.",
+    "CCL": "Carnival Corporation & plc",
+    "RCL": "Royal Caribbean Cruises Ltd.",
+    "NCLH": "Norwegian Cruise Line Holdings",
+    "DASH": "DoorDash Inc.",
+    "LYFT": "Lyft Inc.",
+    "SNAP": "Snap Inc.",
+    "PINS": "Pinterest Inc.",
+    "ROKU": "Roku Inc.",
+    "TWLO": "Twilio Inc.",
+    "OKTA": "Okta Inc.",
+    "ZS": "Zscaler Inc.",
+    "MDB": "MongoDB Inc.",
+    "PATH": "UiPath Inc.",
+    "U": "Unity Software Inc.",
+    "RBLX": "Roblox Corporation",
+    "TTWO": "Take-Two Interactive Software",
+    "EA": "Electronic Arts Inc.",
+    "MTCH": "Match Group Inc.",
+    "BMY": "Bristol-Myers Squibb Company",
+    "VTRS": "Viatris Inc.",
+    "ALNY": "Alnylam Pharmaceuticals Inc.",
+    "BIIB": "Biogen Inc.",
+    "ILMN": "Illumina Inc.",
+    "HOLX": "Hologic Inc.",
+    "ZBH": "Zimmer Biomet Holdings Inc.",
+    "BAX": "Baxter International Inc.",
+    "COO": "Cooper Companies Inc.",
+    "HSIC": "Henry Schein Inc.",
+    "TECH": "Bio-Techne Corporation",
+    "CRL": "Charles River Laboratories",
+    "MOH": "Molina Healthcare Inc.",
+    "CNC": "Centene Corporation",
+    "UHS": "Universal Health Services Inc.",
+    "DVA": "DaVita Inc.",
+    "DGX": "Quest Diagnostics Incorporated",
+    "LH": "Laboratory Corporation of America",
+    "APTV": "Aptiv PLC",
+    "BWA": "BorgWarner Inc.",
+    "LEA": "Lear Corporation",
+    "GRMN": "Garmin Ltd.",
+    "POOL": "Pool Corporation",
+    "DPZ": "Domino's Pizza Inc.",
+    "YUM": "Yum! Brands Inc.",
+    "DRI": "Darden Restaurants Inc.",
+    "WYNN": "Wynn Resorts Limited",
+    "LVS": "Las Vegas Sands Corp.",
+    "MGM": "MGM Resorts International",
+    "CZR": "Caesars Entertainment Inc.",
+    "EXPE": "Expedia Group Inc.",
+    "BKNG": "Booking Holdings Inc.",
+    "TAP": "Molson Coors Beverage Company",
+    "STZ": "Constellation Brands Inc.",
+    "BF-B": "Brown-Forman Corporation",
+    "HSY": "Hershey Company",
+    "MKC": "McCormick & Company Inc.",
+    "SJM": "J. M. Smucker Company",
+    "CPB": "Campbell Soup Company",
+    "CAG": "Conagra Brands Inc.",
+    "HRL": "Hormel Foods Corporation",
+    "TSN": "Tyson Foods Inc.",
+    "ADM": "Archer-Daniels-Midland Company",
+    "BG": "Bunge Global SA",
+    "IP": "International Paper Company",
+    "PKG": "Packaging Corporation of America",
+    "AVY": "Avery Dennison Corporation",
+    "PPG": "PPG Industries Inc.",
+    "RPM": "RPM International Inc.",
+    "SWK": "Stanley Black & Decker Inc.",
+    "MAS": "Masco Corporation",
+    "FBIN": "Fortune Brands Innovations",
+    "SNA": "Snap-on Incorporated",
+    "DOV": "Dover Corporation",
+    "XYL": "Xylem Inc.",
+    "IEX": "IDEX Corporation",
+    "IR": "Ingersoll Rand Inc.",
+    "TXT": "Textron Inc.",
+    "HWM": "Howmet Aerospace Inc.",
+    "AXON": "Axon Enterprise Inc.",
+    "TDG": "TransDigm Group Incorporated",
+    "CARR": "Carrier Global Corporation",
+    "OTIS": "Otis Worldwide Corporation",
+    "JCI": "Johnson Controls International",
+    "TRMB": "Trimble Inc.",
+    "KEYS": "Keysight Technologies Inc.",
+    "TER": "Teradyne Inc.",
+    "MPWR": "Monolithic Power Systems Inc.",
+    "ON": "ON Semiconductor Corporation",
+    "SWKS": "Skyworks Solutions Inc.",
+    "MCHP": "Microchip Technology Inc.",
+    "ADI": "Analog Devices Inc.",
+    "WDC": "Western Digital Corporation",
+    "STX": "Seagate Technology Holdings",
+    "HPQ": "HP Inc.",
+    "HPE": "Hewlett Packard Enterprise Co.",
+    "DELL": "Dell Technologies Inc.",
+    "SMCI": "Super Micro Computer Inc.",
+    "PSTG": "Pure Storage Inc.",
+    "NTAP": "NetApp Inc.",
+    "ANSS": "ANSYS Inc.",
+    "PTC": "PTC Inc.",
+    "FDS": "FactSet Research Systems Inc.",
+    "BR": "Broadridge Financial Solutions",
+    "JKHY": "Jack Henry & Associates Inc.",
+    "PAYX": "Paychex Inc.",
+    "GPN": "Global Payments Inc.",
+    "WU": "Western Union Company",
+    "SYF": "Synchrony Financial",
+    "ALLY": "Ally Financial Inc.",
+    "KEY": "KeyCorp",
+    "FITB": "Fifth Third Bancorp",
+    "HBAN": "Huntington Bancshares Inc.",
+    "RF": "Regions Financial Corporation",
+    "CFG": "Citizens Financial Group Inc.",
+    "MTB": "M&T Bank Corporation",
+    "NTRS": "Northern Trust Corporation",
+    "IVZ": "Invesco Ltd.",
+    "BEN": "Franklin Resources Inc.",
+    "TROW": "T. Rowe Price Group Inc.",
+    "AMP": "Ameriprise Financial Inc.",
+    "RJF": "Raymond James Financial Inc.",
+    "LPLA": "LPL Financial Holdings Inc.",
+    "CBOE": "Cboe Global Markets Inc.",
+    "MKTX": "MarketAxess Holdings Inc.",
+    "VRSK": "Verisk Analytics Inc.",
+    "EFX": "Equifax Inc.",
+    "TRU": "TransUnion",
+    "EXPD": "Expeditors International",
+    "CHRW": "C.H. Robinson Worldwide Inc.",
+    "JBHT": "J.B. Hunt Transport Services",
+    "ODFL": "Old Dominion Freight Line Inc.",
+    "SAIA": "Saia Inc.",
+    "PCAR": "PACCAR Inc.",
+    "CMI": "Cummins Inc.",
+    "FAST": "Fastenal Company",
+    "GWW": "W.W. Grainger Inc.",
+    "URI": "United Rentals Inc.",
+    "PWR": "Quanta Services Inc.",
+    "EME": "EMCOR Group Inc.",
+    "BLDR": "Builders FirstSource Inc.",
+    "LEN": "Lennar Corporation",
+    "DHI": "D.R. Horton Inc.",
+    "PHM": "PulteGroup Inc.",
+    "NVR": "NVR Inc.",
+    "TOL": "Toll Brothers Inc.",
+    "FSLR": "First Solar Inc.",
+    "ENPH": "Enphase Energy Inc.",
+    "SEDG": "SolarEdge Technologies Inc.",
+    "APA": "APA Corporation",
+    "CTRA": "Coterra Energy Inc.",
+    "CHRD": "Chord Energy Corporation",
+    "PR": "Permian Resources Corporation",
+    "MTDR": "Matador Resources Company",
+    "CIVI": "Civitas Resources Inc.",
+    "SM": "SM Energy Company",
+    "CHK": "Expand Energy Corporation",
+    "AR": "Antero Resources Corporation",
+    "RRC": "Range Resources Corporation",
+    "SWN": "Southwestern Energy Company",
+    "NOV": "NOV Inc.",
+    "HP": "Helmerich & Payne Inc.",
+    "PTEN": "Patterson-UTI Energy Inc.",
+    "RIG": "Transocean Ltd.",
+    "VAL": "Valaris Limited",
+    "DO": "Diamond Offshore Drilling",
+    "TDW": "Tidewater Inc.",
+    "RES": "RPC Inc.",
+    "LBRT": "Liberty Energy Inc.",
+    "AOS": "A. O. Smith Corporation",
+    "LECO": "Lincoln Electric Holdings Inc.",
+    "GNRC": "Generac Holdings Inc.",
+    "PLUG": "Plug Power Inc.",
+    "BE": "Bloom Energy Corporation",
+    "CHPT": "ChargePoint Holdings Inc.",
+    "QS": "QuantumScape Corporation",
+    "LAZR": "Luminar Technologies Inc.",
+    "JOBY": "Joby Aviation Inc.",
+    "ACHR": "Archer Aviation Inc.",
+    "IONQ": "IonQ Inc.",
+    "RGTI": "Rigetti Computing Inc.",
+    "QBTS": "D-Wave Quantum Inc.",
+    "SOFI": "SoFi Technologies Inc.",
+    "UPST": "Upstart Holdings Inc.",
+    "AFRM": "Affirm Holdings Inc.",
+    "NU": "Nu Holdings Ltd.",
+    "GRAB": "Grab Holdings Limited",
+    "CPNG": "Coupang Inc.",
+    "TOST": "Toast Inc.",
+    "BILL": "BILL Holdings Inc.",
+    "HUBS": "HubSpot Inc.",
+    "ZM": "Zoom Video Communications",
+    "DOCU": "DocuSign Inc.",
+    "ESTC": "Elastic N.V.",
+    "CFLT": "Confluent Inc.",
+    "GTLB": "GitLab Inc.",
+    "HCP": "Healthpeak Properties Inc.",
+    "ARE": "Alexandria Real Estate Equities",
+    "BXP": "BXP Inc.",
+    "KIM": "Kimco Realty Corporation",
+    "REG": "Regency Centers Corporation",
+    "FRT": "Federal Realty Investment Trust",
+    "CPT": "Camden Property Trust",
+    "EQR": "Equity Residential",
+    "AVB": "AvalonBay Communities Inc.",
+    "UDR": "UDR Inc.",
+    "ESS": "Essex Property Trust Inc.",
+    "MAA": "Mid-America Apartment Communities",
+    "INVH": "Invitation Homes Inc.",
+    "AMH": "American Homes 4 Rent",
+    "WY": "Weyerhaeuser Company",
+    "RYN": "Rayonier Inc.",
+    "PCH": "PotlatchDeltic Corporation",
+}
+
+def construir_diccionario_maestro():
+    """Combina estrictamente el Top 10 de criptos y hasta 300 activos de bolsa EE. UU."""
+    top10 = dict(list(TOP_10_CRIPTOS.items())[:10])
+    bolsa300 = dict(list(BOLSA_EEUU_300.items())[:300])
+    maestro = {}
+    maestro.update(top10)
+    for k, v in bolsa300.items():
+        if k not in maestro:
+            maestro[k] = v
+    return maestro
+
+diccionario_activos = construir_diccionario_maestro()
 lista_tickers = list(diccionario_activos.keys())
+lista_top10_criptos = list(TOP_10_CRIPTOS.keys())[:10]
+lista_bolsa_300 = [k for k in list(BOLSA_EEUU_300.keys())[:300] if k not in TOP_10_CRIPTOS]
 
 # =========================================================================
 # FUNCIONES DE EXTRACCIÓN Y LIMPIEZA DE DATOS
@@ -189,24 +656,98 @@ def descargar_datos(ticker, intervalo="1d", periodo="6mo"):
     except Exception:
         return None
 
-@st.cache_data(ttl=900)
-def obtener_sentimiento_mercado():
-    res = {"crypto_val": 50, "crypto_txt": "Neutral", "stock_val": 50, "stock_txt": "Neutral"}
+@st.cache_data(ttl=600)
+def obtener_cnn_fear_greed_completo():
+    """Consulta el endpoint oficial de CNN Fear & Greed (https://www.cnn.com/markets/fear-and-greed)."""
+    resultado = {
+        "score": None,
+        "rating": "N/D",
+        "timestamp": "N/D",
+        "previous_close": None,
+        "one_week_ago": None,
+        "one_month_ago": None,
+        "one_year_ago": None,
+        "componentes": [],
+        "historico_df": pd.DataFrame(),
+        "ok": False
+    }
     try:
-        r_c = requests.get("https://api.alternative.me/fng/?limit=1", timeout=5).json()
-        res["crypto_val"] = int(r_c["data"][0]["value"])
-        res["crypto_txt"] = r_c["data"][0]["value_classification"]
+        url = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Referer": "https://www.cnn.com/markets/fear-and-greed",
+            "Origin": "https://www.cnn.com"
+        }
+        resp = requests.get(url, headers=headers, timeout=10)
+        resp.raise_for_status()
+        data = resp.json()
+
+        fg = data.get("fear_and_greed", {})
+        if fg:
+            resultado["score"] = round(float(fg.get("score")), 2) if fg.get("score") is not None else None
+            resultado["rating"] = str(fg.get("rating", "N/D")).title()
+            resultado["timestamp"] = str(fg.get("timestamp", "N/D"))
+            resultado["previous_close"] = round(float(fg.get("previous_close")), 2) if fg.get("previous_close") is not None else None
+            resultado["one_week_ago"] = round(float(fg.get("one_week_ago")), 2) if fg.get("one_week_ago") is not None else None
+            resultado["one_month_ago"] = round(float(fg.get("one_month_ago")), 2) if fg.get("one_month_ago") is not None else None
+            resultado["one_year_ago"] = round(float(fg.get("one_year_ago")), 2) if fg.get("one_year_ago") is not None else None
+            resultado["ok"] = resultado["score"] is not None
+
+        claves_indicadores = [
+            ("market_momentum_sp500", "Market Momentum (S&P 500 vs 125-DMA)"),
+            ("stock_price_strength", "Stock Price Strength (NYSE 52-Wk Highs/Lows)"),
+            ("stock_price_breadth", "Stock Price Breadth (McClellan Volume)"),
+            ("put_call_options", "Put and Call Options (5-Day Put/Call Ratio)"),
+            ("market_volatility_vix", "Market Volatility (VIX vs 50-DMA)"),
+            ("junk_bond_demand", "Junk Bond Demand (Yield Spread)"),
+            ("safe_haven_demand", "Safe Haven Demand (Stocks vs Bonds)"),
+        ]
+        for clave, etiqueta in claves_indicadores:
+            bloque = data.get(clave)
+            if isinstance(bloque, dict):
+                val_ind = bloque.get("score")
+                rat_ind = bloque.get("rating", "N/D")
+                resultado["componentes"].append({
+                    "Indicador CNN": etiqueta,
+                    "Puntaje (0-100)": round(float(val_ind), 2) if val_ind is not None else "N/D",
+                    "Estado": str(rat_ind).title()
+                })
+
+        hist_data = data.get("fear_and_greed_historical", {}).get("data", [])
+        if hist_data:
+            df_h = pd.DataFrame(hist_data)
+            if "x" in df_h.columns and "y" in df_h.columns:
+                df_h["Fecha"] = pd.to_datetime(df_h["x"], unit="ms", utc=True).dt.tz_convert("America/New_York")
+                df_h["Score"] = pd.to_numeric(df_h["y"], errors="coerce")
+                df_h = df_h.dropna(subset=["Fecha", "Score"]).sort_values("Fecha")
+                if "rating" in df_h.columns:
+                    df_h["Rating"] = df_h["rating"].astype(str).str.title()
+                else:
+                    df_h["Rating"] = "N/D"
+                resultado["historico_df"] = df_h[["Fecha", "Score", "Rating"]]
+
+    except Exception:
+        resultado["ok"] = False
+
+    return resultado
+
+@st.cache_data(ttl=600)
+def obtener_sentimiento_mercado():
+    cnn_data = obtener_cnn_fear_greed_completo()
+    crypto_val, crypto_txt = None, "N/D"
+    try:
+        r_c = requests.get("https://api.alternative.me/fng/?limit=1", timeout=8).json()
+        crypto_val = int(r_c["data"][0]["value"])
+        crypto_txt = str(r_c["data"][0]["value_classification"])
     except Exception:
         pass
 
-    try:
-        headers = {"User-Agent": "Mozilla/5.0"}
-        r_s = requests.get("https://production.dataviz.cnn.io/index/fearandgreed/graphdata", headers=headers, timeout=5).json()
-        res["stock_val"] = round(float(r_s["fear_and_greed"]["score"]), 1)
-        res["stock_txt"] = r_s["fear_and_greed"]["rating"].capitalize()
-    except Exception:
-        pass
-    return res
+    return {
+        "crypto_val": crypto_val,
+        "crypto_txt": crypto_txt,
+        "cnn": cnn_data
+    }
 
 # =========================================================================
 # CÁLCULO DE INDICADORES TÉCNICOS Y DIVERGENCIAS
@@ -220,12 +761,10 @@ def calcular_indicadores(df):
     high = limpiar_serie(df["High"])
     low = limpiar_serie(df["Low"])
 
-    # EMAs
     df["EMA_10"] = close.ewm(span=10, adjust=False).mean()
     df["EMA_55"] = close.ewm(span=55, adjust=False).mean()
     df["EMA_200"] = close.ewm(span=200, adjust=False).mean()
 
-    # RSI (14) suavizado Wilder
     delta = close.diff()
     gain = delta.clip(lower=0)
     loss = -delta.clip(upper=0)
@@ -234,7 +773,6 @@ def calcular_indicadores(df):
     rs = avg_gain / avg_loss.replace(0, np.nan)
     df["RSI"] = (100 - (100 / (1 + rs))).fillna(50.0)
 
-    # Squeeze Momentum Indicator (LazyBear)
     basis = close.rolling(window=20).mean()
     dev = 2.0 * close.rolling(window=20).std()
     upper_bb = basis + dev
@@ -274,7 +812,6 @@ def detectar_divergencias(df):
     rsi = limpiar_serie(df["RSI"]).values
     sqz = limpiar_serie(df["SQZ_MOM"]).values
 
-    # Ventana reciente vs previa
     p_rec_min, p_prev_min = np.min(close[-10:]), np.min(close[-25:-10])
     r_rec_min, r_prev_min = np.min(rsi[-10:]), np.min(rsi[-25:-10])
     s_rec_min, s_prev_min = np.min(sqz[-10:]), np.min(sqz[-25:-10])
@@ -329,7 +866,6 @@ def mostrar_grafico_institucional(ticker_sym, nombre_activo, intervalo="1d"):
         )
     )
 
-    # Velas
     fig.add_trace(go.Candlestick(
         x=df_ind.index,
         open=df_ind["Open"], high=df_ind["High"],
@@ -337,17 +873,14 @@ def mostrar_grafico_institucional(ticker_sym, nombre_activo, intervalo="1d"):
         name="Precio"
     ), row=1, col=1)
 
-    # EMAs (10 roja, 55 dorada, 200 blanca)
     fig.add_trace(go.Scatter(x=df_ind.index, y=df_ind["EMA_10"], line=dict(color="#ff3b30", width=1.4), name="EMA 10"), row=1, col=1)
     fig.add_trace(go.Scatter(x=df_ind.index, y=df_ind["EMA_55"], line=dict(color="#ffd700", width=1.6), name="EMA 55"), row=1, col=1)
     fig.add_trace(go.Scatter(x=df_ind.index, y=df_ind["EMA_200"], line=dict(color="#ffffff", width=1.8), name="EMA 200"), row=1, col=1)
 
-    # RSI
     fig.add_trace(go.Scatter(x=df_ind.index, y=df_ind["RSI"], line=dict(color="#00f2fe", width=1.6), name="RSI 14"), row=2, col=1)
     fig.add_hline(y=70, line_dash="dash", line_color="red", row=2, col=1)
     fig.add_hline(y=30, line_dash="dash", line_color="green", row=2, col=1)
 
-    # Squeeze Momentum
     mom = df_ind["SQZ_MOM"]
     mom_prev = mom.shift(1).fillna(0)
     colores_sqz = [
@@ -378,17 +911,28 @@ modulo = st.sidebar.radio(
         "1. 🔍 Escáner Cuantitativo General",
         "2. ⚡ Detector de Divergencias & Extremos",
         "3. 🎯 Confluencia Multitemporal & Gráfico Pro",
-        "4. 🌡️ Termómetro de Sentimiento & Encuestas",
+        "4. 🌡️ Termómetro de Sentimiento (CNN)",
         "5. 🔎 Búsqueda de Activo Individual",
         "6. 📈 Opciones & Flujo Institucional (Smart Money)"
     ]
 )
 
 sentimiento = obtener_sentimiento_mercado()
+cnn_info = sentimiento["cnn"]
+
 st.sidebar.markdown("---")
 st.sidebar.subheader("🌐 Sentimiento Global")
-st.sidebar.metric("Cripto Fear & Greed", f"{sentimiento['crypto_val']}/100", sentimiento["crypto_txt"])
-st.sidebar.metric("Bolsa Fear & Greed", f"{sentimiento['stock_val']}/100", sentimiento["stock_txt"])
+if sentimiento["crypto_val"] is not None:
+    st.sidebar.metric("Cripto Fear & Greed", f"{sentimiento['crypto_val']}/100", sentimiento["crypto_txt"])
+else:
+    st.sidebar.metric("Cripto Fear & Greed", "N/D", "Sin conexión")
+
+if cnn_info["ok"] and cnn_info["score"] is not None:
+    st.sidebar.metric("CNN Fear & Greed (Bolsa)", f"{cnn_info['score']}/100", cnn_info["rating"])
+else:
+    st.sidebar.metric("CNN Fear & Greed (Bolsa)", "N/D", "Sin respuesta CNN")
+
+st.sidebar.caption(f"Universo activo: {len(lista_top10_criptos)} Criptos Top + {len(lista_bolsa_300)} Bolsa EE. UU.")
 
 st.title("📊 Sistema de Inteligencia Financiera Pro")
 
@@ -396,17 +940,26 @@ st.title("📊 Sistema de Inteligencia Financiera Pro")
 # MÓDULO 1: ESCÁNER CUANTITATIVO GENERAL
 # =========================================================================
 if modulo == "1. 🔍 Escáner Cuantitativo General":
-    st.subheader("🔍 Escáner Cuantitativo General")
-    col1, col2 = st.columns(2)
+    st.subheader("🔍 Escáner Cuantitativo General (Top 10 Cripto + 300 Bolsa EE. UU.)")
+    col1, col2, col3 = st.columns(3)
     with col1:
         tf_m1 = st.selectbox("Temporalidad de Análisis:", ["1h", "4h", "1d", "1w"], index=2)
     with col2:
-        limite_m1 = st.slider("Cantidad de activos a escanear:", 15, len(lista_tickers), 50)
+        segmento_m1 = st.selectbox("Segmento de Mercado:", ["Todo (Top 10 Cripto + 300 Bolsa)", "Solo Bolsa EE. UU. (300)", "Solo Top 10 Criptomonedas"], index=0)
+    with col3:
+        limite_m1 = st.slider("Cantidad de activos a escanear:", 10, len(lista_tickers), min(100, len(lista_tickers)))
+
+    if segmento_m1 == "Solo Bolsa EE. UU. (300)":
+        base_m1 = lista_bolsa_300
+    elif segmento_m1 == "Solo Top 10 Criptomonedas":
+        base_m1 = lista_top10_criptos
+    else:
+        base_m1 = lista_tickers
 
     if st.button("▶️ Iniciar Escaneo Cuantitativo"):
         resultados_m1 = []
         prog = st.progress(0)
-        sub_lista = lista_tickers[:limite_m1]
+        sub_lista = base_m1[:limite_m1]
 
         for i, tk in enumerate(sub_lista):
             df_raw = descargar_datos(tk, intervalo=tf_m1, periodo="6mo")
@@ -415,16 +968,18 @@ if modulo == "1. 🔍 Escáner Cuantitativo General":
                 precio = extraer_valor_seguro(df_ind["Close"])
                 rsi_v = extraer_valor_seguro(df_ind["RSI"])
                 div_t, triv_t, senal_t = detectar_divergencias(df_ind)
+                clase_act = "Cripto (Top 10)" if tk in lista_top10_criptos else "Bolsa EE. UU."
                 resultados_m1.append({
                     "Símbolo": tk,
                     "Activo": diccionario_activos[tk],
+                    "Clase": clase_act,
                     "Precio": round(precio, 4),
                     "RSI (14)": round(rsi_v, 2),
                     "Divergencia": div_t,
                     "Trivergencia": triv_t,
                     "Señal": senal_t
                 })
-            prog.progress((i + 1) / len(sub_lista))
+            prog.progress((i + 1) / max(len(sub_lista), 1))
         prog.empty()
         st.session_state["df_m1"] = pd.DataFrame(resultados_m1)
 
@@ -440,12 +995,18 @@ if modulo == "1. 🔍 Escáner Cuantitativo General":
 # =========================================================================
 elif modulo == "2. ⚡ Detector de Divergencias & Extremos":
     st.subheader("⚡ Detector de Divergencias y Extremos (4H, 1D y 1W)")
-    limite_m2 = st.slider("Activos a analizar (máx. 120):", 20, 120, 60)
+    col_2a, col_2b = st.columns(2)
+    with col_2a:
+        seg_m2 = st.selectbox("Segmento a escanear:", ["Todo (Top 10 Cripto + Bolsa EE. UU.)", "Solo Bolsa EE. UU.", "Solo Top 10 Criptomonedas"], index=0, key="seg_m2")
+    with col_2b:
+        limite_m2 = st.slider("Activos a analizar:", 15, len(lista_tickers), min(120, len(lista_tickers)), key="lim_m2")
+
+    base_m2 = lista_bolsa_300 if seg_m2 == "Solo Bolsa EE. UU." else (lista_top10_criptos if seg_m2 == "Solo Top 10 Criptomonedas" else lista_tickers)
 
     if st.button("⚡ Escanear Extremos y Confluencias"):
         triple_conf, ext_1d, ext_1w = [], [], []
         prog2 = st.progress(0)
-        sub2 = lista_tickers[:limite_m2]
+        sub2 = base_m2[:limite_m2]
 
         for i, tk in enumerate(sub2):
             d4 = calcular_indicadores(descargar_datos(tk, "4h", "1mo"))
@@ -473,7 +1034,7 @@ elif modulo == "2. ⚡ Detector de Divergencias & Extremos":
             if rw <= 30 or rw >= 70:
                 ext_1w.append(fila)
 
-            prog2.progress((i + 1) / len(sub2))
+            prog2.progress((i + 1) / max(len(sub2), 1))
         prog2.empty()
 
         st.session_state["m2_triple"] = pd.DataFrame(triple_conf)
@@ -490,7 +1051,9 @@ elif modulo == "2. ⚡ Detector de Divergencias & Extremos":
         st.markdown("### 🗓️ Extremos en Gráfico Semanal (1W)")
         st.dataframe(st.session_state["m2_1w"], use_container_width=True)
 
-        todos_m2 = pd.concat([st.session_state["m2_triple"], st.session_state["m2_1d"], st.session_state["m2_1w"]]).drop_duplicates(subset=["Símbolo"]) if not (st.session_state["m2_triple"].empty and st.session_state["m2_1d"].empty and st.session_state["m2_1w"].empty) else pd.DataFrame()
+        frames_m2 = [st.session_state["m2_triple"], st.session_state["m2_1d"], st.session_state["m2_1w"]]
+        no_vacios = [f for f in frames_m2 if not f.empty]
+        todos_m2 = pd.concat(no_vacios).drop_duplicates(subset=["Símbolo"]) if no_vacios else pd.DataFrame()
         if not todos_m2.empty:
             sel_m2 = st.selectbox("Ver gráfico de activo detectado:", todos_m2["Símbolo"].tolist())
             if sel_m2:
@@ -501,12 +1064,18 @@ elif modulo == "2. ⚡ Detector de Divergencias & Extremos":
 # =========================================================================
 elif modulo == "3. 🎯 Confluencia Multitemporal & Gráfico Pro":
     st.subheader("🎯 Confluencia Multitemporal (1H, 4H, 1D y 1W)")
-    limite_m3 = st.slider("Activos a analizar (máx. 100):", 15, 100, 40)
+    col_3a, col_3b = st.columns(2)
+    with col_3a:
+        seg_m3 = st.selectbox("Segmento:", ["Todo (Top 10 Cripto + Bolsa EE. UU.)", "Solo Bolsa EE. UU.", "Solo Top 10 Criptomonedas"], index=0, key="seg_m3")
+    with col_3b:
+        limite_m3 = st.slider("Activos a analizar:", 10, len(lista_tickers), min(100, len(lista_tickers)), key="lim_m3")
+
+    base_m3 = lista_bolsa_300 if seg_m3 == "Solo Bolsa EE. UU." else (lista_top10_criptos if seg_m3 == "Solo Top 10 Criptomonedas" else lista_tickers)
 
     if st.button("🎯 Buscar Confluencias Activas"):
         conf_rows = []
         prog3 = st.progress(0)
-        sub3 = lista_tickers[:limite_m3]
+        sub3 = base_m3[:limite_m3]
 
         for i, tk in enumerate(sub3):
             senales_activas = []
@@ -523,7 +1092,7 @@ elif modulo == "3. 🎯 Confluencia Multitemporal & Gráfico Pro":
                     "Total Confluencias": len(senales_activas),
                     "Detalle": " | ".join(senales_activas)
                 })
-            prog3.progress((i + 1) / len(sub3))
+            prog3.progress((i + 1) / max(len(sub3), 1))
         prog3.empty()
         st.session_state["df_m3"] = pd.DataFrame(conf_rows)
 
@@ -538,31 +1107,81 @@ elif modulo == "3. 🎯 Confluencia Multitemporal & Gráfico Pro":
             mostrar_grafico_institucional(sel_m3, diccionario_activos[sel_m3], intervalo=tf_ver_m3)
 
 # =========================================================================
-# MÓDULO 4: TERMÓMETRO DE SENTIMIENTO & ENCUESTAS
+# MÓDULO 4: TERMÓMETRO DE SENTIMIENTO CNN (FORMATO CNN FEAR & GREED)
 # =========================================================================
-elif modulo == "4. 🌡️ Termómetro de Sentimiento & Encuestas":
-    st.subheader("🌡️ Termómetro de Sentimiento Institucional y Encuestas")
-    c1, c2 = st.columns(2)
-    with c1:
-        st.metric("Índice Miedo y Codicia (Cripto)", f"{sentimiento['crypto_val']} / 100", sentimiento["crypto_txt"])
-    with c2:
-        st.metric("Índice Miedo y Codicia (Bolsa EE.UU.)", f"{sentimiento['stock_val']} / 100", sentimiento["stock_txt"])
+elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN)":
+    st.subheader("🌡️ CNN Business Fear & Greed Index (cnn.com/markets/fear-and-greed)")
+    st.caption("Datos oficiales de CNN Fear & Greed (escala 0–100: Extreme Fear < 25, Fear 25–44, Neutral 45–55, Greed 56–75, Extreme Greed > 75).")
 
-    df_encuestas = pd.DataFrame({
-        "Semana": ["Semana -4", "Semana -3", "Semana -2", "Semana -1", "Actual"],
-        "Bullish (%)": [38.5, 41.2, 44.0, 42.8, 45.1],
-        "Neutral (%)": [31.0, 29.8, 28.5, 30.2, 28.9],
-        "Bearish (%)": [30.5, 29.0, 27.5, 27.0, 26.0]
-    })
+    if not cnn_info["ok"] or cnn_info["score"] is None:
+        st.error("No se pudo obtener la lectura en vivo desde el endpoint oficial de CNN (`production.dataviz.cnn.io`). Intenta recargar en unos segundos.")
+    else:
+        score_now = cnn_info["score"]
+        fig_gauge = go.Figure(go.Indicator(
+            mode="gauge+number+delta",
+            value=score_now,
+            delta={"reference": cnn_info["previous_close"] if cnn_info["previous_close"] is not None else score_now},
+            title={"text": f"CNN Fear & Greed — {cnn_info['rating']}"},
+            gauge={
+                "axis": {"range": [0, 100], "tickwidth": 1},
+                "bar": {"color": "#ffffff"},
+                "steps": [
+                    {"range": [0, 25], "color": "#b71c1c"},
+                    {"range": [25, 45], "color": "#e65100"},
+                    {"range": [45, 55], "color": "#616161"},
+                    {"range": [55, 75], "color": "#2e7d32"},
+                    {"range": [75, 100], "color": "#00c853"},
+                ],
+            }
+        ))
+        fig_gauge.update_layout(height=340, template="plotly_dark", margin=dict(l=20, r=20, t=50, b=20))
+        st.plotly_chart(fig_gauge, use_container_width=True)
 
-    fig_sent = go.Figure(data=[
-        go.Bar(name="Bullish (%)", x=df_encuestas["Semana"], y=df_encuestas["Bullish (%)"], marker_color="#00e676"),
-        go.Bar(name="Neutral (%)", x=df_encuestas["Semana"], y=df_encuestas["Neutral (%)"], marker_color="#ffd54f"),
-        go.Bar(name="Bearish (%)", x=df_encuestas["Semana"], y=df_encuestas["Bearish (%)"], marker_color="#ff5252")
-    ])
-    fig_sent.update_layout(barmode="stack", template="plotly_dark", title="Distribución de Sentimiento Semanal")
-    st.plotly_chart(fig_sent, use_container_width=True)
-    st.dataframe(df_encuestas, use_container_width=True)
+        m_c1, m_c2, m_c3, m_c4, m_c5 = st.columns(5)
+        m_c1.metric("Actual", f"{score_now}", cnn_info["rating"])
+        m_c2.metric("Cierre Anterior", f"{cnn_info['previous_close']}" if cnn_info["previous_close"] is not None else "N/D")
+        m_c3.metric("Hace 1 Semana", f"{cnn_info['one_week_ago']}" if cnn_info["one_week_ago"] is not None else "N/D")
+        m_c4.metric("Hace 1 Mes", f"{cnn_info['one_month_ago']}" if cnn_info["one_month_ago"] is not None else "N/D")
+        m_c5.metric("Hace 1 Año", f"{cnn_info['one_year_ago']}" if cnn_info["one_year_ago"] is not None else "N/D")
+
+        if cnn_info["componentes"]:
+            st.markdown("### 🧩 Los 7 Indicadores que Componen el Índice CNN")
+            st.dataframe(pd.DataFrame(cnn_info["componentes"]), use_container_width=True)
+
+        df_h = cnn_info["historico_df"]
+        if df_h is not None and not df_h.empty:
+            st.markdown("### 📈 Serie Histórica Oficial de CNN Fear & Greed")
+            rango_dias = st.selectbox("Ventana histórica:", ["3 Meses", "6 Meses", "1 Año", "Todo el Histórico"], index=1)
+            ultima_fecha = df_h["Fecha"].max()
+            if rango_dias == "3 Meses":
+                df_plot = df_h[df_h["Fecha"] >= ultima_fecha - pd.Timedelta(days=90)]
+            elif rango_dias == "6 Meses":
+                df_plot = df_h[df_h["Fecha"] >= ultima_fecha - pd.Timedelta(days=180)]
+            elif rango_dias == "1 Año":
+                df_plot = df_h[df_h["Fecha"] >= ultima_fecha - pd.Timedelta(days=365)]
+            else:
+                df_plot = df_h
+
+            fig_hist = go.Figure()
+            fig_hist.add_trace(go.Scatter(
+                x=df_plot["Fecha"],
+                y=df_plot["Score"],
+                mode="lines",
+                name="CNN Fear & Greed",
+                line=dict(color="#00f2fe", width=2)
+            ))
+            fig_hist.add_hline(y=75, line_dash="dash", line_color="#00e676", annotation_text="Extreme Greed (75)")
+            fig_hist.add_hline(y=55, line_dash="dot", line_color="#81c784", annotation_text="Greed (55)")
+            fig_hist.add_hline(y=45, line_dash="dot", line_color="#ffb74d", annotation_text="Fear (45)")
+            fig_hist.add_hline(y=25, line_dash="dash", line_color="#ff5252", annotation_text="Extreme Fear (25)")
+            fig_hist.update_layout(
+                height=420,
+                template="plotly_dark",
+                yaxis=dict(range=[0, 100], title="Puntaje (0-100)"),
+                xaxis=dict(title="Fecha"),
+                margin=dict(l=20, r=20, t=40, b=20)
+            )
+            st.plotly_chart(fig_hist, use_container_width=True)
 
 # =========================================================================
 # MÓDULO 5: BÚSQUEDA DE ACTIVO INDIVIDUAL
@@ -571,7 +1190,7 @@ elif modulo == "5. 🔎 Búsqueda de Activo Individual":
     st.subheader("🔎 Análisis Profundo de Activo Individual")
     col_s1, col_s2 = st.columns([2, 1])
     with col_s1:
-        ticker_input = st.text_input("Escribe el Ticker (ej. NVDA, AAPL, SPY, BTC-USD):", value="NVDA").strip().upper()
+        ticker_input = st.text_input("Escribe el Ticker (ej. NVDA, SPY, QQQ, IWM, GLD, SLV, GC=F, BTC-USD):", value="NVDA").strip().upper()
     with col_s2:
         tf_m5 = st.selectbox("Temporalidad Gráfico:", ["1h", "4h", "1d", "1w"], index=2)
 
@@ -591,7 +1210,6 @@ elif modulo == "5. 🔎 Búsqueda de Activo Individual":
         m2.metric("Precio Actual", f"${precio_ind:,.2f}" if precio_ind else "N/D")
         m3.metric("Capitalización", f"${mcap:,.0f}" if mcap else "N/D")
 
-        # Resumen multitemporal
         filas_tf = []
         for tf_item in ["1h", "4h", "1d", "1w"]:
             d_tmp = calcular_indicadores(descargar_datos(ticker_input, tf_item, "3mo"))
@@ -619,13 +1237,13 @@ elif modulo == "5. 🔎 Búsqueda de Activo Individual":
 # =========================================================================
 elif modulo == "6. 📈 Opciones & Flujo Institucional (Smart Money)":
     st.subheader("📈 Escáner Práctico de Opciones: Acciones y ETFs (4H, 1D y 1W)")
-    st.write("Detecta acciones y ETFs en **Sobreventa (RSI ≤ umbral)** o **Sobrecompra (RSI ≥ umbral alto)** en **4H, Diario (1D) y Semanal (1W)**, consultando strikes y Open Interest real cuando hay cadena disponible.")
+    st.write("Detecta acciones y ETFs de la bolsa EE. UU. en **Sobreventa (RSI ≤ umbral)** o **Sobrecompra (RSI ≥ umbral alto)** en **4H, Diario (1D) y Semanal (1W)** con cadena real de opciones cuando está disponible.")
 
     col_f1, col_f2, col_f3 = st.columns(3)
     with col_f1:
         tipo_filtro_opt = st.selectbox(
             "Universo de Activos:",
-            ["Solo Acciones y ETFs (Recomendado)", "Solo Acciones", "Solo ETFs", "Todos los Activos (300)"],
+            ["Solo Acciones y ETFs (Recomendado)", "Solo Acciones", "Solo ETFs", "Todos (Top 10 Cripto + 300 Bolsa)"],
             index=0
         )
     with col_f2:
@@ -639,17 +1257,18 @@ elif modulo == "6. 📈 Opciones & Flujo Institucional (Smart Money)":
         umbral_rsi_alto = 100 - umbral_rsi_opt
 
     etfs_conocidos = {
-        "SPY", "QQQ", "IWM", "DIA", "EEM", "EFA", "GLD", "SLV", "TLT", "HYG",
-        "ARKK", "IBIT", "MSTR"
+        "SPY", "QQQ", "IWM", "DIA", "GLD", "SLV", "TLT", "IEF", "HYG", "LQD",
+        "EEM", "EFA", "XLF", "XLK", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU",
+        "XLB", "XLRE", "XLC", "SMH", "SOXX", "XBI", "KRE", "GDX", "GDXJ",
+        "USO", "UNG", "ARKK", "IBIT"
     }
 
     def es_candidato_opciones(ticker_sym, modo_filtro):
-        es_cripto = ticker_sym.endswith("-USD")
+        es_cripto = ticker_sym in lista_top10_criptos or ticker_sym.endswith("-USD")
         es_futuro = ticker_sym.endswith("=F")
-        es_forex = ticker_sym.endswith("=X")
         es_indice = ticker_sym.startswith("^")
         es_etf = ticker_sym in etfs_conocidos
-        es_accion = not (es_cripto or es_futuro or es_forex or es_indice or es_etf)
+        es_accion = not (es_cripto or es_futuro or es_indice or es_etf)
 
         if modo_filtro == "Solo Acciones y ETFs (Recomendado)":
             return es_accion or es_etf
@@ -834,6 +1453,6 @@ elif modulo == "6. 📈 Opciones & Flujo Institucional (Smart Money)":
         if sel_ticker_m6:
             mostrar_grafico_institucional(sel_ticker_m6, diccionario_activos.get(sel_ticker_m6, sel_ticker_m6), intervalo=tf_graf_m6)
     elif "df_opt_corto_m6" in st.session_state:
-        st.info("No se encontraron acciones/ETFs en extremos con los filtros actuales. Prueba subir el umbral de sobreventa a 35.")
+        st.info("No se encontraron acciones/ETFs en extremos con los filtros actuales. Prueba ajustar el umbral de RSI.")
     else:
         st.info("Configura los filtros arriba y haz clic en **Ejecutar Escáner de Opciones (4H, 1D y 1W)**.")
