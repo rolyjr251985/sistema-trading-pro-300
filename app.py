@@ -28,7 +28,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # =========================================================================
-# UNIVERSO DE ACTIVOS: TOP 10 CRIPTO + 300 ACTIVOS DE BOLSA EE. UU.
+# UNIVERSO DE ACTIVOS: TOP 10 CRIPTO + TOP 500 ACTIVOS DE BOLSA EE. UU.
 # =========================================================================
 TOP_10_CRIPTOS = {
     "BTC-USD": "Bitcoin",
@@ -43,7 +43,7 @@ TOP_10_CRIPTOS = {
     "ADA-USD": "Cardano",
 }
 
-BOLSA_EEUU_300 = {
+BOLSA_EEUU_500 = {
     # ETFs Principales, Índices y Materias Primas Clave
     "SPY": "SPDR S&P 500 ETF Trust",
     "QQQ": "Invesco QQQ Trust",
@@ -583,14 +583,427 @@ BOLSA_EEUU_300 = {
     "WY": "Weyerhaeuser Company",
     "RYN": "Rayonier Inc.",
     "PCH": "PotlatchDeltic Corporation",
+
+    # Ampliación adicional S&P 500 / Alta Liquidez
+    "ACGL": "Arch Capital Group Ltd.",
+    "AEE": "Ameren Corporation",
+    "AES": "The AES Corporation",
+    "AKAM": "Akamai Technologies Inc.",
+    "ALB": "Albemarle Corporation",
+    "ALGN": "Align Technology Inc.",
+    "ALLE": "Allegion plc",
+    "AMCR": "Amcor plc",
+    "AME": "AMETEK Inc.",
+    "ANET": "Arista Networks Inc.",
+    "AON": "Aon plc",
+    "APA": "APA Corporation",
+    "APH": "Amphenol Corporation",
+    "APTV": "Aptiv PLC",
+    "ATO": "Atmos Energy Corporation",
+    "AVY": "Avery Dennison Corporation",
+    "AWK": "American Water Works Company",
+    "AXON": "Axon Enterprise Inc.",
+    "BALL": "Ball Corporation",
+    "BBWI": "Bath & Body Works Inc.",
+    "BDX": "Becton, Dickinson and Company",
+    "BG": "Bunge Global SA",
+    "BIO": "Bio-Rad Laboratories Inc.",
+    "BKR": "Baker Hughes Company",
+    "BLDR": "Builders FirstSource Inc.",
+    "BR": "Broadridge Financial Solutions",
+    "BRO": "Brown & Brown Inc.",
+    "BSX": "Boston Scientific Corporation",
+    "BWA": "BorgWarner Inc.",
+    "BX": "Blackstone Inc.",
+    "BXP": "BXP Inc.",
+    "CAG": "Conagra Brands Inc.",
+    "CAH": "Cardinal Health Inc.",
+    "CARR": "Carrier Global Corporation",
+    "CBOE": "Cboe Global Markets Inc.",
+    "CBRE": "CBRE Group Inc.",
+    "CCI": "Crown Castle Inc.",
+    "CCL": "Carnival Corporation",
+    "CDNS": "Cadence Design Systems",
+    "CDW": "CDW Corporation",
+    "CE": "Celanese Corporation",
+    "CEG": "Constellation Energy Corporation",
+    "CF": "CF Industries Holdings",
+    "CFG": "Citizens Financial Group",
+    "CHD": "Church & Dwight Co. Inc.",
+    "CHRW": "C.H. Robinson Worldwide",
+    "CHTR": "Charter Communications",
+    "CINF": "Cincinnati Financial Corp.",
+    "CLX": "The Clorox Company",
+    "CMA": "Comerica Incorporated",
+    "CMG": "Chipotle Mexican Grill",
+    "CMI": "Cummins Inc.",
+    "CMS": "CMS Energy Corporation",
+    "CNC": "Centene Corporation",
+    "CNP": "CenterPoint Energy Inc.",
+    "COF": "Capital One Financial",
+    "COO": "The Cooper Companies",
+    "CPAY": "Corpay Inc.",
+    "CPRT": "Copart Inc.",
+    "CPT": "Camden Property Trust",
+    "CRL": "Charles River Laboratories",
+    "CSGP": "CoStar Group Inc.",
+    "CTAS": "Cintas Corporation",
+    "CTLT": "Catalent Inc.",
+    "CTRA": "Coterra Energy Inc.",
+    "CTSH": "Cognizant Technology Solutions",
+    "CTVA": "Corteva Inc.",
+    "CZR": "Caesars Entertainment",
+    "DAL": "Delta Air Lines Inc.",
+    "DAY": "Dayforce Inc.",
+    "DD": "DuPont de Nemours Inc.",
+    "DECK": "Deckers Outdoor Corporation",
+    "DFS": "Discover Financial Services",
+    "DG": "Dollar General Corporation",
+    "DGX": "Quest Diagnostics",
+    "DHI": "D.R. Horton Inc.",
+    "DLR": "Digital Realty Trust",
+    "DLTR": "Dollar Tree Inc.",
+    "DOC": "Healthpeak Properties",
+    "DOV": "Dover Corporation",
+    "DOW": "Dow Inc.",
+    "DPZ": "Domino's Pizza Inc.",
+    "DRI": "Darden Restaurants",
+    "DTE": "DTE Energy Company",
+    "DUK": "Duke Energy Corporation",
+    "DVA": "DaVita Inc.",
+    "DVN": "Devon Energy Corporation",
+    "DXCM": "DexCom Inc.",
+    "EA": "Electronic Arts Inc.",
+    "EBAY": "eBay Inc.",
+    "ECL": "Ecolab Inc.",
+    "ED": "Consolidated Edison",
+    "EFX": "Equifax Inc.",
+    "EG": "Everest Group Ltd.",
+    "EIX": "Edison International",
+    "EL": "The Estée Lauder Companies",
+    "ELV": "Elevance Health Inc.",
+    "EMN": "Eastman Chemical Company",
+    "EMR": "Emerson Electric Co.",
+    "ENPH": "Enphase Energy Inc.",
+    "EOG": "EOG Resources Inc.",
+    "EPAM": "EPAM Systems Inc.",
+    "EQIX": "Equinix Inc.",
+    "EQR": "Equity Residential",
+    "EQT": "EQT Corporation",
+    "ES": "Eversource Energy",
+    "ESS": "Essex Property Trust",
+    "ETN": "Eaton Corporation",
+    "ETR": "Entergy Corporation",
+    "EVRG": "Evergy Inc.",
+    "EW": "Edwards Lifesciences",
+    "EXC": "Exelon Corporation",
+    "EXPD": "Expeditors International",
+    "EXPE": "Expedia Group Inc.",
+    "EXR": "Extra Space Storage Inc.",
+    "FANG": "Diamondback Energy",
+    "FAST": "Fastenal Company",
+    "FCX": "Freeport-McMoRan Inc.",
+    "FDS": "FactSet Research Systems",
+    "FDX": "FedEx Corporation",
+    "FE": "FirstEnergy Corp.",
+    "FFIV": "F5 Inc.",
+    "FICO": "Fair Isaac Corporation",
+    "FIS": "Fidelity National Info",
+    "FITB": "Fifth Third Bancorp",
+    "FMC": "FMC Corporation",
+    "FOX": "Fox Corporation (Class B)",
+    "FOXA": "Fox Corporation (Class A)",
+    "FRT": "Federal Realty Investment",
+    "FSLR": "First Solar Inc.",
+    "FTNT": "Fortinet Inc.",
+    "FTV": "Fortive Corporation",
+    "GD": "General Dynamics",
+    "GDDY": "GoDaddy Inc.",
+    "GEHC": "GE HealthCare Technologies",
+    "GEN": "Gen Digital Inc.",
+    "GEV": "GE Vernova Inc.",
+    "GILD": "Gilead Sciences Inc.",
+    "GIS": "General Mills Inc.",
+    "GL": "Globe Life Inc.",
+    "GLW": "Corning Incorporated",
+    "GM": "General Motors Company",
+    "GNRC": "Generac Holdings Inc.",
+    "GPC": "Genuine Parts Company",
+    "GPN": "Global Payments Inc.",
+    "GRMN": "Garmin Ltd.",
+    "GWW": "W.W. Grainger Inc.",
+    "HAL": "Halliburton Company",
+    "HAS": "Hasbro Inc.",
+    "HBAN": "Huntington Bancshares",
+    "HCA": "HCA Healthcare Inc.",
+    "HES": "Hess Corporation",
+    "HIG": "The Hartford Financial Services",
+    "HII": "Huntington Ingalls Industries",
+    "HLT": "Hilton Worldwide",
+    "HOLX": "Hologic Inc.",
+    "HPE": "Hewlett Packard Enterprise",
+    "HPQ": "HP Inc.",
+    "HRL": "Hormel Foods Corporation",
+    "HSIC": "Henry Schein Inc.",
+    "HST": "Host Hotels & Resorts",
+    "HSY": "The Hershey Company",
+    "HUBB": "Hubbell Incorporated",
+    "HUM": "Humana Inc.",
+    "HWM": "Howmet Aerospace Inc.",
+    "ICE": "Intercontinental Exchange",
+    "IDXX": "IDEXX Laboratories",
+    "IEX": "IDEX Corporation",
+    "IFF": "International Flavors & Fragrances",
+    "INCY": "Incyte Corporation",
+    "INVH": "Invitation Homes Inc.",
+    "IP": "International Paper",
+    "IPG": "The Interpublic Group",
+    "IQV": "IQVIA Holdings Inc.",
+    "IR": "Ingersoll Rand Inc.",
+    "IRM": "Iron Mountain Incorporated",
+    "ISRG": "Intuitive Surgical",
+    "IT": "Gartner Inc.",
+    "ITW": "Illinois Tool Works",
+    "IVZ": "Invesco Ltd.",
+    "J": "Jacobs Solutions Inc.",
+    "JBHT": "J.B. Hunt Transport",
+    "JBL": "Jabil Inc.",
+    "JCI": "Johnson Controls",
+    "JKHY": "Jack Henry & Associates",
+    "JNPR": "Juniper Networks Inc.",
+    "K": "Kellanova",
+    "KDP": "Keurig Dr Pepper Inc.",
+    "KEY": "KeyCorp",
+    "KEYS": "Keysight Technologies",
+    "KHC": "The Kraft Heinz Company",
+    "KIM": "Kimco Realty Corporation",
+    "KKR": "KKR & Co. Inc.",
+    "KLAC": "KLA Corporation",
+    "KMB": "Kimberly-Clark Corporation",
+    "KMI": "Kinder Morgan Inc.",
+    "KMX": "CarMax Inc.",
+    "KR": "The Kroger Co.",
+    "KVUE": "Kenvue Inc.",
+    "L": "Loews Corporation",
+    "LDOS": "Leidos Holdings Inc.",
+    "LEN": "Lennar Corporation",
+    "LH": "Labcorp Holdings Inc.",
+    "LHX": "L3Harris Technologies",
+    "LIN": "Linde plc",
+    "LKQ": "LKQ Corporation",
+    "LMT": "Lockheed Martin",
+    "LNT": "Alliant Energy Corporation",
+    "LOW": "Lowe's Companies",
+    "LRCX": "Lam Research",
+    "LULU": "Lululemon Athletica",
+    "LUV": "Southwest Airlines",
+    "LVS": "Las Vegas Sands",
+    "LW": "Lamb Weston Holdings",
+    "LYB": "LyondellBasell Industries",
+    "LYV": "Live Nation Entertainment",
+    "MAA": "Mid-America Apartment",
+    "MAR": "Marriott International",
+    "MAS": "Masco Corporation",
+    "MCD": "McDonald's Corporation",
+    "MCHP": "Microchip Technology",
+    "MCK": "McKesson Corporation",
+    "MCO": "Moody's Corporation",
+    "MDLZ": "Mondelez International",
+    "MDT": "Medtronic plc",
+    "MET": "MetLife Inc.",
+    "MGM": "MGM Resorts International",
+    "MHK": "Mohawk Industries Inc.",
+    "MKC": "McCormick & Company",
+    "MKTX": "MarketAxess Holdings",
+    "MLM": "Martin Marietta Materials",
+    "MMC": "Marsh & McLennan",
+    "MMM": "3M Company",
+    "MNST": "Monster Beverage Corporation",
+    "MO": "Altria Group Inc.",
+    "MOH": "Molina Healthcare",
+    "MOS": "The Mosaic Company",
+    "MPC": "Marathon Petroleum",
+    "MPWR": "Monolithic Power Systems",
+    "MRK": "Merck & Co. Inc.",
+    "MRNA": "Moderna Inc.",
+    "MRO": "Marathon Oil Corporation",
+    "MSCI": "MSCI Inc.",
+    "MSI": "Motorola Solutions Inc.",
+    "MTB": "M&T Bank Corporation",
+    "MTCH": "Match Group Inc.",
+    "MTD": "Mettler-Toledo",
+    "MU": "Micron Technology",
+    "NCLH": "Norwegian Cruise Line",
+    "NDAQ": "Nasdaq Inc.",
+    "NDSN": "Nordson Corporation",
+    "NEE": "NextEra Energy",
+    "NEM": "Newmont Corporation",
+    "NI": "NiSource Inc.",
+    "NKE": "NIKE Inc.",
+    "NOC": "Northrop Grumman",
+    "NOW": "ServiceNow Inc.",
+    "NRG": "NRG Energy Inc.",
+    "NSC": "Norfolk Southern",
+    "NTAP": "NetApp Inc.",
+    "NTRS": "Northern Trust",
+    "NUE": "Nucor Corporation",
+    "NVR": "NVR Inc.",
+    "NWS": "News Corporation (Class B)",
+    "NWSA": "News Corporation (Class A)",
+    "NXPI": "NXP Semiconductors N.V.",
+    "O": "Realty Income",
+    "ODFL": "Old Dominion Freight Line",
+    "OKE": "ONEOK Inc.",
+    "OMC": "Omnicom Group Inc.",
+    "ON": "ON Semiconductor",
+    "ORLY": "O'Reilly Automotive",
+    "OTIS": "Otis Worldwide",
+    "OXY": "Occidental Petroleum",
+    "PANW": "Palo Alto Networks",
+    "PARA": "Paramount Global",
+    "PAYC": "Paycom Software Inc.",
+    "PAYX": "Paychex Inc.",
+    "PCAR": "PACCAR Inc.",
+    "PCG": "PG&E Corporation",
+    "PEG": "Public Service Enterprise",
+    "PEP": "PepsiCo Inc.",
+    "PFG": "Principal Financial Group",
+    "PGR": "Progressive Corporation",
+    "PH": "Parker-Hannifin",
+    "PHM": "PulteGroup Inc.",
+    "PKG": "Packaging Corporation",
+    "PLD": "Prologis Inc.",
+    "PM": "Philip Morris International",
+    "PNC": "PNC Financial Services",
+    "PNR": "Pentair plc",
+    "PNW": "Pinnacle West Capital",
+    "PODD": "Insulet Corporation",
+    "POOL": "Pool Corporation",
+    "PPG": "PPG Industries",
+    "PPL": "PPL Corporation",
+    "PRU": "Prudential Financial",
+    "PSA": "Public Storage",
+    "PSX": "Phillips 66",
+    "PTC": "PTC Inc.",
+    "PWR": "Quanta Services",
+    "PYPL": "PayPal Holdings",
+    "QRVO": "Qorvo Inc.",
+    "RCL": "Royal Caribbean",
+    "REG": "Regency Centers",
+    "REGN": "Regeneron Pharmaceuticals",
+    "RF": "Regions Financial",
+    "RJF": "Raymond James Financial",
+    "RL": "Ralph Lauren Corporation",
+    "RMD": "ResMed Inc.",
+    "ROK": "Rockwell Automation",
+    "ROL": "Rollins Inc.",
+    "ROP": "Roper Technologies Inc.",
+    "ROST": "Ross Stores Inc.",
+    "RSG": "Republic Services",
+    "RTX": "RTX Corporation",
+    "RVTY": "Revvity Inc.",
+    "SBAC": "SBA Communications Corp.",
+    "SBUX": "Starbucks Corporation",
+    "SCHW": "Charles Schwab",
+    "SHW": "Sherwin-Williams",
+    "SJM": "J. M. Smucker",
+    "SLB": "SLB",
+    "SMCI": "Super Micro Computer",
+    "SNA": "Snap-on Incorporated",
+    "SNPS": "Synopsys Inc.",
+    "SO": "Southern Company",
+    "SOLV": "Solventum Corporation",
+    "SPG": "Simon Property Group",
+    "SPGI": "S&P Global Inc.",
+    "SRE": "Sempra",
+    "STE": "STERIS plc",
+    "STLD": "Steel Dynamics",
+    "STT": "State Street",
+    "STX": "Seagate Technology",
+    "STZ": "Constellation Brands",
+    "SWK": "Stanley Black & Decker",
+    "SWKS": "Skyworks Solutions",
+    "SYF": "Synchrony Financial",
+    "SYK": "Stryker Corporation",
+    "SYY": "Sysco Corporation",
+    "T": "AT&T Inc.",
+    "TAP": "Molson Coors",
+    "TDG": "TransDigm Group",
+    "TDY": "Teledyne Technologies",
+    "TECH": "Bio-Techne",
+    "TEL": "TE Connectivity plc",
+    "TER": "Teradyne Inc.",
+    "TFC": "Truist Financial",
+    "TFX": "Teleflex Incorporated",
+    "TGT": "Target Corporation",
+    "TJX": "TJX Companies",
+    "TMO": "Thermo Fisher Scientific",
+    "TMUS": "T-Mobile US Inc.",
+    "TPR": "Tapestry Inc.",
+    "TRGP": "Targa Resources",
+    "TRMB": "Trimble Inc.",
+    "TROW": "T. Rowe Price",
+    "TRV": "Travelers Companies",
+    "TSCO": "Tractor Supply Company",
+    "TSN": "Tyson Foods",
+    "TT": "Trane Technologies plc",
+    "TTWO": "Take-Two Interactive",
+    "TXN": "Texas Instruments",
+    "TXT": "Textron Inc.",
+    "TYL": "Tyler Technologies Inc.",
+    "UAL": "United Airlines",
+    "UBER": "Uber Technologies",
+    "UDR": "UDR Inc.",
+    "UHS": "Universal Health Services",
+    "ULTA": "Ulta Beauty Inc.",
+    "UNH": "UnitedHealth Group",
+    "UNP": "Union Pacific",
+    "UPS": "United Parcel Service",
+    "URI": "United Rentals",
+    "USB": "U.S. Bancorp",
+    "V": "Visa Inc.",
+    "VICI": "VICI Properties",
+    "VLO": "Valero Energy",
+    "VLTO": "Veralto Corporation",
+    "VMC": "Vulcan Materials",
+    "VRSK": "Verisk Analytics",
+    "VRSN": "VeriSign Inc.",
+    "VRTX": "Vertex Pharmaceuticals",
+    "VST": "Vistra Corp.",
+    "VTR": "Ventas Inc.",
+    "VTRS": "Viatris Inc.",
+    "VZ": "Verizon Communications",
+    "WAB": "Westinghouse Air Brake Tech",
+    "WAT": "Waters Corporation",
+    "WBA": "Walgreens Boots Alliance",
+    "WBD": "Warner Bros. Discovery",
+    "WDC": "Western Digital",
+    "WEC": "WEC Energy Group",
+    "WELL": "Welltower Inc.",
+    "WFC": "Wells Fargo",
+    "WM": "Waste Management",
+    "WMB": "Williams Companies",
+    "WMT": "Walmart Inc.",
+    "WRB": "W. R. Berkley Corporation",
+    "WST": "West Pharmaceutical Services",
+    "WTW": "Willis Towers Watson",
+    "WY": "Weyerhaeuser Company",
+    "WYNN": "Wynn Resorts",
+    "XEL": "Xcel Energy",
+    "XOM": "Exxon Mobil",
+    "XYL": "Xylem Inc.",
+    "YUM": "Yum! Brands",
+    "ZBH": "Zimmer Biomet",
+    "ZBRA": "Zebra Technologies",
+    "ZTS": "Zoetis Inc.",
 }
 
 def construir_diccionario_maestro():
     top10 = dict(list(TOP_10_CRIPTOS.items())[:10])
-    bolsa300 = dict(list(BOLSA_EEUU_300.items())[:300])
+    bolsa500 = dict(list(BOLSA_EEUU_500.items())[:500])
     maestro = {}
     maestro.update(top10)
-    for k, v in bolsa300.items():
+    for k, v in bolsa500.items():
         if k not in maestro:
             maestro[k] = v
     return maestro
@@ -598,7 +1011,8 @@ def construir_diccionario_maestro():
 diccionario_activos = construir_diccionario_maestro()
 lista_tickers = list(diccionario_activos.keys())
 lista_top10_criptos = list(TOP_10_CRIPTOS.keys())[:10]
-lista_bolsa_300 = [k for k in list(BOLSA_EEUU_300.keys())[:300] if k not in TOP_10_CRIPTOS]
+lista_bolsa_300 = [k for k in list(BOLSA_EEUU_500.keys())[:300] if k not in TOP_10_CRIPTOS]
+lista_bolsa_500 = [k for k in list(BOLSA_EEUU_500.keys())[:500] if k not in TOP_10_CRIPTOS]
 
 # =========================================================================
 # FUNCIONES DE EXTRACCIÓN Y LIMPIEZA DE DATOS
@@ -638,7 +1052,7 @@ def descargar_datos(ticker, intervalo="1d", periodo="6mo"):
             }).dropna()
             return df_4h
         elif intervalo == "1w":
-            df = yf.download(ticker, period="2y", interval="1wk", progress=False)
+            df = yf.download(ticker, period="5y", interval="1wk", progress=False)
             if df is not None and not df.empty and isinstance(df.columns, pd.MultiIndex):
                 df.columns = df.columns.get_level_values(0)
             return df
@@ -724,7 +1138,6 @@ def obtener_cnn_fear_greed_completo():
 
 @st.cache_data(ttl=600)
 def obtener_cripto_fear_greed_completo():
-    """Consulta Alternative.me (limit=31) para lectura actual, comparativas y serie histórica real."""
     out = {
         "score": None,
         "rating": "N/D",
@@ -765,7 +1178,6 @@ def obtener_cripto_fear_greed_completo():
 
 @st.cache_data(ttl=300)
 def obtener_flujo_compradores_vendedores_real():
-    """Calcula flujo/presión compradora vs vendedora real del momento desde datos de mercado en vivo."""
     datos = {
         "fuente_ls": "N/D",
         "long_pct": None,
@@ -774,7 +1186,6 @@ def obtener_flujo_compradores_vendedores_real():
         "muestra_velas": [],
         "ok": False
     }
-    # 1. Ratio Long/Short real de cuentas en Binance Futures (BTCUSDT, 1h) si está accesible
     try:
         url_ls = "https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=1h&limit=1"
         r_ls = requests.get(url_ls, timeout=6)
@@ -794,7 +1205,6 @@ def obtener_flujo_compradores_vendedores_real():
     except Exception:
         pass
 
-    # 2. Presión alcista/bajista real por cierre vs apertura y volumen en velas 1D recientes de activos clave
     activos_flujo = ["BTC-USD", "SPY", "QQQ", "NVDA", "GLD"]
     for tk in activos_flujo:
         df_f = descargar_datos(tk, intervalo="1d", periodo="1mo")
@@ -808,7 +1218,6 @@ def obtener_flujo_compradores_vendedores_real():
             pct_alc = round((alcistas / total_v) * 100, 1)
             pct_baj = round((bajistas / total_v) * 100, 1)
 
-            # Volumen en velas alcistas vs bajistas
             mask_up = cls > opn
             mask_dn = cls < opn
             vol_up = float(vol[mask_up].sum()) if mask_up.any() else 0.0
@@ -837,7 +1246,7 @@ def obtener_sentimiento_mercado():
     }
 
 # =========================================================================
-# CÁLCULO DE INDICADORES TÉCNICOS Y DIVERGENCIAS
+# CÁLCULO DE INDICADORES TÉCNICOS, MEDIAS SIMPLES (MA) Y DIVERGENCIAS
 # =========================================================================
 def calcular_indicadores(df):
     if df is None or len(df) < 30:
@@ -848,10 +1257,18 @@ def calcular_indicadores(df):
     high = limpiar_serie(df["High"])
     low = limpiar_serie(df["Low"])
 
+    # EMAs para módulos 1-6
     df["EMA_10"] = close.ewm(span=10, adjust=False).mean()
     df["EMA_55"] = close.ewm(span=55, adjust=False).mean()
     df["EMA_200"] = close.ewm(span=200, adjust=False).mean()
 
+    # Medias Móviles Simples (MA 20, 40, 100 y 200) para Módulo 7 (Atención Urgente)
+    df["MA_20"] = close.rolling(window=20).mean()
+    df["MA_40"] = close.rolling(window=40).mean()
+    df["MA_100"] = close.rolling(window=100).mean()
+    df["MA_200"] = close.rolling(window=200).mean()
+
+    # RSI (14) suavizado Wilder
     delta = close.diff()
     gain = delta.clip(lower=0)
     loss = -delta.clip(upper=0)
@@ -860,6 +1277,7 @@ def calcular_indicadores(df):
     rs = avg_gain / avg_loss.replace(0, np.nan)
     df["RSI"] = (100 - (100 / (1 + rs))).fillna(50.0)
 
+    # Squeeze Momentum Indicator
     basis = close.rolling(window=20).mean()
     dev = 2.0 * close.rolling(window=20).std()
     upper_bb = basis + dev
@@ -930,7 +1348,7 @@ def detectar_divergencias(df):
     return div, triv, senal
 
 # =========================================================================
-# FUNCIÓN DE GRÁFICO INSTITUCIONAL (VELAS + EMAs + RSI + SQUEEZE)
+# FUNCIÓN DE GRÁFICO INSTITUCIONAL (MÓDULOS 1-6)
 # =========================================================================
 def mostrar_grafico_institucional(ticker_sym, nombre_activo, intervalo="1d"):
     periodo_map = {"1h": "1mo", "4h": "2mo", "1d": "6mo", "1w": "2y"}
@@ -989,6 +1407,54 @@ def mostrar_grafico_institucional(ticker_sym, nombre_activo, intervalo="1d"):
     st.plotly_chart(fig, use_container_width=True)
 
 # =========================================================================
+# FUNCIÓN DE GRÁFICO CON MEDIAS SIMPLES (MA 20, 40, 100 Y 200) PARA MÓDULO 7
+# =========================================================================
+def mostrar_grafico_ma_urgente(ticker_sym, nombre_activo, intervalo="1d"):
+    periodo_map = {"1d": "1y", "1w": "5y"}
+    df = descargar_datos(ticker_sym, intervalo=intervalo, periodo=periodo_map.get(intervalo, "1y"))
+    df_ind = calcular_indicadores(df)
+
+    if df_ind is None or df_ind.empty:
+        st.warning(f"No se pudieron cargar velas suficientes para {ticker_sym} en {intervalo}.")
+        return
+
+    fig = make_subplots(
+        rows=2, cols=1,
+        shared_xaxes=True,
+        vertical_spacing=0.05,
+        row_heights=[0.72, 0.28],
+        subplot_titles=(
+            f"{nombre_activo} ({ticker_sym}) — {intervalo.upper()} | MA 20, 40, 100 y 200",
+            "RSI (14)"
+        )
+    )
+
+    fig.add_trace(go.Candlestick(
+        x=df_ind.index,
+        open=df_ind["Open"], high=df_ind["High"],
+        low=df_ind["Low"], close=df_ind["Close"],
+        name="Precio"
+    ), row=1, col=1)
+
+    fig.add_trace(go.Scatter(x=df_ind.index, y=df_ind["MA_20"], line=dict(color="#00e5ff", width=1.4), name="MA 20"), row=1, col=1)
+    fig.add_trace(go.Scatter(x=df_ind.index, y=df_ind["MA_40"], line=dict(color="#ffb300", width=1.5), name="MA 40"), row=1, col=1)
+    fig.add_trace(go.Scatter(x=df_ind.index, y=df_ind["MA_100"], line=dict(color="#ab47bc", width=1.8), name="MA 100"), row=1, col=1)
+    fig.add_trace(go.Scatter(x=df_ind.index, y=df_ind["MA_200"], line=dict(color="#ffffff", width=2.2), name="MA 200"), row=1, col=1)
+
+    fig.add_trace(go.Scatter(x=df_ind.index, y=df_ind["RSI"], line=dict(color="#00f2fe", width=1.6), name="RSI 14"), row=2, col=1)
+    fig.add_hline(y=70, line_dash="dash", line_color="red", row=2, col=1)
+    fig.add_hline(y=30, line_dash="dash", line_color="green", row=2, col=1)
+
+    fig.update_layout(
+        height=700,
+        template="plotly_dark",
+        xaxis_rangeslider_visible=False,
+        showlegend=True,
+        margin=dict(l=20, r=20, t=50, b=20)
+    )
+    st.plotly_chart(fig, use_container_width=True)
+
+# =========================================================================
 # BARRA LATERAL Y SENTIMIENTO GLOBAL
 # =========================================================================
 st.sidebar.title("🧭 Navegación Pro")
@@ -1000,7 +1466,8 @@ modulo = st.sidebar.radio(
         "3. 🎯 Confluencia Multitemporal & Gráfico Pro",
         "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)",
         "5. 🔎 Búsqueda de Activo Individual",
-        "6. 📈 Opciones & Flujo Institucional (Smart Money)"
+        "6. 📈 Opciones & Flujo Institucional (Smart Money)",
+        "7. 🚨 Detección de Activos - Atención Urgente"
     ]
 )
 
@@ -1020,7 +1487,7 @@ if cnn_info["ok"] and cnn_info["score"] is not None:
 else:
     st.sidebar.metric("CNN Fear & Greed (Bolsa)", "N/D", "Sin respuesta CNN")
 
-st.sidebar.caption(f"Universo activo: {len(lista_top10_criptos)} Criptos Top + {len(lista_bolsa_300)} Bolsa EE. UU.")
+st.sidebar.caption(f"Universo activo: {len(lista_top10_criptos)} Criptos Top + {len(lista_bolsa_500)} Bolsa EE. UU.")
 
 st.title("📊 Sistema de Inteligencia Financiera Pro")
 
@@ -1028,7 +1495,7 @@ st.title("📊 Sistema de Inteligencia Financiera Pro")
 # MÓDULO 1: ESCÁNER CUANTITATIVO GENERAL
 # =========================================================================
 if modulo == "1. 🔍 Escáner Cuantitativo General":
-    st.subheader("🔍 Escáner Cuantitativo General (Top 10 Cripto + 300 Bolsa EE. UU.)")
+    st.subheader("🔍 Escáner Cuantitativo General (Top 10 Cripto + Bolsa EE. UU.)")
     col1, col2, col3 = st.columns(3)
     with col1:
         tf_m1 = st.selectbox("Temporalidad de Análisis:", ["1h", "4h", "1d", "1w"], index=2)
@@ -1200,7 +1667,6 @@ elif modulo == "3. 🎯 Confluencia Multitemporal & Gráfico Pro":
 elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
     st.subheader("🌡️ Termómetro de Sentimiento: Bolsa (CNN) & Cripto (Alternative.me)")
 
-    # --- SECCIÓN A: CNN FEAR & GREED (BOLSA) ---
     st.markdown("### 🇺🇸 CNN Business Fear & Greed Index (cnn.com/markets/fear-and-greed)")
     if not cnn_info["ok"] or cnn_info["score"] is None:
         st.error("No se pudo obtener la lectura en vivo desde el endpoint oficial de CNN (`production.dataviz.cnn.io`).")
@@ -1262,7 +1728,6 @@ elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
 
     st.markdown("---")
 
-    # --- SECCIÓN B: CRIPTO FEAR & GREED (FORMATO SIMILAR A CNN) ---
     st.markdown("### 🪙 Crypto Fear & Greed Index (api.alternative.me)")
     if not cripto_info["ok"] or cripto_info["score"] is None:
         st.error("No se pudo obtener el índice Cripto desde Alternative.me en este momento.")
@@ -1315,7 +1780,6 @@ elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
 
     st.markdown("---")
 
-    # --- SECCIÓN C: COMPRADORES VS VENDEDORES (DATOS REALES DEL MOMENTO) ---
     st.markdown("### ⚖️ Presión Compradores vs. Vendedores (Datos Reales del Momento)")
     flujo_data = obtener_flujo_compradores_vendedores_real()
 
@@ -1351,7 +1815,6 @@ elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
         df_flujo = pd.DataFrame(flujo_data["muestra_velas"])
         st.dataframe(df_flujo, use_container_width=True)
 
-        # Gráfico de barras reales por activo (% velas alcistas vs bajistas en el último mes)
         activos_lbl = df_flujo["Activo"].tolist()
         alc_vals = [float(str(x).split("%")[0]) for x in df_flujo["Velas Alcistas (1M)"]]
         baj_vals = [float(str(x).split("%")[0]) for x in df_flujo["Velas Bajistas (1M)"]]
@@ -1422,7 +1885,7 @@ elif modulo == "6. 📈 Opciones & Flujo Institucional (Smart Money)":
     with col_f1:
         tipo_filtro_opt = st.selectbox(
             "Universo de Activos:",
-            ["Solo Acciones y ETFs (Recomendado)", "Solo Acciones", "Solo ETFs", "Todos (Top 10 Cripto + 300 Bolsa)"],
+            ["Solo Acciones y ETFs (Recomendado)", "Solo Acciones", "Solo ETFs", "Todos (Top 10 Cripto + Bolsa)"],
             index=0
         )
     with col_f2:
@@ -1518,7 +1981,8 @@ elif modulo == "6. 📈 Opciones & Flujo Institucional (Smart Money)":
         return info_corto, info_med
 
     if st.button("🚀 Ejecutar Escáner de Opciones (4H, 1D y 1W)"):
-        candidatos = [t for t in lista_tickers if es_candidato_opciones(t, tipo_filtro_opt)]
+        base_opt_tickers = lista_top10_criptos + lista_bolsa_300
+        candidatos = [t for t in base_opt_tickers if es_candidato_opciones(t, tipo_filtro_opt)]
         filas_corto = []
         filas_mediano = []
 
@@ -1635,3 +2099,177 @@ elif modulo == "6. 📈 Opciones & Flujo Institucional (Smart Money)":
         st.info("No se encontraron acciones/ETFs en extremos con los filtros actuales. Prueba ajustar el umbral de RSI.")
     else:
         st.info("Configura los filtros arriba y haz clic en **Ejecutar Escáner de Opciones (4H, 1D y 1W)**.")
+
+# =========================================================================
+# MÓDULO 7: DETECCIÓN DE ACTIVOS - ATENCIÓN URGENTE (MA 20, 40, 100 Y 200)
+# =========================================================================
+elif modulo == "7. 🚨 Detección de Activos - Atención Urgente":
+    st.subheader("🚨 Detección de Activos - Atención Urgente (MA 20, 40, 100 y 200)")
+    st.write("Detecta activos de entre los **500 principales de la bolsa EE. UU.** (acciones, ETFs, índices y futuros clave) en **Diario (1D) y Semanal (1W)** que se acercan a sus **Medias Móviles Simples MA 100 y/o MA 200**, separando **Gráficos Alcistas** (retrocesos a soporte) y **Gráficos Bajistas** (rebotes a resistencia).")
+
+    col_u1, col_u2, col_u3, col_u4 = st.columns(4)
+    with col_u1:
+        tf_urgente = st.selectbox(
+            "Temporalidad a escanear:",
+            ["Ambas (Diario 1D y Semanal 1W)", "Solo Diario (1D)", "Solo Semanal (1W)"],
+            index=0
+        )
+    with col_u2:
+        margen_1d = st.slider("Cercanía máxima en 1D (%):", min_value=0.5, max_value=6.0, value=2.5, step=0.5)
+    with col_u3:
+        margen_1w = st.slider("Cercanía máxima en 1W (%):", min_value=1.0, max_value=10.0, value=4.0, step=0.5)
+    with col_u4:
+        limite_m7 = st.slider("Cantidad de activos Top Bolsa:", 50, len(lista_bolsa_500), min(300, len(lista_bolsa_500)))
+
+    def evaluar_ma_urgente(df_ind, tf_label, tol_pct):
+        """Evalúa cercanía a MA 100 / MA 200 usando exclusivamente Medias Móviles Simples (MA 20, 40, 100, 200)."""
+        if df_ind is None or len(df_ind) < 205:
+            return None
+
+        close_s = limpiar_serie(df_ind["Close"])
+        ma20_s = limpiar_serie(df_ind["MA_20"])
+        ma40_s = limpiar_serie(df_ind["MA_40"])
+        ma100_s = limpiar_serie(df_ind["MA_100"])
+        ma200_s = limpiar_serie(df_ind["MA_200"])
+        rsi_s = limpiar_serie(df_ind["RSI"])
+
+        precio = float(close_s.iloc[-1])
+        ma20 = float(ma20_s.iloc[-1])
+        ma40 = float(ma40_s.iloc[-1])
+        ma100 = float(ma100_s.iloc[-1])
+        ma200 = float(ma200_s.iloc[-1])
+        ma200_prev = float(ma200_s.iloc[-5])
+        rsi_val = float(rsi_s.iloc[-1])
+
+        if any(np.isnan(x) or x <= 0 for x in [precio, ma20, ma40, ma100, ma200, ma200_prev]):
+            return None
+
+        dist_100 = ((precio - ma100) / ma100) * 100.0
+        dist_200 = ((precio - ma200) / ma200) * 100.0
+
+        cerca_100 = abs(dist_100) <= tol_pct
+        cerca_200 = abs(dist_200) <= tol_pct
+
+        if not (cerca_100 or cerca_200):
+            return None
+
+        zonas = []
+        if cerca_100:
+            zonas.append(f"MA 100 ({dist_100:+.2f}%)")
+        if cerca_200:
+            zonas.append(f"MA 200 ({dist_200:+.2f}%)")
+
+        # Lectura de estructura con MA 20, 40, 100 y 200
+        pendiente_200_alcista = ma200 >= ma200_prev
+        estructura_alcista = (ma100 > ma200 and pendiente_200_alcista and precio >= ma200 * (1 - tol_pct / 100.0))
+        estructura_bajista = (ma100 < ma200 and not pendiente_200_alcista and precio <= ma200 * (1 + tol_pct / 100.0))
+
+        # Posición de MA 20 y MA 40 como contexto de impulso
+        if ma20 > ma40 > ma100:
+            alineacion_ma = "MA20 > MA40 > MA100 (Impulso Alcista)"
+        elif ma20 < ma40 < ma100:
+            alineacion_ma = "MA20 < MA40 < MA100 (Impulso Bajista)"
+        else:
+            alineacion_ma = f"MA20: {ma20:,.2f} | MA40: {ma40:,.2f}"
+
+        if estructura_alcista:
+            return {
+                "regimen": "ALCISTA",
+                "Temporalidad": tf_label,
+                "Precio": round(precio, 2),
+                "MA 20": round(ma20, 2),
+                "MA 40": round(ma40, 2),
+                "MA 100": round(ma100, 2),
+                "MA 200": round(ma200, 2),
+                "Zona en Prueba": " | ".join(zonas),
+                "Contexto MA": alineacion_ma,
+                "RSI (14)": round(rsi_val, 1),
+                "Alerta": "🟢 Retroceso Alcista en Soporte MA"
+            }
+        elif estructura_bajista:
+            return {
+                "regimen": "BAJISTA",
+                "Temporalidad": tf_label,
+                "Precio": round(precio, 2),
+                "MA 20": round(ma20, 2),
+                "MA 40": round(ma40, 2),
+                "MA 100": round(ma100, 2),
+                "MA 200": round(ma200, 2),
+                "Zona en Prueba": " | ".join(zonas),
+                "Contexto MA": alineacion_ma,
+                "RSI (14)": round(rsi_val, 1),
+                "Alerta": "🔴 Rebote Bajista en Resistencia MA"
+            }
+        return None
+
+    if st.button("🚨 Escanear Atención Urgente (MA 20 / 40 / 100 / 200)"):
+        alcistas_urg = []
+        bajistas_urg = []
+
+        sub_m7 = lista_bolsa_500[:limite_m7]
+        prog7 = st.progress(0)
+        total_m7 = max(len(sub_m7), 1)
+
+        escanear_1d = tf_urgente in ["Ambas (Diario 1D y Semanal 1W)", "Solo Diario (1D)"]
+        escanear_1w = tf_urgente in ["Ambas (Diario 1D y Semanal 1W)", "Solo Semanal (1W)"]
+
+        for idx, tk in enumerate(sub_m7):
+            nombre_tk = diccionario_activos[tk]
+
+            if escanear_1d:
+                df_d = descargar_datos(tk, intervalo="1d", periodo="2y")
+                ind_d = calcular_indicadores(df_d)
+                res_d = evaluar_ma_urgente(ind_d, "1D (Diario)", margen_1d)
+                if res_d:
+                    fila_d = {"Símbolo": tk, "Activo": nombre_tk, **{k: v for k, v in res_d.items() if k != "regimen"}}
+                    if res_d["regimen"] == "ALCISTA":
+                        alcistas_urg.append(fila_d)
+                    else:
+                        bajistas_urg.append(fila_d)
+
+            if escanear_1w:
+                df_w = descargar_datos(tk, intervalo="1w", periodo="5y")
+                ind_w = calcular_indicadores(df_w)
+                res_w = evaluar_ma_urgente(ind_w, "1W (Semanal)", margen_1w)
+                if res_w:
+                    fila_w = {"Símbolo": tk, "Activo": nombre_tk, **{k: v for k, v in res_w.items() if k != "regimen"}}
+                    if res_w["regimen"] == "ALCISTA":
+                        alcistas_urg.append(fila_w)
+                    else:
+                        bajistas_urg.append(fila_w)
+
+            prog7.progress((idx + 1) / total_m7)
+
+        prog7.empty()
+        st.session_state["m7_alcistas"] = pd.DataFrame(alcistas_urg) if alcistas_urg else pd.DataFrame()
+        st.session_state["m7_bajistas"] = pd.DataFrame(bajistas_urg) if bajistas_urg else pd.DataFrame()
+        st.success(f"Escaneo de Atención Urgente completado sobre {len(sub_m7)} activos.")
+
+    if "m7_alcistas" in st.session_state or "m7_bajistas" in st.session_state:
+        df_alc_m7 = st.session_state.get("m7_alcistas", pd.DataFrame())
+        df_baj_m7 = st.session_state.get("m7_bajistas", pd.DataFrame())
+
+        st.markdown("### 🟢 1. Gráficos Alcistas en Retroceso hacia MA 100 / MA 200 (Oportunidad de Compra / Call)")
+        if not df_alc_m7.empty:
+            st.dataframe(df_alc_m7, use_container_width=True)
+        else:
+            st.info("No se detectaron activos alcistas dentro del margen configurado cerca de MA 100 o MA 200.")
+
+        st.markdown("### 🔴 2. Gráficos Bajistas en Rebote hacia Resistencia MA 100 / MA 200 (Oportunidad de Corto / Put)")
+        if not df_baj_m7.empty:
+            st.dataframe(df_baj_m7, use_container_width=True)
+        else:
+            st.info("No se detectaron activos bajistas dentro del margen configurado cerca de MA 100 o MA 200.")
+
+        frames_m7 = [f for f in [df_alc_m7, df_baj_m7] if not f.empty]
+        if frames_m7:
+            todos_m7 = pd.concat(frames_m7).drop_duplicates(subset=["Símbolo"])
+            col_g7_1, col_g7_2 = st.columns(2)
+            with col_g7_1:
+                sel_m7 = st.selectbox("Inspeccionar gráfico con MA 20, 40, 100 y 200:", todos_m7["Símbolo"].tolist(), key="sel_m7_graf")
+            with col_g7_2:
+                tf_m7_graf = st.selectbox("Temporalidad a visualizar:", ["1d", "1w"], index=0, key="tf_m7_graf")
+            if sel_m7:
+                mostrar_grafico_ma_urgente(sel_m7, diccionario_activos.get(sel_m7, sel_m7), intervalo=tf_m7_graf)
+    else:
+        st.info("Ajusta los márgenes de cercanía y haz clic en **🚨 Escanear Atención Urgente (MA 20 / 40 / 100 / 200)**.")
