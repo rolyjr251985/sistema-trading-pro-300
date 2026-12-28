@@ -144,3 +144,27 @@ def test_modulo_3(app):
     app.session_state["confluencia_elegido"] = "GC=F"
     app.run()
     assert not app.exception and "Oro" in textos(app)
+
+
+def test_modulo_4_sin_internet_lo_dice(app):
+    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[3]).run()
+    next(b for b in app.button if "Revisar el clima" in b.label).click().run()
+    assert not app.exception
+    assert "No respondieron: CFTC" in textos(app) and "Ojo, puede pasar esto" in textos(app)
+
+
+def test_modulo_4_con_todas_las_fuentes(app, monkeypatch):
+    import pandas as pd
+
+    from radar import sentimiento
+    pos = pd.DataFrame({"Mercado": list(sentimiento.CONTRATOS.values()), "Compradores": 62.0,
+                        "Vendedores": 38.0, "Percentil": 95.0, "Grandes": 40.0, "Percentil grandes": 20.0,
+                        "Fecha": pd.Timestamp("2026-12-22")})
+    monkeypatch.setattr(sentimiento, "leer_posiciones", lambda: pos)
+    monkeypatch.setattr(sentimiento, "leer_financiacion", lambda: {"anual": 35.0, "percentil": 96.0})
+    monkeypatch.setattr(sentimiento, "leer_opciones", lambda x: {
+        "Activo": x, "Calls %": 60.0, "Puts %": 40.0, "Puts por call": .67, "Puts por call (abiertos)": .9})
+    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[3]).run()
+    next(b for b in app.button if "Revisar el clima" in b.label).click().run()
+    assert not app.exception and "No respondieron" not in textos(app)
+    assert "muy compradores en Bitcoin" in textos(app)

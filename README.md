@@ -24,11 +24,17 @@ materias primas y criptomonedas. **Solo informa:** no envía órdenes ni se cone
 - "Frente al S&P" compara el cambio de los últimos 3 meses.
 - Con 300 series de precios al azar, el 10 % dio confluencia en 2 o más temporalidades y el 3 % en 3 o más. Falta probarlo con datos históricos.
 
+## Módulo 4: Clima del mercado y sentimiento
+- Clima: tendencia y media de 200 días del S&P 500 y el Nasdaq, VIX y cuántas de las 500 acciones más grandes están sobre su media de 200 días. Para Bitcoin, su tendencia y su media de 200 días.
+- Multitud (0 a 100): promedio de miedo y codicia, inversionistas pequeños en futuros, opciones según CNN y, en Bitcoin, compras con dinero prestado. Se lee al revés: si casi todos compran, cuidado.
+- Fuentes gratis: Yahoo, CNN, Alternative.me, CFTC (semanal) y Kraken. Si una no responde, la pantalla lo dice.
+- Los umbrales de los avisos son reglas generales. Falta probarlos con datos históricos.
+
 ## Carpetas
 | Ruta | Contenido |
 |---|---|
-| `app.py` | Pantalla principal y módulos 4 a 7 |
-| `radar/` | Módulos 1, 2 y 3, y ficha de cada activo |
+| `app.py` | Pantalla principal y módulos 5 a 7 |
+| `radar/` | Módulos 1 a 4, y ficha de cada activo |
 | `data/` | Listas de activos y descripciones en español |
 | `scripts/actualizar_universo.py` | Actualiza la lista de acciones |
 | `tests/` | Pruebas automáticas, con precios falsos |

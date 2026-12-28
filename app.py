@@ -15,6 +15,7 @@ from radar import indicadores as ind_radar
 from radar.datos import velas_4h
 from radar.universo import CRIPTOS, seleccionar, tipo_mercado
 from radar.vista import mostrar_ficha, mostrar_radar
+from radar.vista_clima import mostrar_clima
 from radar.vista_confluencia import mostrar_confluencia
 from radar.vista_extremos import mostrar_extremos
 
@@ -1170,66 +1171,6 @@ def obtener_cripto_fear_greed_completo():
         out["ok"] = False
     return out
 
-@st.cache_data(ttl=300)
-def obtener_flujo_compradores_vendedores_real():
-    datos = {
-        "fuente_ls": "N/D",
-        "long_pct": None,
-        "short_pct": None,
-        "ls_ratio": None,
-        "muestra_velas": [],
-        "ok": False
-    }
-    try:
-        url_ls = "https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=1h&limit=1"
-        r_ls = requests.get(url_ls, timeout=6)
-        if r_ls.status_code == 200:
-            arr = r_ls.json()
-            if arr and isinstance(arr, list):
-                row = arr[0]
-                long_r = float(row.get("longAccount", 0))
-                short_r = float(row.get("shortAccount", 0))
-                if (long_r + short_r) > 0:
-                    total_r = long_r + short_r
-                    datos["long_pct"] = round((long_r / total_r) * 100, 2)
-                    datos["short_pct"] = round((short_r / total_r) * 100, 2)
-                    datos["ls_ratio"] = round(float(row.get("longShortRatio", long_r / max(short_r, 1e-9))), 3)
-                    datos["fuente_ls"] = "Binance Futures Global Long/Short (BTCUSDT 1H)"
-                    datos["ok"] = True
-    except Exception:
-        pass
-
-    activos_flujo = ["BTC-USD", "SPY", "QQQ", "NVDA", "GLD"]
-    for tk in activos_flujo:
-        df_f = descargar_datos(tk, intervalo="1d", periodo="1mo")
-        if df_f is not None and len(df_f) >= 2:
-            opn = limpiar_serie(df_f["Open"])
-            cls = limpiar_serie(df_f["Close"])
-            vol = limpiar_serie(df_f["Volume"])
-            alcistas = int((cls > opn).sum())
-            bajistas = int((cls < opn).sum())
-            total_v = max(alcistas + bajistas, 1)
-            pct_alc = round((alcistas / total_v) * 100, 1)
-            pct_baj = round((bajistas / total_v) * 100, 1)
-
-            mask_up = cls > opn
-            mask_dn = cls < opn
-            vol_up = float(vol[mask_up].sum()) if mask_up.any() else 0.0
-            vol_dn = float(vol[mask_dn].sum()) if mask_dn.any() else 0.0
-            vol_tot = vol_up + vol_dn
-            pct_vol_up = round((vol_up / vol_tot) * 100, 1) if vol_tot > 0 else None
-            pct_vol_dn = round((vol_dn / vol_tot) * 100, 1) if vol_tot > 0 else None
-
-            datos["muestra_velas"].append({
-                "Activo": tk,
-                "Velas Alcistas (1M)": f"{pct_alc}% ({alcistas})",
-                "Velas Bajistas (1M)": f"{pct_baj}% ({bajistas})",
-                "Volumen Velas Alcistas": f"{pct_vol_up}%" if pct_vol_up is not None else "N/D",
-                "Volumen Velas Bajistas": f"{pct_vol_dn}%" if pct_vol_dn is not None else "N/D",
-            })
-
-    return datos
-
 @st.cache_data(ttl=600)
 def obtener_sentimiento_mercado():
     cnn_data = obtener_cnn_fear_greed_completo()
@@ -1443,7 +1384,7 @@ modulo = st.sidebar.radio(
         "1. 📡 Radar del Mercado",
         "2. ⚡ Extremos, Divergencias y Trivergencias",
         "3. 🎯 Confluencia de Temporalidades",
-        "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)",
+        "4. 🌡️ Clima del Mercado y Sentimiento",
         "5. 🔎 Búsqueda de Activo Individual",
         "6. 📈 Opciones & Flujo Institucional (Smart Money)",
         "7. 🚨 Detección de Activos - Atención Urgente"
@@ -1489,168 +1430,10 @@ elif modulo == "3. 🎯 Confluencia de Temporalidades":
     mostrar_confluencia(mostrar_grafico_institucional)
 
 # =========================================================================
-# MÓDULO 4: TERMÓMETRO DE SENTIMIENTO (CNN + CRIPTO + PRESIÓN DEL MOMENTO)
+# MÓDULO 4: CLIMA DEL MERCADO Y SENTIMIENTO (radar/vista_clima.py)
 # =========================================================================
-elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
-    st.subheader("🌡️ Termómetro de Sentimiento: Bolsa (CNN) & Cripto (Alternative.me)")
-
-    st.markdown("### 🇺🇸 CNN Business Fear & Greed Index (cnn.com/markets/fear-and-greed)")
-    if not cnn_info["ok"] or cnn_info["score"] is None:
-        st.error("No se pudo obtener la lectura en vivo desde el endpoint oficial de CNN (`production.dataviz.cnn.io`).")
-    else:
-        score_now = cnn_info["score"]
-        fig_gauge_cnn = go.Figure(go.Indicator(
-            mode="gauge+number+delta",
-            value=score_now,
-            delta={"reference": cnn_info["previous_close"] if cnn_info["previous_close"] is not None else score_now},
-            title={"text": f"CNN Fear & Greed — {cnn_info['rating']}"},
-            gauge={
-                "axis": {"range": [0, 100], "tickwidth": 1},
-                "bar": {"color": "#ffffff"},
-                "steps": [
-                    {"range": [0, 25], "color": "#b71c1c"},
-                    {"range": [25, 45], "color": "#e65100"},
-                    {"range": [45, 55], "color": "#616161"},
-                    {"range": [55, 75], "color": "#2e7d32"},
-                    {"range": [75, 100], "color": "#00c853"},
-                ],
-            }
-        ))
-        fig_gauge_cnn.update_layout(height=320, template="plotly_dark", margin=dict(l=20, r=20, t=50, b=20))
-        st.plotly_chart(fig_gauge_cnn, width="stretch")
-
-        m_c1, m_c2, m_c3, m_c4, m_c5 = st.columns(5)
-        m_c1.metric("Actual", f"{score_now}", cnn_info["rating"])
-        m_c2.metric("Cierre Anterior", f"{cnn_info['previous_close']}" if cnn_info["previous_close"] is not None else "N/D")
-        m_c3.metric("Hace 1 Semana", f"{cnn_info['one_week_ago']}" if cnn_info["one_week_ago"] is not None else "N/D")
-        m_c4.metric("Hace 1 Mes", f"{cnn_info['one_month_ago']}" if cnn_info["one_month_ago"] is not None else "N/D")
-        m_c5.metric("Hace 1 Año", f"{cnn_info['one_year_ago']}" if cnn_info["one_year_ago"] is not None else "N/D")
-
-        if cnn_info["componentes"]:
-            st.markdown("#### 🧩 Los 7 Indicadores que Componen el Índice CNN")
-            st.dataframe(pd.DataFrame(cnn_info["componentes"]), width="stretch")
-
-        df_h_cnn = cnn_info["historico_df"]
-        if df_h_cnn is not None and not df_h_cnn.empty:
-            st.markdown("#### 📈 Serie Histórica Oficial de CNN Fear & Greed")
-            rango_cnn = st.selectbox("Ventana histórica CNN:", ["3 Meses", "6 Meses", "1 Año", "Todo el Histórico"], index=1, key="rango_cnn")
-            ult_cnn = df_h_cnn["Fecha"].max()
-            if rango_cnn == "3 Meses":
-                df_p_cnn = df_h_cnn[df_h_cnn["Fecha"] >= ult_cnn - pd.Timedelta(days=90)]
-            elif rango_cnn == "6 Meses":
-                df_p_cnn = df_h_cnn[df_h_cnn["Fecha"] >= ult_cnn - pd.Timedelta(days=180)]
-            elif rango_cnn == "1 Año":
-                df_p_cnn = df_h_cnn[df_h_cnn["Fecha"] >= ult_cnn - pd.Timedelta(days=365)]
-            else:
-                df_p_cnn = df_h_cnn
-
-            fig_h_cnn = go.Figure()
-            fig_h_cnn.add_trace(go.Scatter(x=df_p_cnn["Fecha"], y=df_p_cnn["Score"], mode="lines", name="CNN Fear & Greed", line=dict(color="#00f2fe", width=2)))
-            fig_h_cnn.add_hline(y=75, line_dash="dash", line_color="#00e676", annotation_text="Extreme Greed (75)")
-            fig_h_cnn.add_hline(y=55, line_dash="dot", line_color="#81c784", annotation_text="Greed (55)")
-            fig_h_cnn.add_hline(y=45, line_dash="dot", line_color="#ffb74d", annotation_text="Fear (45)")
-            fig_h_cnn.add_hline(y=25, line_dash="dash", line_color="#ff5252", annotation_text="Extreme Fear (25)")
-            fig_h_cnn.update_layout(height=380, template="plotly_dark", yaxis=dict(range=[0, 100], title="Puntaje (0-100)"), margin=dict(l=20, r=20, t=30, b=20))
-            st.plotly_chart(fig_h_cnn, width="stretch")
-
-    st.markdown("---")
-
-    st.markdown("### 🪙 Crypto Fear & Greed Index (api.alternative.me)")
-    if not cripto_info["ok"] or cripto_info["score"] is None:
-        st.error("No se pudo obtener el índice Cripto desde Alternative.me en este momento.")
-    else:
-        c_now = cripto_info["score"]
-        fig_gauge_cr = go.Figure(go.Indicator(
-            mode="gauge+number+delta",
-            value=c_now,
-            delta={"reference": cripto_info["prev_val"] if cripto_info["prev_val"] is not None else c_now},
-            title={"text": f"Crypto Fear & Greed — {cripto_info['rating']}"},
-            gauge={
-                "axis": {"range": [0, 100], "tickwidth": 1},
-                "bar": {"color": "#ffffff"},
-                "steps": [
-                    {"range": [0, 25], "color": "#b71c1c"},
-                    {"range": [25, 45], "color": "#e65100"},
-                    {"range": [45, 55], "color": "#616161"},
-                    {"range": [55, 75], "color": "#2e7d32"},
-                    {"range": [75, 100], "color": "#00c853"},
-                ],
-            }
-        ))
-        fig_gauge_cr.update_layout(height=320, template="plotly_dark", margin=dict(l=20, r=20, t=50, b=20))
-        st.plotly_chart(fig_gauge_cr, width="stretch")
-
-        cr1, cr2, cr3, cr4 = st.columns(4)
-        cr1.metric("Actual", f"{c_now}", cripto_info["rating"])
-        cr2.metric("Lectura Anterior", f"{cripto_info['prev_val']}" if cripto_info["prev_val"] is not None else "N/D")
-        cr3.metric("Hace 7 Días", f"{cripto_info['week_val']}" if cripto_info["week_val"] is not None else "N/D")
-        cr4.metric("Hace ~30 Días", f"{cripto_info['month_val']}" if cripto_info["month_val"] is not None else "N/D")
-
-        df_h_cr = cripto_info["historico_df"]
-        if df_h_cr is not None and not df_h_cr.empty:
-            st.markdown("#### 📊 Evolución Reciente Cripto Fear & Greed (Barras del Momento)")
-            colores_bar_cr = [
-                "#00e676" if v >= 55 else ("#ff5252" if v <= 25 else ("#ffb74d" if v < 45 else "#90a4ae"))
-                for v in df_h_cr["Score"]
-            ]
-            fig_bar_cr = go.Figure()
-            fig_bar_cr.add_trace(go.Bar(
-                x=df_h_cr["Fecha"].dt.strftime("%Y-%m-%d"),
-                y=df_h_cr["Score"],
-                marker_color=colores_bar_cr,
-                name="Crypto F&G"
-            ))
-            fig_bar_cr.add_hline(y=75, line_dash="dash", line_color="#00e676")
-            fig_bar_cr.add_hline(y=25, line_dash="dash", line_color="#ff5252")
-            fig_bar_cr.update_layout(height=360, template="plotly_dark", yaxis=dict(range=[0, 100], title="Puntaje (0-100)"), xaxis=dict(title="Fecha"), margin=dict(l=20, r=20, t=30, b=20))
-            st.plotly_chart(fig_bar_cr, width="stretch")
-
-    st.markdown("---")
-
-    st.markdown("### ⚖️ Presión Compradores vs. Vendedores (Datos Reales del Momento)")
-    flujo_data = obtener_flujo_compradores_vendedores_real()
-
-    if flujo_data["ok"] and flujo_data["long_pct"] is not None and flujo_data["short_pct"] is not None:
-        st.caption(f"Fuente de posicionamiento: {flujo_data['fuente_ls']} | Ratio Long/Short: {flujo_data['ls_ratio']}")
-        fig_ls = go.Figure()
-        fig_ls.add_trace(go.Bar(
-            y=["Posiciones (1H)"],
-            x=[flujo_data["long_pct"]],
-            name=f"Compradores / Long ({flujo_data['long_pct']}%)",
-            orientation="h",
-            marker_color="#00e676"
-        ))
-        fig_ls.add_trace(go.Bar(
-            y=["Posiciones (1H)"],
-            x=[flujo_data["short_pct"]],
-            name=f"Vendedores / Short ({flujo_data['short_pct']}%)",
-            orientation="h",
-            marker_color="#ff5252"
-        ))
-        fig_ls.update_layout(
-            barmode="stack",
-            height=170,
-            template="plotly_dark",
-            xaxis=dict(range=[0, 100], title="Porcentaje (%)"),
-            margin=dict(l=20, r=20, t=20, b=30)
-        )
-        st.plotly_chart(fig_ls, width="stretch")
-    else:
-        st.info("El feed externo de ratio Long/Short no devolvió lectura en este momento; se muestra el balance real de velas alcistas vs. bajistas y volumen de `yfinance` (último mes).")
-
-    if flujo_data["muestra_velas"]:
-        df_flujo = pd.DataFrame(flujo_data["muestra_velas"])
-        st.dataframe(df_flujo, width="stretch")
-
-        activos_lbl = df_flujo["Activo"].tolist()
-        alc_vals = [float(str(x).split("%")[0]) for x in df_flujo["Velas Alcistas (1M)"]]
-        baj_vals = [float(str(x).split("%")[0]) for x in df_flujo["Velas Bajistas (1M)"]]
-
-        fig_cv = go.Figure()
-        fig_cv.add_trace(go.Bar(name="% Velas Alcistas (Cierre > Apertura)", x=activos_lbl, y=alc_vals, marker_color="#00e676"))
-        fig_cv.add_trace(go.Bar(name="% Velas Bajistas (Cierre < Apertura)", x=activos_lbl, y=baj_vals, marker_color="#ff5252"))
-        fig_cv.update_layout(barmode="group", height=340, template="plotly_dark", yaxis=dict(range=[0, 100], title="% de Velas (1M)"), margin=dict(l=20, r=20, t=30, b=20))
-        st.plotly_chart(fig_cv, width="stretch")
+elif modulo == "4. 🌡️ Clima del Mercado y Sentimiento":
+    mostrar_clima(cnn_info, cripto_info)
 
 # =========================================================================
 # MÓDULO 5: BÚSQUEDA DE ACTIVO INDIVIDUAL
