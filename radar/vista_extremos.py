@@ -7,9 +7,9 @@ import pandas as pd
 import streamlit as st
 
 from . import indicadores
-from .universo import Activo, cargar_universo
+from .universo import CRIPTOS, Activo, cargar_universo, seleccionar
 from .vista import (CUANTOS_PRIMERO, avisar_faltantes, con_observacion, elegir_universo,
-                    mostrar_detalle, por_lotes, se_negocia_poco, tabla_con_clic)
+                    leer_observacion, mostrar_detalle, por_lotes, se_negocia_poco, tabla_con_clic)
 
 TEMPORALIDADES = {"1 hora": "1h", "4 horas": "4h", "Diario": "1d", "Semanal": "1w"}
 CORTO = {"1h": "1H", "4h": "4H", "1d": "1D", "1w": "1S"}
@@ -23,6 +23,8 @@ VISTAS = {
     "Divergencia bajista": lambda t: t["Divergencia"].str.contains("Bajista"),
     "Divergencia con volumen": lambda t: t["Volumen confirma"].ne(""),
     "Trivergencia": lambda t: t["Trivergencia"].ne(""),
+    "Criptos": lambda t: (t["Grupo"].eq(CRIPTOS)
+                          & (t["Sobrecompra / Sobreventa"].ne("") | t["Divergencia"].ne(""))),
 }
 
 
@@ -102,10 +104,10 @@ def escanear(activos: list[Activo], tfs: list[str], avance: Callable[[float], No
                  .drop(columns=["_orden", "_lejos"]).reset_index(drop=True))
     return {"tabla": tabla, "sin_datos": sorted(sin_datos), "poca_historia": sorted(poca_historia),
             "poco_volumen": sorted(poco_volumen), "bloqueado": estado.get("fallos", 0) >= 2,
-            "detalle": vistos, "tfs": tfs, "hora": pd.Timestamp.now(tz="America/Chicago")}
+            "detalle": vistos, "precio": {s: p for s, (_, p) in precio.items()}, "tfs": tfs, "hora": pd.Timestamp.now(tz="America/Chicago")}
 
 
-def _explicar(simbolo: str, res: dict) -> None:
+def explicar(simbolo: str, res: dict) -> None:
     """Dice en palabras qué se vio en cada temporalidad."""
     for tf in res["tfs"]:
         r = res["detalle"].get(simbolo, {}).get(tf)
@@ -150,6 +152,26 @@ def _formato(tfs: list[str]) -> dict:
     }
 
 
+def elegir_fuente(clave: str) -> list[Activo]:
+    """Todo el mercado, o solo lo que ya llamó la atención en el radar."""
+    radar = st.session_state.get("radar")
+    hay_radar = radar is not None and not radar["tabla"].empty
+    fuente = st.radio("Qué revisar", ["Todo el mercado", "Avisos del radar, ⭐ y las 10 criptos"],
+                      horizontal=True, index=1 if hay_radar else 0, key=f"{clave}_fuente",
+                      help="La segunda opción es mucho más rápida. Necesita un escaneo del módulo 1 "
+                           "o activos en observación. Las criptos se revisan siempre.")
+    if fuente == "Todo el mercado":
+        return elegir_universo(clave)
+    universo = cargar_universo()
+    t = radar["tabla"] if hay_radar else pd.DataFrame({"Símbolo": [], "Candidato": []})
+    avisos = t.loc[t["Candidato"] != "", "Símbolo"].tolist()
+    # Las criptos se revisan siempre, aunque el radar no las haya avisado.
+    simbolos = dict.fromkeys([*avisos, *(a.simbolo for a in seleccionar([CRIPTOS]))])
+    if not avisos and not leer_observacion():
+        st.info("Ahora solo se revisarán las criptos. Escanea en el módulo 1 o pon activos en observación.")
+    return con_observacion([universo[s] for s in simbolos])
+
+
 def mostrar_extremos(grafico: Callable[[str, str, str], None]) -> None:
     st.subheader("⚡ Extremos, divergencias y trivergencias")
     st.write("Busca activos con **mucha sobrecompra o sobreventa** en las temporalidades que "
@@ -158,20 +180,7 @@ def mostrar_extremos(grafico: Callable[[str, str, str], None]) -> None:
     nombres = st.multiselect("Temporalidades", list(TEMPORALIDADES),
                              default=["4 horas", "Diario", "Semanal"])
     tfs = [v for k, v in TEMPORALIDADES.items() if k in nombres]
-    radar = st.session_state.get("radar")
-    hay_radar = radar is not None and not radar["tabla"].empty
-    fuente = st.radio("Qué revisar", ["Todo el mercado", "Solo los avisos del radar y ⭐"],
-                      horizontal=True, index=1 if hay_radar else 0,
-                      help="La segunda opción es mucho más rápida. Necesita un escaneo del módulo 1 "
-                           "o activos en observación.")
-    if fuente == "Todo el mercado":
-        activos = elegir_universo("extremos")
-    else:
-        universo = cargar_universo()
-        t = radar["tabla"] if hay_radar else pd.DataFrame({"Símbolo": [], "Candidato": []})
-        activos = con_observacion([universo[s] for s in t.loc[t["Candidato"] != "", "Símbolo"]])
-        if not activos:
-            st.info("Primero escanea en el módulo 1 o pon activos en observación.")
+    activos = elegir_fuente("extremos")
 
     if st.button(f"⚡ Buscar en {len(activos)} activos", type="primary",
                  disabled=not activos or not tfs):
@@ -215,5 +224,5 @@ def mostrar_extremos(grafico: Callable[[str, str, str], None]) -> None:
         tf = st.selectbox("Temporalidad del gráfico", res["tfs"], format_func=CORTO.get,
                           index=res["tfs"].index("1d") if "1d" in res["tfs"] else 0)
         st.markdown("**Qué se vio**")
-        _explicar(elegido, res)
+        explicar(elegido, res)
         mostrar_detalle(elegido, tf, grafico)

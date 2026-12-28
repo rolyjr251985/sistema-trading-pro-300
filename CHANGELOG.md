@@ -1,5 +1,10 @@
 # Cambios
 
+## Módulo 3: confluencia de temporalidades (diciembre de 2026)
+- Busca el mismo patrón en varias temporalidades. Ya no cuenta una compra y una venta como confluencia.
+- Añade la tendencia y la fuerza frente al S&P 500.
+- Las 10 criptos se revisan siempre en los módulos 2, 3 y 7, y tienen su propio filtro en el 2 y el 3.
+
 ## Módulo 2: extremos, divergencias y trivergencias (diciembre de 2026)
 - Una sola tabla con sobrecompra o sobreventa, divergencia, trivergencia y volumen en varias temporalidades.
 - Usa la lista de activos del módulo 1 y puede partir solo de sus avisos.

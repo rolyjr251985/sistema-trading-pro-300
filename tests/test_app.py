@@ -5,6 +5,8 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
+from radar.universo import CRIPTOS, seleccionar
+
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 
 
@@ -19,7 +21,7 @@ def escanear(app):
 
 
 def textos(app):
-    return " ".join(m.value for m in [*app.markdown, *app.caption, *app.warning, *app.error])
+    return " ".join(m.value for m in [*app.markdown, *app.caption, *app.warning, *app.error, *app.success])
 
 
 def test_radar_y_ficha(app, yahoo_falso):
@@ -68,7 +70,7 @@ def test_si_yahoo_se_cae_lo_dice(app, yahoo_falso, monkeypatch):
     assert yahoo_falso["llamadas"] <= 3
 
 
-@pytest.mark.parametrize("n", range(2, 7))
+@pytest.mark.parametrize("n", range(3, 7))
 def test_los_demas_modulos_siguen_funcionando(app, n):
     app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[n]).run()
     if app.button:
@@ -109,8 +111,36 @@ def test_modulo_2(app):
     assert not app.exception and "Futuro S&P 500" in textos(app)
 
 
-def test_modulo_2_parte_de_los_avisos_del_radar(app):
+def test_las_criptos_se_revisan_aunque_el_radar_no_avise(app):
     escanear(app)
-    avisos = (app.session_state["radar"]["tabla"]["Candidato"] != "").sum()
-    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[1]).run()
-    assert any(b.label == f"⚡ Buscar en {avisos} activos" for b in app.button)
+    t = app.session_state["radar"]["tabla"]
+    avisos = set(t.loc[t["Candidato"] != "", "Símbolo"])
+    criptos = {a.simbolo for a in seleccionar([CRIPTOS])}
+    assert len(criptos) == 10 and "BTC-USD" in criptos
+    for modulo, texto in ((1, "⚡ Buscar en"), (2, "🎯 Buscar confluencias en")):
+        app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[modulo]).run()
+        assert any(b.label == f"{texto} {len(avisos | criptos)} activos" for b in app.button)
+
+
+def test_modulo_7_revisa_las_criptos(app):
+    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[6]).run()
+    app.slider[2].set_value(50).run()
+    app.button[0].click().run()
+    assert not app.exception and "completado sobre 60 activos" in textos(app)
+
+
+def test_modulo_3(app):
+    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[2]).run()
+    app.multiselect(key="confluencia_grupos").set_value(["Agrícolas", "Metales y energía", "Bonos",
+                                                         "Criptomonedas", "ETFs de sectores"]).run()
+    next(b for b in app.button if "Buscar confluencias" in b.label).click().run()
+    assert not app.exception
+    t = app.session_state["confluencia"]["confluencias"]
+    assert not t.empty and t["Veces"].min() >= 2 and "^GSPC" not in set(t["Símbolo"])
+    assert t["Frente al S&P"].notna().any()
+    for n in (2, 3, 4):
+        app.selectbox(key="confluencia_minimo").set_value(n).run()
+        assert not app.exception
+    app.session_state["confluencia_elegido"] = "GC=F"
+    app.run()
+    assert not app.exception and "Oro" in textos(app)

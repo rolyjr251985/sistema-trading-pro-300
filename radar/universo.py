@@ -9,6 +9,7 @@ import pandas as pd
 
 DATOS = Path(__file__).resolve().parent.parent / "data"
 ACCIONES = "Acciones"
+CRIPTOS = "Criptomonedas"
 OPCIONES_ACCIONES = {
     "Las 500 más grandes": "500",
     "Solo el S&P 500": "sp500",

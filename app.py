@@ -8,8 +8,9 @@ import requests
 
 from radar import indicadores as ind_radar
 from radar.datos import velas_4h
-from radar.universo import tipo_mercado
+from radar.universo import CRIPTOS, seleccionar, tipo_mercado
 from radar.vista import mostrar_ficha, mostrar_radar
+from radar.vista_confluencia import mostrar_confluencia
 from radar.vista_extremos import mostrar_extremos
 
 # =========================================================================
@@ -36,18 +37,8 @@ st.markdown("""
 # =========================================================================
 # UNIVERSO DE ACTIVOS: TOP 10 CRIPTO + TOP 500 ACTIVOS DE BOLSA EE. UU.
 # =========================================================================
-TOP_10_CRIPTOS = {
-    "BTC-USD": "Bitcoin",
-    "ETH-USD": "Ethereum",
-    "USDT-USD": "Tether",
-    "BNB-USD": "BNB",
-    "SOL-USD": "Solana",
-    "USDC-USD": "USD Coin",
-    "XRP-USD": "XRP",
-    "TON-USD": "Toncoin",
-    "DOGE-USD": "Dogecoin",
-    "ADA-USD": "Cardano",
-}
+# Las mismas 10 criptos del radar, con Bitcoin primero y sin monedas atadas al dólar.
+TOP_10_CRIPTOS = {a.simbolo: a.nombre for a in seleccionar([CRIPTOS])}
 
 BOLSA_EEUU_500 = {
     # ETFs Principales, Índices y Materias Primas Clave
@@ -1446,7 +1437,7 @@ modulo = st.sidebar.radio(
     [
         "1. 📡 Radar del Mercado",
         "2. ⚡ Extremos, Divergencias y Trivergencias",
-        "3. 🎯 Confluencia Multitemporal & Gráfico Pro",
+        "3. 🎯 Confluencia de Temporalidades",
         "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)",
         "5. 🔎 Búsqueda de Activo Individual",
         "6. 📈 Opciones & Flujo Institucional (Smart Money)",
@@ -1487,51 +1478,10 @@ elif modulo == "2. ⚡ Extremos, Divergencias y Trivergencias":
     mostrar_extremos(mostrar_grafico_institucional)
 
 # =========================================================================
-# MÓDULO 3: CONFLUENCIA MULTITEMPORAL & GRÁFICO PRO
+# MÓDULO 3: CONFLUENCIA DE TEMPORALIDADES (radar/vista_confluencia.py)
 # =========================================================================
-elif modulo == "3. 🎯 Confluencia Multitemporal & Gráfico Pro":
-    st.subheader("🎯 Confluencia Multitemporal (1H, 4H, 1D y 1W)")
-    col_3a, col_3b = st.columns(2)
-    with col_3a:
-        seg_m3 = st.selectbox("Segmento:", ["Todo (Top 10 Cripto + Bolsa EE. UU.)", "Solo Bolsa EE. UU.", "Solo Top 10 Criptomonedas"], index=0, key="seg_m3")
-    with col_3b:
-        limite_m3 = st.slider("Activos a analizar:", 10, len(lista_tickers), min(100, len(lista_tickers)), key="lim_m3")
-
-    base_m3 = lista_bolsa_300 if seg_m3 == "Solo Bolsa EE. UU." else (lista_top10_criptos if seg_m3 == "Solo Top 10 Criptomonedas" else lista_tickers)
-
-    if st.button("🎯 Buscar Confluencias Activas"):
-        conf_rows = []
-        prog3 = st.progress(0)
-        sub3 = base_m3[:limite_m3]
-
-        for i, tk in enumerate(sub3):
-            senales_activas = []
-            for tf_k in ["1h", "4h", "1d", "1w"]:
-                d_ind = calcular_indicadores(descargar_datos(tk, tf_k, "3mo"))
-                _, _, sen = detectar_divergencias(d_ind)
-                if sen != "NEUTRAL":
-                    senales_activas.append(f"{tf_k.upper()}: {sen}")
-
-            if len(senales_activas) >= 2:
-                conf_rows.append({
-                    "Símbolo": tk,
-                    "Activo": diccionario_activos[tk],
-                    "Total Confluencias": len(senales_activas),
-                    "Detalle": " | ".join(senales_activas)
-                })
-            prog3.progress((i + 1) / max(len(sub3), 1))
-        prog3.empty()
-        st.session_state["df_m3"] = pd.DataFrame(conf_rows)
-
-    if "df_m3" in st.session_state and not st.session_state["df_m3"].empty:
-        st.dataframe(st.session_state["df_m3"], width="stretch")
-        col_a, col_b = st.columns(2)
-        with col_a:
-            sel_m3 = st.selectbox("Activo con confluencia:", st.session_state["df_m3"]["Símbolo"].tolist())
-        with col_b:
-            tf_ver_m3 = st.selectbox("Temporalidad del gráfico:", ["1h", "4h", "1d", "1w"], index=2)
-        if sel_m3:
-            mostrar_grafico_institucional(sel_m3, diccionario_activos[sel_m3], intervalo=tf_ver_m3)
+elif modulo == "3. 🎯 Confluencia de Temporalidades":
+    mostrar_confluencia(mostrar_grafico_institucional)
 
 # =========================================================================
 # MÓDULO 4: TERMÓMETRO DE SENTIMIENTO (CNN + CRIPTO + PRESIÓN DEL MOMENTO)
@@ -1975,7 +1925,7 @@ elif modulo == "6. 📈 Opciones & Flujo Institucional (Smart Money)":
 # =========================================================================
 elif modulo == "7. 🚨 Detección de Activos - Atención Urgente":
     st.subheader("🚨 Detección de Activos - Atención Urgente (MA 20, 40, 100 y 200)")
-    st.write("Detecta activos de entre los **500 principales de la bolsa EE. UU.** (acciones, ETFs, índices y futuros clave) en **Diario (1D) y Semanal (1W)** que se acercan a sus **Medias Móviles Simples MA 100 y/o MA 200**, separando **Gráficos Alcistas** (retrocesos a soporte) y **Gráficos Bajistas** (rebotes a resistencia).")
+    st.write("Detecta activos de entre los **500 principales de la bolsa EE. UU.** (acciones, ETFs, índices y futuros clave) y las **10 criptos principales** en **Diario (1D) y Semanal (1W)** que se acercan a sus **Medias Móviles Simples MA 100 y/o MA 200**, separando **Gráficos Alcistas** (retrocesos a soporte) y **Gráficos Bajistas** (rebotes a resistencia).")
 
     col_u1, col_u2, col_u3, col_u4 = st.columns(4)
     with col_u1:
@@ -2076,7 +2026,7 @@ elif modulo == "7. 🚨 Detección de Activos - Atención Urgente":
         alcistas_urg = []
         bajistas_urg = []
 
-        sub_m7 = lista_bolsa_500[:limite_m7]
+        sub_m7 = lista_top10_criptos + lista_bolsa_500[:limite_m7]
         prog7 = st.progress(0)
         total_m7 = max(len(sub_m7), 1)
 

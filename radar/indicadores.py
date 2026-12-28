@@ -102,6 +102,18 @@ def divergencia(df: pd.DataFrame, rsi_s: pd.Series, mom: pd.Series, reciente: in
     return min(halladas, key=lambda d: d["velas"]) if halladas else None
 
 
+def tendencia(cierre: pd.Series) -> str:
+    """Alcista: precio y media de 20 por encima de la media de 50. Bajista: los dos por debajo."""
+    if len(cierre) < 50:
+        return ""
+    m20, m50 = cierre.tail(20).mean(), cierre.tail(50).mean()
+    if cierre.iloc[-1] > m50 and m20 > m50:
+        return "Alcista"
+    if cierre.iloc[-1] < m50 and m20 < m50:
+        return "Bajista"
+    return "Lateral"
+
+
 def revisar_temporalidad(df: pd.DataFrame, bajo: float = 30, alto: float = 70) -> dict | None:
     """RSI, extremo y divergencia de una temporalidad, con los indicadores que la muestran.
 
@@ -114,7 +126,8 @@ def revisar_temporalidad(df: pd.DataFrame, bajo: float = 30, alto: float = 70) -
     ultimo = float(r.iloc[-1])
     extremo = "Sobreventa" if ultimo <= bajo else "Sobrecompra" if ultimo >= alto else ""
     salida = {"rsi": ultimo, "extremo": extremo, "divergencia": None,
-              "volumen": volumen_relativo(df)}
+              "volumen": volumen_relativo(df), "tendencia": tendencia(df["Close"]),
+              "trimestre": cambio_pct(df["Close"], 91)}
     div = divergencia(df, r, mom)
     if div:
         a, b = div["giros"]
