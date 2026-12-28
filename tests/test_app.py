@@ -31,6 +31,10 @@ def test_radar_y_ficha(app, yahoo_falso):
     assert res["tabla"]["Fuerza"].is_monotonic_decreasing
     assert not res["tabla"]["Candidato"].str.contains("COMPRA|VENTA").any()
 
+    assert "Avisos más importantes (20)" in textos(app)
+    nombres = " ".join(e.label for e in app.expander)
+    assert "Avisos intermedios" in nombres and "Sin avisos" in nombres
+
     app.session_state["radar_elegido"] = "NVDA"
     app.run()
     assert not app.exception

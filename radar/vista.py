@@ -194,14 +194,18 @@ def mostrar_radar(grafico: Callable[[str, str, str], None]) -> None:
         st.info("Ningún activo con aviso aquí." if vista != OBSERVACION
                 else "Todavía no hay activos en observación. Haz clic en uno y márcalo con ⭐.")
     else:
-        st.markdown(f"**Avisos: {len(avisos)}.** Haz clic en la casilla de una fila para ver "
-                    "su gráfico y su ficha.")
-        _tabla(avisos.head(CUANTOS_PRIMERO), base + "_primeros")
-        if len(avisos) > CUANTOS_PRIMERO:
-            with st.expander(f"Ver los otros {len(avisos) - CUANTOS_PRIMERO} avisos"):
-                _tabla(avisos.iloc[CUANTOS_PRIMERO:], base + "_resto")
+        primeros, resto = avisos.head(CUANTOS_PRIMERO), avisos.iloc[CUANTOS_PRIMERO:]
+        titulo = OBSERVACION if vista == OBSERVACION else "🔥 Avisos más importantes"
+        st.markdown(f"#### {titulo} ({len(primeros)})")
+        st.caption("Haz clic en la casilla de una fila para ver su gráfico y su ficha.")
+        _tabla(primeros, base + "_primeros")
+        if len(resto):
+            nombre = "Más activos en observación" if vista == OBSERVACION else "🔔 Avisos intermedios"
+            with st.expander(f"**{nombre} ({len(resto)})**"):
+                _tabla(resto, base + "_resto")
     if vista != OBSERVACION and len(parte) > len(avisos):
-        with st.expander(f"Ver los {len(parte) - len(avisos)} activos sin aviso"):
+        with st.expander(f"**⚪ Sin avisos ({len(parte) - len(avisos)})**"):
+            st.caption("Se revisaron y hoy no tienen nada especial. No significa que sean malos.")
             _tabla(parte[parte["Candidato"] == ""], base + "_sin")
 
     elegido = st.session_state.get("radar_elegido")

@@ -1,6 +1,6 @@
 # Cambios
 
-## Módulo 1: radar (diciembre de 2026, rama `modulo-1-radar`)
+## Módulo 1: radar (diciembre de 2026)
 - El "Escáner Cuantitativo General" pasa a ser el "Radar del Mercado": muestra candidatos, no órdenes de compra o venta.
 - Lista nueva: unas 1,000 acciones (con el S&P 500), futuros de índices, ETFs de inteligencia artificial, agrícolas y criptos sin monedas de 1 dólar.
 - Avisa qué activos no pudo revisar.
@@ -14,4 +14,4 @@
 - Fondo oscuro fijo: la EMA 200 es blanca y no se veía con fondo claro.
 - Se quitó la librería `ta`, que no se usaba.
 
-La versión anterior está en el commit `97ac0c9`.
+La versión anterior está en la rama `version-original` (commit `97ac0c9`).
