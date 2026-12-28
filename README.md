@@ -39,11 +39,16 @@ materias primas y criptomonedas. **Solo informa:** no envía órdenes ni se cone
 - Conclusión: "se cumplen las condiciones" solo si el técnico es favorable y no hay avisos en contra (muy comprado, resistencia cercana, empresa débil, sentimiento en contra o reporte próximo). No está probada con datos históricos.
 - `data/indices.csv` (Nasdaq 100 y Dow Jones) se revisa a mano; `data/industrias.csv` traduce las industrias.
 
+## Módulo 6: Atención urgente
+- Termómetro en `radar/urgente.py`, con velas diarias y semanales. Salen los activos con 3 puntos netos o más y al menos 2 señales distintas, 10 por lado.
+- "Llegó a la media de 200 semanal": la tocó en las últimas 4 semanas, viniendo de más de 20 % por encima y con la media subiendo.
+- Pruebas históricas en `docs/prueba-termometro.md`. No demostraron una ventaja clara; los puntos no se deben ajustar para mejorarla.
+
 ## Carpetas
 | Ruta | Contenido |
 |---|---|
-| `app.py` | Pantalla principal y módulos 6 y 7 |
-| `radar/` | Módulos 1 a 5, y ficha de cada activo |
+| `app.py` | Pantalla principal y módulo 7 |
+| `radar/` | Módulos 1 a 6, y ficha de cada activo |
 | `data/` | Listas de activos y descripciones en español |
 | `scripts/actualizar_universo.py` | Actualiza la lista de acciones |
 | `tests/` | Pruebas automáticas, con precios falsos |
@@ -59,4 +64,4 @@ Pruebas: `pip install pytest` y luego `pytest`.
 - Los datos son de Yahoo Finance a través de `yfinance`: no es un servicio oficial, es para uso personal y puede fallar.
 - La lista de acciones es una foto de una fecha. Conviene actualizarla cada mes. Las 10 criptos y los ETFs se cambian a mano en `data/otros_activos.csv`.
 - No incluye sociedades limitadas (como MPLX), empresas de menos de 5 dólares ni algunas extranjeras (como AMX o ITUB).
-- Los módulos 6 y 7 siguen usando la lista de activos antigua.
+- El módulo 7 (opciones) sigue usando la lista de activos antigua.

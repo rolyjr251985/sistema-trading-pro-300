@@ -61,7 +61,9 @@ def resumir(por_tf: dict[str, dict]) -> dict:
             "Fuerza": abs(alza - baja)}
 
 
-def escanear(activos: list[Activo], tfs: list[str], avance: Callable[[float], None]) -> dict:
+def escanear(activos: list[Activo], tfs: list[str], avance: Callable[[float], None],
+             extra: Callable[[str, str, pd.DataFrame], None] | None = None) -> dict:
+    """Revisa cada activo en cada temporalidad. `extra` recibe símbolo, temporalidad y velas."""
     vistos: dict[str, dict[str, dict]] = {a.simbolo: {} for a in activos}
     precio: dict[str, tuple] = {}
     sin_datos, poca_historia, poco_volumen = set(), set(), set()
@@ -79,6 +81,8 @@ def escanear(activos: list[Activo], tfs: list[str], avance: Callable[[float], No
                 poca_historia.add(f"{a.simbolo} ({CORTO[tf]})")
                 continue
             vistos[a.simbolo][tf] = r
+            if extra:
+                extra(a.simbolo, tf, df)
             # Se muestra el cierre más reciente de todas las temporalidades.
             if a.simbolo not in precio or df.index[-1] > precio[a.simbolo][0]:
                 precio[a.simbolo] = (df.index[-1], float(df["Close"].iloc[-1]))

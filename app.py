@@ -19,6 +19,7 @@ from radar.vista_clima import mostrar_clima
 from radar.vista_confluencia import mostrar_confluencia
 from radar.vista_extremos import mostrar_extremos
 from radar.vista_informe import mostrar_informe
+from radar.vista_urgente import mostrar_urgente
 
 # =========================================================================
 # CONFIGURACIÓN DE PÁGINA Y ESTILOS VISUALES
@@ -1198,7 +1199,7 @@ def calcular_indicadores(df):
     df["EMA_55"] = ind_radar.ema(close, 55)
     df["EMA_200"] = ind_radar.ema(close, 200)
 
-    # Medias Móviles Simples (MA 20, 40, 100 y 200) para Módulo 7 (Atención Urgente)
+    # Medias Móviles Simples (MA 20, 40, 100 y 200) para los módulos 5 y 6
     df["MA_20"] = close.rolling(window=20).mean()
     df["MA_40"] = close.rolling(window=40).mean()
     df["MA_100"] = close.rolling(window=100).mean()
@@ -1390,9 +1391,10 @@ modulo = st.sidebar.radio(
         "3. 🎯 Confluencia de Temporalidades",
         "4. 🌡️ Clima del Mercado y Sentimiento",
         "5. 🔎 Informe de un Activo",
-        "6. 📈 Opciones & Flujo Institucional (Smart Money)",
-        "7. 🚨 Detección de Activos - Atención Urgente"
-    ]
+        "6. 🚨 Atención Urgente",
+        "7. 📈 Opciones & Flujo Institucional (Smart Money)",
+    ],
+    key="modulo",
 )
 
 sentimiento = obtener_sentimiento_mercado()
@@ -1446,9 +1448,15 @@ elif modulo == "5. 🔎 Informe de un Activo":
     mostrar_informe(mostrar_grafico_institucional, mostrar_grafico_ma_urgente, cnn_info, cripto_info)
 
 # =========================================================================
-# MÓDULO 6: ESCÁNER PRÁCTICO DE OPCIONES (ACCIONES & ETFs EN 4H, 1D Y 1W)
+# MÓDULO 6: ATENCIÓN URGENTE, EL TERMÓMETRO (radar/vista_urgente.py)
 # =========================================================================
-elif modulo == "6. 📈 Opciones & Flujo Institucional (Smart Money)":
+elif modulo == "6. 🚨 Atención Urgente":
+    mostrar_urgente(mostrar_grafico_ma_urgente)
+
+# =========================================================================
+# MÓDULO 7: ESCÁNER PRÁCTICO DE OPCIONES (ACCIONES & ETFs EN 4H, 1D Y 1W)
+# =========================================================================
+elif modulo == "7. 📈 Opciones & Flujo Institucional (Smart Money)":
     st.subheader("📈 Escáner Práctico de Opciones: Acciones y ETFs (4H, 1D y 1W)")
     st.write("Detecta acciones y ETFs de la bolsa EE. UU. en **Sobreventa (RSI ≤ umbral)** o **Sobrecompra (RSI ≥ umbral alto)** en **4H, Diario (1D) y Semanal (1W)** con cadena real de opciones cuando está disponible.")
 
@@ -1670,177 +1678,3 @@ elif modulo == "6. 📈 Opciones & Flujo Institucional (Smart Money)":
         st.info("No se encontraron acciones/ETFs en extremos con los filtros actuales. Prueba ajustar el umbral de RSI.")
     else:
         st.info("Configura los filtros arriba y haz clic en **Ejecutar Escáner de Opciones (4H, 1D y 1W)**.")
-
-# =========================================================================
-# MÓDULO 7: DETECCIÓN DE ACTIVOS - ATENCIÓN URGENTE (MA 20, 40, 100 Y 200)
-# =========================================================================
-elif modulo == "7. 🚨 Detección de Activos - Atención Urgente":
-    st.subheader("🚨 Detección de Activos - Atención Urgente (MA 20, 40, 100 y 200)")
-    st.write("Detecta activos de entre los **500 principales de la bolsa EE. UU.** (acciones, ETFs, índices y futuros clave) y las **10 criptos principales** en **Diario (1D) y Semanal (1W)** que se acercan a sus **Medias Móviles Simples MA 100 y/o MA 200**, separando **Gráficos Alcistas** (retrocesos a soporte) y **Gráficos Bajistas** (rebotes a resistencia).")
-
-    col_u1, col_u2, col_u3, col_u4 = st.columns(4)
-    with col_u1:
-        tf_urgente = st.selectbox(
-            "Temporalidad a escanear:",
-            ["Ambas (Diario 1D y Semanal 1W)", "Solo Diario (1D)", "Solo Semanal (1W)"],
-            index=0
-        )
-    with col_u2:
-        margen_1d = st.slider("Cercanía máxima en 1D (%):", min_value=0.5, max_value=6.0, value=2.5, step=0.5)
-    with col_u3:
-        margen_1w = st.slider("Cercanía máxima en 1W (%):", min_value=1.0, max_value=10.0, value=4.0, step=0.5)
-    with col_u4:
-        limite_m7 = st.slider("Cantidad de activos Top Bolsa:", 50, len(lista_bolsa_500), min(300, len(lista_bolsa_500)))
-
-    def evaluar_ma_urgente(df_ind, tf_label, tol_pct):
-        """Evalúa cercanía a MA 100 / MA 200 usando exclusivamente Medias Móviles Simples (MA 20, 40, 100, 200)."""
-        if df_ind is None or len(df_ind) < 205:
-            return None
-
-        close_s = limpiar_serie(df_ind["Close"])
-        ma20_s = limpiar_serie(df_ind["MA_20"])
-        ma40_s = limpiar_serie(df_ind["MA_40"])
-        ma100_s = limpiar_serie(df_ind["MA_100"])
-        ma200_s = limpiar_serie(df_ind["MA_200"])
-        rsi_s = limpiar_serie(df_ind["RSI"])
-
-        precio = float(close_s.iloc[-1])
-        ma20 = float(ma20_s.iloc[-1])
-        ma40 = float(ma40_s.iloc[-1])
-        ma100 = float(ma100_s.iloc[-1])
-        ma200 = float(ma200_s.iloc[-1])
-        ma200_prev = float(ma200_s.iloc[-5])
-        rsi_val = float(rsi_s.iloc[-1])
-
-        if any(np.isnan(x) or x <= 0 for x in [precio, ma20, ma40, ma100, ma200, ma200_prev]):
-            return None
-
-        dist_100 = ((precio - ma100) / ma100) * 100.0
-        dist_200 = ((precio - ma200) / ma200) * 100.0
-
-        cerca_100 = abs(dist_100) <= tol_pct
-        cerca_200 = abs(dist_200) <= tol_pct
-
-        if not (cerca_100 or cerca_200):
-            return None
-
-        zonas = []
-        if cerca_100:
-            zonas.append(f"MA 100 ({dist_100:+.2f}%)")
-        if cerca_200:
-            zonas.append(f"MA 200 ({dist_200:+.2f}%)")
-
-        # Lectura de estructura con MA 20, 40, 100 y 200
-        pendiente_200_alcista = ma200 >= ma200_prev
-        estructura_alcista = (ma100 > ma200 and pendiente_200_alcista and precio >= ma200 * (1 - tol_pct / 100.0))
-        estructura_bajista = (ma100 < ma200 and not pendiente_200_alcista and precio <= ma200 * (1 + tol_pct / 100.0))
-
-        # Posición de MA 20 y MA 40 como contexto de impulso
-        if ma20 > ma40 > ma100:
-            alineacion_ma = "MA20 > MA40 > MA100 (Impulso Alcista)"
-        elif ma20 < ma40 < ma100:
-            alineacion_ma = "MA20 < MA40 < MA100 (Impulso Bajista)"
-        else:
-            alineacion_ma = f"MA20: {ma20:,.2f} | MA40: {ma40:,.2f}"
-
-        if estructura_alcista:
-            return {
-                "regimen": "ALCISTA",
-                "Temporalidad": tf_label,
-                "Precio": round(precio, 2),
-                "MA 20": round(ma20, 2),
-                "MA 40": round(ma40, 2),
-                "MA 100": round(ma100, 2),
-                "MA 200": round(ma200, 2),
-                "Zona en Prueba": " | ".join(zonas),
-                "Contexto MA": alineacion_ma,
-                "RSI (14)": round(rsi_val, 1),
-                "Alerta": "🟢 Retroceso Alcista en Soporte MA"
-            }
-        elif estructura_bajista:
-            return {
-                "regimen": "BAJISTA",
-                "Temporalidad": tf_label,
-                "Precio": round(precio, 2),
-                "MA 20": round(ma20, 2),
-                "MA 40": round(ma40, 2),
-                "MA 100": round(ma100, 2),
-                "MA 200": round(ma200, 2),
-                "Zona en Prueba": " | ".join(zonas),
-                "Contexto MA": alineacion_ma,
-                "RSI (14)": round(rsi_val, 1),
-                "Alerta": "🔴 Rebote Bajista en Resistencia MA"
-            }
-        return None
-
-    if st.button("🚨 Escanear Atención Urgente (MA 20 / 40 / 100 / 200)"):
-        alcistas_urg = []
-        bajistas_urg = []
-
-        sub_m7 = lista_top10_criptos + lista_bolsa_500[:limite_m7]
-        prog7 = st.progress(0)
-        total_m7 = max(len(sub_m7), 1)
-
-        escanear_1d = tf_urgente in ["Ambas (Diario 1D y Semanal 1W)", "Solo Diario (1D)"]
-        escanear_1w = tf_urgente in ["Ambas (Diario 1D y Semanal 1W)", "Solo Semanal (1W)"]
-
-        for idx, tk in enumerate(sub_m7):
-            nombre_tk = diccionario_activos[tk]
-
-            if escanear_1d:
-                df_d = descargar_datos(tk, intervalo="1d", periodo="2y")
-                ind_d = calcular_indicadores(df_d)
-                res_d = evaluar_ma_urgente(ind_d, "1D (Diario)", margen_1d)
-                if res_d:
-                    fila_d = {"Símbolo": tk, "Activo": nombre_tk, **{k: v for k, v in res_d.items() if k != "regimen"}}
-                    if res_d["regimen"] == "ALCISTA":
-                        alcistas_urg.append(fila_d)
-                    else:
-                        bajistas_urg.append(fila_d)
-
-            if escanear_1w:
-                df_w = descargar_datos(tk, intervalo="1w", periodo="5y")
-                ind_w = calcular_indicadores(df_w)
-                res_w = evaluar_ma_urgente(ind_w, "1W (Semanal)", margen_1w)
-                if res_w:
-                    fila_w = {"Símbolo": tk, "Activo": nombre_tk, **{k: v for k, v in res_w.items() if k != "regimen"}}
-                    if res_w["regimen"] == "ALCISTA":
-                        alcistas_urg.append(fila_w)
-                    else:
-                        bajistas_urg.append(fila_w)
-
-            prog7.progress((idx + 1) / total_m7)
-
-        prog7.empty()
-        st.session_state["m7_alcistas"] = pd.DataFrame(alcistas_urg) if alcistas_urg else pd.DataFrame()
-        st.session_state["m7_bajistas"] = pd.DataFrame(bajistas_urg) if bajistas_urg else pd.DataFrame()
-        st.success(f"Escaneo de Atención Urgente completado sobre {len(sub_m7)} activos.")
-
-    if "m7_alcistas" in st.session_state or "m7_bajistas" in st.session_state:
-        df_alc_m7 = st.session_state.get("m7_alcistas", pd.DataFrame())
-        df_baj_m7 = st.session_state.get("m7_bajistas", pd.DataFrame())
-
-        st.markdown("### 🟢 1. Gráficos Alcistas en Retroceso hacia MA 100 / MA 200 (Oportunidad de Compra / Call)")
-        if not df_alc_m7.empty:
-            st.dataframe(df_alc_m7, width="stretch")
-        else:
-            st.info("No se detectaron activos alcistas dentro del margen configurado cerca de MA 100 o MA 200.")
-
-        st.markdown("### 🔴 2. Gráficos Bajistas en Rebote hacia Resistencia MA 100 / MA 200 (Oportunidad de Corto / Put)")
-        if not df_baj_m7.empty:
-            st.dataframe(df_baj_m7, width="stretch")
-        else:
-            st.info("No se detectaron activos bajistas dentro del margen configurado cerca de MA 100 o MA 200.")
-
-        frames_m7 = [f for f in [df_alc_m7, df_baj_m7] if not f.empty]
-        if frames_m7:
-            todos_m7 = pd.concat(frames_m7).drop_duplicates(subset=["Símbolo"])
-            col_g7_1, col_g7_2 = st.columns(2)
-            with col_g7_1:
-                sel_m7 = st.selectbox("Inspeccionar gráfico con MA 20, 40, 100 y 200:", todos_m7["Símbolo"].tolist(), key="sel_m7_graf")
-            with col_g7_2:
-                tf_m7_graf = st.selectbox("Temporalidad a visualizar:", ["1d", "1w"], index=0, key="tf_m7_graf")
-            if sel_m7:
-                mostrar_grafico_ma_urgente(sel_m7, diccionario_activos.get(sel_m7, sel_m7), intervalo=tf_m7_graf)
-    else:
-        st.info("Ajusta los márgenes de cercanía y haz clic en **🚨 Escanear Atención Urgente (MA 20 / 40 / 100 / 200)**.")

@@ -114,6 +114,17 @@ def tendencia(cierre: pd.Series) -> str:
     return "Lateral"
 
 
+def posicion_medias(cierre: pd.Series) -> dict | None:
+    """Distancia en % a las medias de 100 y 200, y si están ordenadas al alza o a la baja."""
+    if len(cierre) < 204:
+        return None
+    m100, m200 = cierre.tail(100).mean(), cierre.tail(200).mean()
+    subiendo = m200 >= cierre.iloc[-204:-4].mean()
+    estructura = "alcista" if m100 > m200 and subiendo else "bajista" if m100 < m200 and not subiendo else ""
+    precio = cierre.iloc[-1]
+    return {100: float((precio / m100 - 1) * 100), 200: float((precio / m200 - 1) * 100), "estructura": estructura}
+
+
 def revisar_temporalidad(df: pd.DataFrame, bajo: float = 30, alto: float = 70) -> dict | None:
     """RSI, extremo y divergencia de una temporalidad, con los indicadores que la muestran.
 
@@ -127,7 +138,8 @@ def revisar_temporalidad(df: pd.DataFrame, bajo: float = 30, alto: float = 70) -
     extremo = "Sobreventa" if ultimo <= bajo else "Sobrecompra" if ultimo >= alto else ""
     salida = {"rsi": ultimo, "extremo": extremo, "divergencia": None,
               "volumen": volumen_relativo(df), "tendencia": tendencia(df["Close"]),
-              "trimestre": cambio_pct(df["Close"], 91)}
+              "trimestre": cambio_pct(df["Close"], 91), "medias": posicion_medias(df["Close"]),
+              "vela": float(np.sign(df["Close"].iloc[-1] - df["Close"].iloc[-2]))}
     div = divergencia(df, r, mom)
     if div:
         a, b = div["giros"]

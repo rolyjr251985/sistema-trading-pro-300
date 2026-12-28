@@ -1,5 +1,11 @@
 # Cambios
 
+## Módulo 6: atención urgente (diciembre de 2026)
+- Pasa a ser el módulo 6 y opciones el 7. Sustituye la búsqueda por cercanía a las medias de 100 y 200.
+- Termómetro con los 10 más calientes para compra y para venta, con el porqué.
+- Lista de activos que llegaron a la media de 200 semanal, y botón para abrir el informe del módulo 5.
+- Pruebas históricas en `docs/prueba-termometro.md`.
+
 ## Módulo 5: informe completo de un activo (diciembre de 2026)
 - Búsqueda por nombre, temporalidad mensual, medias de 20, 40, 100 y 200, y niveles importantes.
 - Análisis técnico, fundamental, de expertos, de sentimiento y noticias, con una conclusión.

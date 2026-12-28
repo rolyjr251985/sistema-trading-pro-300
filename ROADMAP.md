@@ -7,8 +7,9 @@
 ## Módulos
 - [x] 1 Radar, 2 Extremos, 3 Confluencia, 4 Clima y sentimiento
 - [x] 5 Informe de un activo
-- [ ] 6 Opciones
-- [ ] 7 Atención urgente: termómetro de las señales más fuertes
+- [ ] 6 Atención urgente (en la app de prueba, falta la aprobación de Rolando)
+- [ ] Estrategias de Cardona, en un módulo aparte (propuesto)
+- [ ] 7 Opciones: contratos con buen precio para una señal fuerte
 - [ ] Calificación institucional, en un módulo aparte
 
 ## Después

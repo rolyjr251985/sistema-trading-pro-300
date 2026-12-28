@@ -122,11 +122,26 @@ def test_las_criptos_se_revisan_aunque_el_radar_no_avise(app):
         assert any(b.label == f"{texto} {len(avisos | criptos)} activos" for b in app.button)
 
 
-def test_modulo_7_revisa_las_criptos(app):
-    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[6]).run()
-    app.slider[2].set_value(50).run()
-    app.button[0].click().run()
-    assert not app.exception and "completado sobre 60 activos" in textos(app)
+def test_modulo_6_termometro(app):
+    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[5]).run()
+    next(b for b in app.button if "Medir la temperatura" in b.label).click().run()
+    assert not app.exception
+    t = textos(app)
+    assert "Más calientes para compra" in t and "Más calientes para venta" in t and "Bitcoin" in t
+    res = app.session_state["urgente"]
+    assert len(res["tabla"]) > 550 and res["termometro"]["Puntos"].is_monotonic_decreasing
+    assert res["termometro"]["Puntos"].min() >= 3
+    assert all(len(d.value) <= 10 for d in app.dataframe[:2])
+    app.toggle(key="urgente_criptos").set_value(True).run()
+    assert not app.exception
+
+    app.session_state["urgente_elegido"] = "NVDA"
+    app.run()
+    assert not app.exception
+    next(b for b in app.button if "Abrir su informe" in b.label).click().run()
+    assert not app.exception
+    assert app.sidebar.radio[0].value.startswith("5.") and app.selectbox(key="informe_activo").value == "NVDA"
+    assert "Análisis completo" in textos(app)
 
 
 def test_modulo_3(app):
