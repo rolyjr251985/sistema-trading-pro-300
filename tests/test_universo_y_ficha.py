@@ -63,3 +63,15 @@ def test_proximo_reporte_ignora_fechas_pasadas():
     c = {"Earnings Date": [date(2026, 1, 1), date(2027, 2, 1)]}
     assert proximo_reporte(c, date(2026, 12, 28)) == date(2027, 2, 1)
     assert proximo_reporte({}, date(2026, 12, 28)) is None
+
+
+def test_segunda_via_para_los_reportes(yahoo_falso, monkeypatch):
+    from conftest import TickerFalso
+    from radar.ficha import cargar_ficha
+    TickerFalso.rechazos = 1
+    tabla = pd.DataFrame({"EPS Estimate": [2, 1.0], "Reported EPS": [None, 1.5]},
+                         index=pd.to_datetime(["2027-02-01", "2026-11-01"]))
+    monkeypatch.setattr(TickerFalso, "get_earnings_dates", lambda self, limit: tabla)
+    f = cargar_ficha("MCD", True)
+    assert [r["marca"] for r in f.reportes] == ["🟢 Mejor"]
+    assert f.por_fecha_de_reporte and not f.fallos

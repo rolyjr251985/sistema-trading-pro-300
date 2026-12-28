@@ -4,6 +4,7 @@
 - El "Escáner Cuantitativo General" pasa a ser el "Radar del Mercado": muestra candidatos, no órdenes de compra o venta.
 - Lista nueva: unas 1,000 acciones (con el S&P 500), futuros de índices, ETFs de inteligencia artificial, agrícolas y criptos sin monedas de 1 dólar.
 - Avisa qué activos no pudo revisar.
+- La tabla de reportes ya no desaparece durante horas si Yahoo falla: se vuelve a pedir, usa una segunda vía y hay un botón "Volver a pedir".
 - Ficha de cada activo en el radar y en el módulo 5: qué es, reportes, ventas, ganancias, deuda y puntos a favor y en contra.
 
 ### Cambios que también afectan a otros módulos

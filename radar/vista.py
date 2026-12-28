@@ -1,6 +1,7 @@
 """Pantallas del radar y de la ficha."""
 from __future__ import annotations
 
+import time
 from datetime import date
 from typing import Callable
 
@@ -222,12 +223,35 @@ def mostrar_radar(grafico: Callable[[str, str, str], None]) -> None:
 
 
 # ---------------------------------------------------------------- Ficha
+class _Incompleta(Exception):
+    """Lleva la ficha a la que le faltan datos, para mostrarla sin guardarla en memoria."""
+
+    def __init__(self, ficha: Ficha):
+        super().__init__(ficha.simbolo)
+        self.ficha = ficha
+
+
 @st.cache_data(ttl=6 * 3600, max_entries=300, show_spinner="Buscando información...")
-def _ficha(simbolo: str, tiene_reportes: bool) -> Ficha:
+def _ficha_completa(simbolo: str, tiene_reportes: bool) -> Ficha:
     f = cargar_ficha(simbolo, tiene_reportes)
-    if f.fallos and not f.info:
-        raise datos.ErrorDescarga(simbolo)  # un fallo total no se guarda en memoria
+    if f.fallos:
+        raise _Incompleta(f)  # Streamlit no guarda los errores: la próxima vez se vuelve a pedir
     return f
+
+
+def _ficha(simbolo: str, tiene_reportes: bool) -> Ficha:
+    """Las fichas completas duran 6 horas; las incompletas, 2 minutos."""
+    parciales = st.session_state.setdefault("fichas_parciales", {})
+    hora, guardada = parciales.get(simbolo, (0, None))
+    if guardada is not None and time.time() - hora < 120:
+        return guardada
+    try:
+        f = _ficha_completa(simbolo, tiene_reportes)
+        parciales.pop(simbolo, None)
+        return f
+    except _Incompleta as e:
+        parciales[simbolo] = (time.time(), e.ficha)
+        return e.ficha
 
 
 def _dinero(valor: float, moneda: str) -> str:
@@ -259,6 +283,13 @@ def mostrar_ficha(simbolo: str) -> None:
     except Exception:
         f = Ficha(simbolo, fallos=["los datos de Yahoo Finance"])
 
+    if f.fallos:
+        c1, c2 = st.columns([3, 1])
+        c1.warning(f"Yahoo no entregó: {', '.join(f.fallos)}. Suele pasar después de muchas "
+                   "consultas. Espera un minuto y pulsa el botón.")
+        c2.button("🔄 Volver a pedir", key=f"reintentar_{simbolo}",
+                  on_click=lambda: st.session_state["fichas_parciales"].pop(simbolo, None))
+
     st.markdown("#### 📄 Qué es")
     if activo and activo.descripcion:
         st.write(activo.descripcion)
@@ -286,8 +317,6 @@ def mostrar_ficha(simbolo: str) -> None:
         st.write(f"**Opciones:** sí tiene. Próximo vencimiento: {f.opciones[0]}.")
     elif (tiene_reportes or es_fondo) and "opciones" not in f.fallos and f.info:
         st.write("**Opciones:** Yahoo no muestra opciones para este activo.")
-    if f.fallos:
-        st.caption(f"No se pudo obtener: {', '.join(f.fallos)}. Prueba de nuevo más tarde.")
 
 
 def _mostrar_reportes(f: Ficha) -> None:
@@ -302,14 +331,15 @@ def _mostrar_reportes(f: Ficha) -> None:
         st.write("📅 Próximo reporte: sin datos")
 
     st.markdown("#### 🧾 Últimos reportes")
+    fecha = "Fecha del reporte" if f.por_fecha_de_reporte else "Trimestre que terminó"
     if f.reportes:
         st.dataframe(pd.DataFrame([{
-            "Trimestre que terminó": r["trimestre"], "Ganó por acción": r["real"],
+            fecha: r["trimestre"], "Ganó por acción": r["real"],
             "Se esperaba": r["esperado"],
             "Diferencia %": None if r["sorpresa"] is None else round(r["sorpresa"] * 100, 1),
             "Resultado": r["marca"]} for r in f.reportes]), hide_index=True, width="stretch",
             column_config={
-                "Trimestre que terminó": st.column_config.DateColumn(format="DD/MM/YYYY"),
+                fecha: st.column_config.DateColumn(format="DD/MM/YYYY"),
                 "Ganó por acción": st.column_config.NumberColumn(format="%.2f"),
                 "Se esperaba": st.column_config.NumberColumn(format="%.2f")})
     else:

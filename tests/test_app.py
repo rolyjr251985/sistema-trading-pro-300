@@ -74,3 +74,17 @@ def test_los_demas_modulos_siguen_funcionando(app, n):
     if app.button:
         app.button[0].click().run()
     assert not app.exception
+
+
+def test_los_reportes_vuelven_despues_de_un_fallo(app, yahoo_falso):
+    """Antes, una respuesta vacía de Yahoo escondía la tabla durante 6 horas."""
+    from conftest import TickerFalso
+    escanear(app)
+    TickerFalso.rechazos = 1
+    app.session_state["radar_elegido"] = "MCD"
+    app.run()
+    assert "Yahoo no entregó: reportes" in textos(app) and "Sin datos de reportes" in textos(app)
+    TickerFalso.rechazos = 0
+    next(b for b in app.button if "Volver a pedir" in b.label).click().run()
+    assert not app.exception and "Yahoo no entregó" not in textos(app)
+    assert any("Resultado" in d.value for d in app.dataframe)

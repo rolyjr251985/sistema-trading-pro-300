@@ -1,6 +1,7 @@
 """Ficha de un activo: qué es, sus reportes y puntos a favor y en contra."""
 from __future__ import annotations
 
+from time import sleep
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -22,6 +23,7 @@ class Ficha:
     opciones: tuple = ()
     contenido: pd.DataFrame | None = None
     fallos: list[str] = field(default_factory=list)
+    por_fecha_de_reporte: bool = False  # True si las fechas son del anuncio y no del trimestre
 
 
 def leer_reportes(hist: pd.DataFrame | None) -> list[dict]:
@@ -41,6 +43,14 @@ def leer_reportes(hist: pd.DataFrame | None) -> list[dict]:
                        "esperado": esperado, "sorpresa": sorpresa if esperado else None,
                        "marca": marca})
     return salida
+
+
+def leer_fechas(tabla: pd.DataFrame | None) -> list[dict]:
+    """Lo mismo que `leer_reportes`, pero desde el calendario de reportes de Yahoo."""
+    if tabla is None or tabla.empty:
+        return []
+    return leer_reportes(tabla.rename(columns={"Reported EPS": "epsActual",
+                                               "EPS Estimate": "epsEstimate"}))
 
 
 def leer_negocio(estado: pd.DataFrame | None) -> dict:
@@ -120,27 +130,60 @@ def proximo_reporte(calendario: dict | None, hoy: date | None = None) -> date | 
     return min((x for x in fechas if x >= hoy), default=None)
 
 
+def _insistir(funcion, intentos: int = 2, espera: float = 1.0):
+    """Repite la consulta si falla o llega vacía.
+
+    Cuando Yahoo rechaza una consulta, yfinance suele devolver una tabla vacía sin dar error.
+    """
+    error = None
+    for n in range(intentos):
+        if n:
+            sleep(espera)
+        try:
+            valor = funcion()
+            if valor:
+                return valor
+        except Exception as e:  # yfinance lanza errores muy variados cuando Yahoo falla
+            error = e
+    if error:
+        raise error
+    return None
+
+
 def cargar_ficha(simbolo: str, tiene_reportes: bool) -> Ficha:
     """Pide cada dato por separado: si uno falla, los demás se muestran igual."""
     f = Ficha(simbolo)
-    tk = yf.Ticker(simbolo)
 
-    def pedir(nombre, funcion, vacio):
+    def nuevo():
+        # Un Ticker recuerda sus respuestas vacías, así que cada intento usa uno nuevo.
+        return yf.Ticker(simbolo)
+
+    def pedir(nombre, funcion, vacio, obligatorio=True):
         try:
-            valor = funcion()
-            return vacio if valor is None else valor
-        except Exception:  # yfinance lanza errores muy variados cuando Yahoo falla
+            valor = _insistir(funcion) if obligatorio else funcion()
+        except Exception:
+            valor = None
+            obligatorio = True
+        if valor is None and obligatorio:
             f.fallos.append(nombre)
-            return vacio
+        return vacio if valor is None else valor
 
-    f.info = pedir("descripción", lambda: tk.info, {})
+    f.info = pedir("descripción", lambda: nuevo().info, {})
     es_fondo = f.info.get("quoteType") == "ETF"
     if es_fondo:
-        f.contenido = pedir("contenido del fondo", lambda: tk.funds_data.top_holdings, None)
+        f.contenido = pedir("contenido del fondo", lambda: nuevo().funds_data.top_holdings, None, False)
     elif tiene_reportes:
-        f.reportes = pedir("reportes", lambda: leer_reportes(tk.earnings_history), [])
-        f.negocio = pedir("ventas y ganancias", lambda: leer_negocio(tk.quarterly_income_stmt), {})
-        f.proximo = pedir("próximo reporte", lambda: proximo_reporte(tk.calendar), None)
+        f.reportes = pedir("reportes", lambda: leer_reportes(nuevo().earnings_history), [])
+        if not f.reportes:  # segunda vía: otra página de Yahoo con los mismos datos
+            f.reportes = pedir("reportes", lambda: leer_fechas(nuevo().get_earnings_dates(limit=8)),
+                               [], False)
+            if f.reportes:
+                f.por_fecha_de_reporte = True
+                f.fallos = [x for x in f.fallos if x != "reportes"]
+        f.negocio = pedir("ventas y ganancias",
+                          lambda: leer_negocio(nuevo().quarterly_income_stmt), {})
+        f.proximo = pedir("próximo reporte", lambda: proximo_reporte(nuevo().calendar), None, False)
     if es_fondo or tiene_reportes:
-        f.opciones = pedir("opciones", lambda: tk.options, ())
+        f.opciones = pedir("opciones", lambda: nuevo().options, (), False)
+    f.fallos = list(dict.fromkeys(f.fallos))
     return f

@@ -35,6 +35,11 @@ class TickerFalso:
     options = ("2027-01-02",)
     calendar = {"Earnings Date": [pd.Timestamp("2027-01-03").date()]}
 
+    rechazos = 0  # cuántas veces seguidas Yahoo devuelve los reportes vacíos
+
+    def get_earnings_dates(self, limit=12):
+        return None
+
     def __init__(self, simbolo):
         trimestres = pd.to_datetime(["2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"])
         self.earnings_history = pd.DataFrame(
@@ -42,6 +47,11 @@ class TickerFalso:
         self.quarterly_income_stmt = pd.DataFrame(
             {pd.Timestamp("2026-09-30"): [2e9, 5e8], pd.Timestamp("2025-09-30"): [1e9, 2e8]},
             index=["Total Revenue", "Net Income"])
+        if TickerFalso.rechazos > 0:
+            self.vacio()
+
+    def vacio(self):
+        self.earnings_history = pd.DataFrame()
 
 
 @pytest.fixture
@@ -65,5 +75,7 @@ def yahoo_falso(monkeypatch):
 
     monkeypatch.setattr(yf, "download", download)
     monkeypatch.setattr(yf, "Ticker", TickerFalso)
+    monkeypatch.setattr(TickerFalso, "rechazos", 0)
+    monkeypatch.setattr("radar.ficha.sleep", lambda _: None)
     monkeypatch.setattr(requests, "get", sin_red)
     return estado
