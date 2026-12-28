@@ -1,0 +1,90 @@
+simbolo|nombre|grupo|descripcion
+^GSPC|S&P 500|Índices|Mide a unas 500 de las empresas más grandes de Estados Unidos. Es la referencia principal del mercado. No se compra directamente: se usa SPY o el futuro ES.
+^NDX|Nasdaq 100|Índices|Las 100 mayores empresas no financieras del Nasdaq, con mucho peso de la tecnología. Se opera con QQQ o el futuro NQ.
+^IXIC|Nasdaq Composite|Índices|Casi todas las acciones que cotizan en el Nasdaq.
+^DJI|Dow Jones Industrial (DJI30)|Índices|30 empresas grandes y conocidas de Estados Unidos. Se opera con DIA o el futuro YM.
+^RUT|Russell 2000|Índices|Unas 2,000 empresas pequeñas de Estados Unidos. Se opera con IWM o el futuro RTY.
+^VIX|VIX (índice del miedo)|Índices|Mide cuánta volatilidad espera el mercado para el próximo mes. Suele subir cuando la bolsa cae. No es una acción y no se compra directamente.
+ES=F|Futuro S&P 500 (ES / micro MES)|Futuros de índices|Contrato de futuros sobre el S&P 500. El micro (MES) sigue el mismo precio y vale una décima parte.
+NQ=F|Futuro Nasdaq 100 (NQ / micro MNQ)|Futuros de índices|Contrato de futuros sobre el Nasdaq 100. Suele moverse más que el ES. El micro (MNQ) vale una décima parte.
+YM=F|Futuro Dow Jones (YM / micro MYM)|Futuros de índices|Contrato de futuros sobre el Dow Jones. El micro (MYM) vale una décima parte. El "US30" o "DJI30" de algunas empresas de fondeo es un CFD, no este contrato.
+RTY=F|Futuro Russell 2000 (RTY / micro M2K)|Futuros de índices|Contrato de futuros sobre las empresas pequeñas de Estados Unidos. El micro (M2K) vale una décima parte.
+SPY|SPDR S&P 500|ETFs principales|Fondo que sigue al S&P 500. Es uno de los más negociados del mundo, también en opciones.
+QQQ|Invesco QQQ|ETFs principales|Fondo que sigue al Nasdaq 100, con mucho peso de la tecnología.
+IWM|iShares Russell 2000|ETFs principales|Fondo de empresas pequeñas de Estados Unidos.
+DIA|SPDR Dow Jones|ETFs principales|Fondo que sigue a las 30 empresas del Dow Jones.
+VTI|Vanguard Total Market|ETFs principales|Fondo con casi todas las acciones de Estados Unidos.
+RSP|Invesco S&P 500 mismo peso|ETFs principales|El S&P 500, pero con el mismo peso para cada empresa. Ayuda a ver si sube todo el mercado o solo las gigantes.
+SCHD|Schwab Dividendos|ETFs principales|Empresas de Estados Unidos que pagan dividendos de forma constante.
+VGT|Vanguard Tecnología|ETFs principales|Empresas de tecnología de Estados Unidos.
+ARKK|ARK Innovation|ETFs principales|Fondo de gestión activa en empresas innovadoras. Muy volátil.
+BAI|iShares A.I. Innovation and Tech|Inteligencia artificial|Fondo de gestión activa en empresas de inteligencia artificial y tecnología. Salió en octubre de 2024.
+AIQ|Global X AI & Technology|Inteligencia artificial|Empresas que desarrollan o usan inteligencia artificial. Existe desde 2018.
+ARTY|iShares Future AI & Tech|Inteligencia artificial|Empresas de inteligencia artificial, desde chips hasta programas.
+BOTZ|Global X Robotics & AI|Inteligencia artificial|Robótica, automatización e inteligencia artificial. Existe desde 2016.
+CHAT|Roundhill Generative AI|Inteligencia artificial|Empresas ligadas a la inteligencia artificial generativa. Salió en 2023.
+SMH|VanEck Semiconductores|Inteligencia artificial|Fabricantes de chips, la base de la inteligencia artificial.
+SOXX|iShares Semiconductores|Inteligencia artificial|Fabricantes de chips de Estados Unidos. Se parece mucho a SMH.
+DRAM|Roundhill Memory|Inteligencia artificial|Fabricantes de memorias para computadoras y centros de datos. Salió en abril de 2026, así que tiene poca historia.
+IGV|iShares Software|Inteligencia artificial|Empresas de programas de computadora.
+GRID|First Trust Red Eléctrica|Inteligencia artificial|Empresas de la red eléctrica, que la inteligencia artificial necesita para sus centros de datos.
+AIPO|Defiance AI & Power|Inteligencia artificial|Empresas de energía e infraestructura para la inteligencia artificial. Salió en julio de 2025.
+XLK|Sector Tecnología|ETFs de sectores|Empresas de tecnología del S&P 500.
+XLF|Sector Financiero|ETFs de sectores|Bancos, aseguradoras y otras financieras del S&P 500.
+XLE|Sector Energía|ETFs de sectores|Petroleras y empresas de energía del S&P 500.
+XLV|Sector Salud|ETFs de sectores|Farmacéuticas, hospitales y aseguradoras médicas del S&P 500.
+XLI|Sector Industrial|ETFs de sectores|Fábricas, transporte y defensa del S&P 500.
+XLY|Sector Consumo no básico|ETFs de sectores|Tiendas, autos, hoteles y otros gastos que la gente puede aplazar.
+XLP|Sector Consumo básico|ETFs de sectores|Alimentos, bebidas y productos del hogar. Suele moverse menos.
+XLU|Sector Servicios públicos|ETFs de sectores|Compañías de luz, gas y agua.
+XLB|Sector Materiales|ETFs de sectores|Químicas, minería y materiales de construcción.
+XLRE|Sector Inmobiliario|ETFs de sectores|Empresas de bienes raíces del S&P 500.
+XLC|Sector Comunicaciones|ETFs de sectores|Internet, medios y telefonía del S&P 500.
+XBI|SPDR Biotecnología|ETFs de sectores|Empresas de biotecnología. Muy volátil.
+KRE|SPDR Bancos regionales|ETFs de sectores|Bancos medianos y pequeños de Estados Unidos.
+EFA|iShares Países desarrollados|Otros países|Acciones de Europa, Japón y Australia, entre otros.
+EEM|iShares Países emergentes|Otros países|Acciones de países como China, Taiwán, India y Brasil.
+EWY|iShares Corea del Sur|Otros países|Acciones de Corea del Sur, con mucho peso de Samsung y SK Hynix.
+INDA|iShares India|Otros países|Acciones de India.
+FXI|iShares China grandes|Otros países|Grandes empresas chinas que cotizan en Hong Kong.
+EWZ|iShares Brasil|Otros países|Acciones de Brasil, con peso de bancos, petróleo y minería.
+TLT|iShares Bonos a 20+ años|Bonos|Bonos del gobierno de Estados Unidos a largo plazo. Suele bajar cuando suben las tasas de interés.
+IEF|iShares Bonos a 7-10 años|Bonos|Bonos del gobierno de Estados Unidos a plazo medio.
+HYG|iShares Bonos de alto riesgo|Bonos|Deuda de empresas con más riesgo de no pagar. Paga más interés.
+LQD|iShares Bonos de empresas sólidas|Bonos|Deuda de empresas con buena calificación.
+GC=F|Oro (futuro)|Metales y energía|Metal que muchos usan como refugio. Suele moverse con el dólar, las tasas de interés y los temores del mercado.
+SI=F|Plata (futuro)|Metales y energía|Metal precioso con mucho uso industrial. Suele moverse más que el oro.
+HG=F|Cobre (futuro)|Metales y energía|Metal industrial. Se mueve con la construcción, la economía de China y la demanda eléctrica.
+PL=F|Platino (futuro)|Metales y energía|Metal usado en autos, joyas e industria.
+PA=F|Paladio (futuro)|Metales y energía|Metal usado sobre todo en los catalizadores de autos de gasolina.
+CL=F|Petróleo WTI (futuro)|Metales y energía|Petróleo de referencia en Estados Unidos. Se mueve con la OPEP, los inventarios y la economía mundial.
+BZ=F|Petróleo Brent (futuro)|Metales y energía|Petróleo de referencia en Europa y gran parte del mundo.
+NG=F|Gas natural (futuro)|Metales y energía|Se mueve con el clima, los inventarios y las exportaciones. Muy volátil.
+GLD|SPDR Oro (ETF)|Metales y energía|Fondo respaldado por oro. Se compra como una acción.
+SLV|iShares Plata (ETF)|Metales y energía|Fondo respaldado por plata. Se compra como una acción.
+COPX|Global X Mineras de cobre (ETF)|Metales y energía|Empresas que extraen cobre. No es el metal en sí.
+GDX|VanEck Mineras de oro (ETF)|Metales y energía|Empresas que extraen oro. Suele moverse más que el oro.
+USO|United States Oil (ETF)|Metales y energía|Sigue al petróleo con contratos de futuros. A largo plazo puede separarse del precio del petróleo.
+UNG|United States Natural Gas (ETF)|Metales y energía|Sigue al gas natural con futuros. A largo plazo suele perder valor por el cambio de contratos.
+ZC=F|Maíz (futuro)|Agrícolas|Se mueve con el clima, las cosechas y la demanda para animales y etanol.
+ZW=F|Trigo (futuro)|Agrícolas|Se mueve con el clima y las exportaciones de países como Rusia, Ucrania y Estados Unidos.
+ZS=F|Soja (futuro)|Agrícolas|Se mueve con las cosechas de Estados Unidos y Brasil y las compras de China.
+KC=F|Café (futuro)|Agrícolas|Café arábica. Se mueve sobre todo con el clima y las cosechas de Brasil.
+SB=F|Azúcar (futuro)|Agrícolas|Se mueve con las cosechas de Brasil e India.
+CC=F|Cacao (futuro)|Agrícolas|Depende mucho de las cosechas de Costa de Marfil y Ghana. Muy volátil.
+CT=F|Algodón (futuro)|Agrícolas|Se mueve con las cosechas y la demanda de la industria textil.
+LE=F|Ganado vivo (futuro)|Agrícolas|Precio del ganado listo para el mercado. Depende del tamaño del rebaño y del costo del alimento.
+DBA|Invesco Agrícola (ETF)|Agrícolas|Cesta de varios productos agrícolas. Se compra como una acción.
+CORN|Teucrium Maíz (ETF)|Agrícolas|Sigue al maíz con futuros. Se compra como una acción.
+WEAT|Teucrium Trigo (ETF)|Agrícolas|Sigue al trigo con futuros. Se compra como una acción.
+SOYB|Teucrium Soja (ETF)|Agrícolas|Sigue a la soja con futuros. Se compra como una acción.
+BTC-USD|Bitcoin|Criptomonedas|La primera criptomoneda y la más grande. Su cantidad máxima es de 21 millones de monedas.
+ETH-USD|Ethereum|Criptomonedas|Red sobre la que funcionan muchas aplicaciones y otras monedas digitales.
+BNB-USD|BNB|Criptomonedas|Moneda ligada a Binance y a su red.
+XRP-USD|XRP|Criptomonedas|Moneda pensada para pagos entre países, ligada a la empresa Ripple.
+SOL-USD|Solana|Criptomonedas|Red rápida y barata para aplicaciones. Compite con Ethereum.
+TRX-USD|TRON|Criptomonedas|Red muy usada para mover dólares digitales.
+HYPE32196-USD|Hyperliquid|Criptomonedas|Moneda de una plataforma para operar criptomonedas con apalancamiento.
+ZEC-USD|Zcash|Criptomonedas|Moneda enfocada en la privacidad de los pagos.
+LEO-USD|LEO Token|Criptomonedas|Moneda ligada a la plataforma Bitfinex. Se negocia poco.
+XMR-USD|Monero|Criptomonedas|Moneda enfocada en la privacidad. Algunas plataformas no la ofrecen.

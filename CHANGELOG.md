@@ -1,0 +1,17 @@
+# Cambios
+
+## Módulo 1: radar (diciembre de 2026, rama `modulo-1-radar`)
+- El "Escáner Cuantitativo General" pasa a ser el "Radar del Mercado": muestra candidatos, no órdenes de compra o venta.
+- Lista nueva: unas 1,000 acciones (con el S&P 500), futuros de índices, ETFs de inteligencia artificial, agrícolas y criptos sin monedas de 1 dólar.
+- Avisa qué activos no pudo revisar.
+- Ficha de cada activo en el radar y en el módulo 5: qué es, reportes, ventas, ganancias, deuda y puntos a favor y en contra.
+
+### Cambios que también afectan a otros módulos
+- RSI: marca 100 cuando solo hubo subidas (antes, 50).
+- Velas de 4 horas: se cortan según el horario de cada mercado (antes, en horas UTC).
+- EMA: no se dibuja si falta historia. Los gráficos descargan más historia para que la EMA 200 salga bien.
+- Precios sin ajuste por dividendos, como TradingView por defecto.
+- Fondo oscuro fijo: la EMA 200 es blanca y no se veía con fondo claro.
+- Se quitó la librería `ta`, que no se usaba.
+
+La versión anterior está en el commit `97ac0c9`.

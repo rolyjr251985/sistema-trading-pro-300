@@ -6,6 +6,11 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import requests
 
+from radar import indicadores as ind_radar
+from radar.datos import velas_4h
+from radar.universo import tipo_mercado
+from radar.vista import mostrar_ficha, mostrar_radar
+
 # =========================================================================
 # CONFIGURACIÓN DE PÁGINA Y ESTILOS VISUALES
 # =========================================================================
@@ -1037,30 +1042,22 @@ def extraer_valor_seguro(serie_o_valor):
 @st.cache_data(ttl=300)
 def descargar_datos(ticker, intervalo="1d", periodo="6mo"):
     try:
+        # Sin ajuste por dividendos, como los gráficos de TradingView por defecto.
         if intervalo == "4h":
-            df = yf.download(ticker, period="60d", interval="1h", progress=False)
-            if df is None or df.empty:
-                return None
-            if isinstance(df.columns, pd.MultiIndex):
-                df.columns = df.columns.get_level_values(0)
-            df_4h = df.resample("4h").agg({
-                "Open": "first",
-                "High": "max",
-                "Low": "min",
-                "Close": "last",
-                "Volume": "sum"
-            }).dropna()
-            return df_4h
+            # Velas cortadas según el horario real de cada mercado (ver radar/datos.py).
+            pedido = {"period": "1y" if periodo == "1y" else "6mo", "interval": "1h"}
         elif intervalo == "1w":
-            df = yf.download(ticker, period="5y", interval="1wk", progress=False)
-            if df is not None and not df.empty and isinstance(df.columns, pd.MultiIndex):
-                df.columns = df.columns.get_level_values(0)
-            return df
+            pedido = {"period": "10y", "interval": "1wk"}
         else:
-            df = yf.download(ticker, period=periodo, interval=intervalo, progress=False)
-            if df is not None and not df.empty and isinstance(df.columns, pd.MultiIndex):
-                df.columns = df.columns.get_level_values(0)
-            return df
+            pedido = {"period": periodo, "interval": intervalo}
+        df = yf.download(ticker, auto_adjust=False, progress=False, **pedido)
+        if df is None or df.empty:
+            return None
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
+        if intervalo == "4h":
+            return velas_4h(df, tipo_mercado(ticker))
+        return df
     except Exception:
         return None
 
@@ -1258,9 +1255,9 @@ def calcular_indicadores(df):
     low = limpiar_serie(df["Low"])
 
     # EMAs para módulos 1-6
-    df["EMA_10"] = close.ewm(span=10, adjust=False).mean()
-    df["EMA_55"] = close.ewm(span=55, adjust=False).mean()
-    df["EMA_200"] = close.ewm(span=200, adjust=False).mean()
+    df["EMA_10"] = ind_radar.ema(close, 10)
+    df["EMA_55"] = ind_radar.ema(close, 55)
+    df["EMA_200"] = ind_radar.ema(close, 200)
 
     # Medias Móviles Simples (MA 20, 40, 100 y 200) para Módulo 7 (Atención Urgente)
     df["MA_20"] = close.rolling(window=20).mean()
@@ -1269,13 +1266,7 @@ def calcular_indicadores(df):
     df["MA_200"] = close.rolling(window=200).mean()
 
     # RSI (14) suavizado Wilder
-    delta = close.diff()
-    gain = delta.clip(lower=0)
-    loss = -delta.clip(upper=0)
-    avg_gain = gain.ewm(alpha=1/14, min_periods=14, adjust=False).mean()
-    avg_loss = loss.ewm(alpha=1/14, min_periods=14, adjust=False).mean()
-    rs = avg_gain / avg_loss.replace(0, np.nan)
-    df["RSI"] = (100 - (100 / (1 + rs))).fillna(50.0)
+    df["RSI"] = ind_radar.rsi(close)
 
     # Squeeze Momentum Indicator
     basis = close.rolling(window=20).mean()
@@ -1293,20 +1284,8 @@ def calcular_indicadores(df):
 
     df["Squeeze_On"] = (lower_bb > lower_kc) & (upper_bb < upper_kc)
 
-    highest_high = high.rolling(window=20).max()
-    lowest_low = low.rolling(window=20).min()
-    avg_hl = (highest_high + lowest_low) / 2.0
-    avg_mid = (avg_hl + basis) / 2.0
-    val_source = close - avg_mid
-
-    def linreg_last(x):
-        if np.isnan(x).any():
-            return np.nan
-        idx = np.arange(len(x))
-        slope, intercept = np.polyfit(idx, x, 1)
-        return intercept + slope * (len(x) - 1)
-
-    df["SQZ_MOM"] = val_source.rolling(window=20).apply(linreg_last, raw=True).fillna(0.0)
+    df["SQZ_MOM"] = ind_radar.squeeze_momentum(
+        pd.DataFrame({"High": high, "Low": low, "Close": close})).fillna(0.0)
     return df
 
 def detectar_divergencias(df):
@@ -1351,13 +1330,16 @@ def detectar_divergencias(df):
 # FUNCIÓN DE GRÁFICO INSTITUCIONAL (MÓDULOS 1-6)
 # =========================================================================
 def mostrar_grafico_institucional(ticker_sym, nombre_activo, intervalo="1d"):
-    periodo_map = {"1h": "1mo", "4h": "2mo", "1d": "6mo", "1w": "2y"}
+    # Se descarga más historia de la que se dibuja para que la EMA 200 salga bien.
+    periodo_map = {"1h": "6mo", "4h": "1y", "1d": "5y", "1w": "10y"}
     df = descargar_datos(ticker_sym, intervalo=intervalo, periodo=periodo_map.get(intervalo, "6mo"))
     df_ind = calcular_indicadores(df)
 
     if df_ind is None or df_ind.empty:
         st.warning(f"No se pudieron cargar velas suficientes para {ticker_sym} en {intervalo}.")
         return
+
+    df_ind = df_ind.tail(130)
 
     fig = make_subplots(
         rows=3, cols=1,
@@ -1404,7 +1386,7 @@ def mostrar_grafico_institucional(ticker_sym, nombre_activo, intervalo="1d"):
         showlegend=True,
         margin=dict(l=20, r=20, t=50, b=20)
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 # =========================================================================
 # FUNCIÓN DE GRÁFICO CON MEDIAS SIMPLES (MA 20, 40, 100 Y 200) PARA MÓDULO 7
@@ -1452,7 +1434,7 @@ def mostrar_grafico_ma_urgente(ticker_sym, nombre_activo, intervalo="1d"):
         showlegend=True,
         margin=dict(l=20, r=20, t=50, b=20)
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 # =========================================================================
 # BARRA LATERAL Y SENTIMIENTO GLOBAL
@@ -1461,7 +1443,7 @@ st.sidebar.title("🧭 Navegación Pro")
 modulo = st.sidebar.radio(
     "Selecciona un Módulo:",
     [
-        "1. 🔍 Escáner Cuantitativo General",
+        "1. 📡 Radar del Mercado",
         "2. ⚡ Detector de Divergencias & Extremos",
         "3. 🎯 Confluencia Multitemporal & Gráfico Pro",
         "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)",
@@ -1492,58 +1474,10 @@ st.sidebar.caption(f"Universo activo: {len(lista_top10_criptos)} Criptos Top + {
 st.title("📊 Sistema de Inteligencia Financiera Pro")
 
 # =========================================================================
-# MÓDULO 1: ESCÁNER CUANTITATIVO GENERAL
+# MÓDULO 1: RADAR DEL MERCADO (el código está en la carpeta radar/)
 # =========================================================================
-if modulo == "1. 🔍 Escáner Cuantitativo General":
-    st.subheader("🔍 Escáner Cuantitativo General (Top 10 Cripto + Bolsa EE. UU.)")
-    col1, col2, col3 = st.columns(3)
-    with col1:
-        tf_m1 = st.selectbox("Temporalidad de Análisis:", ["1h", "4h", "1d", "1w"], index=2)
-    with col2:
-        segmento_m1 = st.selectbox("Segmento de Mercado:", ["Todo (Top 10 Cripto + 300 Bolsa)", "Solo Bolsa EE. UU. (300)", "Solo Top 10 Criptomonedas"], index=0)
-    with col3:
-        limite_m1 = st.slider("Cantidad de activos a escanear:", 10, len(lista_tickers), min(100, len(lista_tickers)))
-
-    if segmento_m1 == "Solo Bolsa EE. UU. (300)":
-        base_m1 = lista_bolsa_300
-    elif segmento_m1 == "Solo Top 10 Criptomonedas":
-        base_m1 = lista_top10_criptos
-    else:
-        base_m1 = lista_tickers
-
-    if st.button("▶️ Iniciar Escaneo Cuantitativo"):
-        resultados_m1 = []
-        prog = st.progress(0)
-        sub_lista = base_m1[:limite_m1]
-
-        for i, tk in enumerate(sub_lista):
-            df_raw = descargar_datos(tk, intervalo=tf_m1, periodo="6mo")
-            df_ind = calcular_indicadores(df_raw)
-            if df_ind is not None and not df_ind.empty:
-                precio = extraer_valor_seguro(df_ind["Close"])
-                rsi_v = extraer_valor_seguro(df_ind["RSI"])
-                div_t, triv_t, senal_t = detectar_divergencias(df_ind)
-                clase_act = "Cripto (Top 10)" if tk in lista_top10_criptos else "Bolsa EE. UU."
-                resultados_m1.append({
-                    "Símbolo": tk,
-                    "Activo": diccionario_activos[tk],
-                    "Clase": clase_act,
-                    "Precio": round(precio, 4),
-                    "RSI (14)": round(rsi_v, 2),
-                    "Divergencia": div_t,
-                    "Trivergencia": triv_t,
-                    "Señal": senal_t
-                })
-            prog.progress((i + 1) / max(len(sub_lista), 1))
-        prog.empty()
-        st.session_state["df_m1"] = pd.DataFrame(resultados_m1)
-
-    if "df_m1" in st.session_state and not st.session_state["df_m1"].empty:
-        df_show_m1 = st.session_state["df_m1"]
-        st.dataframe(df_show_m1, use_container_width=True)
-        sel_m1 = st.selectbox("Inspeccionar gráfico del activo:", df_show_m1["Símbolo"].tolist())
-        if sel_m1:
-            mostrar_grafico_institucional(sel_m1, diccionario_activos[sel_m1], intervalo=tf_m1)
+if modulo == "1. 📡 Radar del Mercado":
+    mostrar_radar(mostrar_grafico_institucional)
 
 # =========================================================================
 # MÓDULO 2: DETECTOR DE DIVERGENCIAS & SOBRECOMPRA/SOBREVENTA
@@ -1598,13 +1532,13 @@ elif modulo == "2. ⚡ Detector de Divergencias & Extremos":
 
     if "m2_1d" in st.session_state:
         st.markdown("### 🔥 Triple Confluencia (4H + 1D + 1W)")
-        st.dataframe(st.session_state["m2_triple"], use_container_width=True)
+        st.dataframe(st.session_state["m2_triple"], width="stretch")
 
         st.markdown("### 📅 Extremos en Gráfico Diario (1D)")
-        st.dataframe(st.session_state["m2_1d"], use_container_width=True)
+        st.dataframe(st.session_state["m2_1d"], width="stretch")
 
         st.markdown("### 🗓️ Extremos en Gráfico Semanal (1W)")
-        st.dataframe(st.session_state["m2_1w"], use_container_width=True)
+        st.dataframe(st.session_state["m2_1w"], width="stretch")
 
         frames_m2 = [st.session_state["m2_triple"], st.session_state["m2_1d"], st.session_state["m2_1w"]]
         no_vacios = [f for f in frames_m2 if not f.empty]
@@ -1652,7 +1586,7 @@ elif modulo == "3. 🎯 Confluencia Multitemporal & Gráfico Pro":
         st.session_state["df_m3"] = pd.DataFrame(conf_rows)
 
     if "df_m3" in st.session_state and not st.session_state["df_m3"].empty:
-        st.dataframe(st.session_state["df_m3"], use_container_width=True)
+        st.dataframe(st.session_state["df_m3"], width="stretch")
         col_a, col_b = st.columns(2)
         with col_a:
             sel_m3 = st.selectbox("Activo con confluencia:", st.session_state["df_m3"]["Símbolo"].tolist())
@@ -1690,7 +1624,7 @@ elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
             }
         ))
         fig_gauge_cnn.update_layout(height=320, template="plotly_dark", margin=dict(l=20, r=20, t=50, b=20))
-        st.plotly_chart(fig_gauge_cnn, use_container_width=True)
+        st.plotly_chart(fig_gauge_cnn, width="stretch")
 
         m_c1, m_c2, m_c3, m_c4, m_c5 = st.columns(5)
         m_c1.metric("Actual", f"{score_now}", cnn_info["rating"])
@@ -1701,7 +1635,7 @@ elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
 
         if cnn_info["componentes"]:
             st.markdown("#### 🧩 Los 7 Indicadores que Componen el Índice CNN")
-            st.dataframe(pd.DataFrame(cnn_info["componentes"]), use_container_width=True)
+            st.dataframe(pd.DataFrame(cnn_info["componentes"]), width="stretch")
 
         df_h_cnn = cnn_info["historico_df"]
         if df_h_cnn is not None and not df_h_cnn.empty:
@@ -1724,7 +1658,7 @@ elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
             fig_h_cnn.add_hline(y=45, line_dash="dot", line_color="#ffb74d", annotation_text="Fear (45)")
             fig_h_cnn.add_hline(y=25, line_dash="dash", line_color="#ff5252", annotation_text="Extreme Fear (25)")
             fig_h_cnn.update_layout(height=380, template="plotly_dark", yaxis=dict(range=[0, 100], title="Puntaje (0-100)"), margin=dict(l=20, r=20, t=30, b=20))
-            st.plotly_chart(fig_h_cnn, use_container_width=True)
+            st.plotly_chart(fig_h_cnn, width="stretch")
 
     st.markdown("---")
 
@@ -1751,7 +1685,7 @@ elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
             }
         ))
         fig_gauge_cr.update_layout(height=320, template="plotly_dark", margin=dict(l=20, r=20, t=50, b=20))
-        st.plotly_chart(fig_gauge_cr, use_container_width=True)
+        st.plotly_chart(fig_gauge_cr, width="stretch")
 
         cr1, cr2, cr3, cr4 = st.columns(4)
         cr1.metric("Actual", f"{c_now}", cripto_info["rating"])
@@ -1776,7 +1710,7 @@ elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
             fig_bar_cr.add_hline(y=75, line_dash="dash", line_color="#00e676")
             fig_bar_cr.add_hline(y=25, line_dash="dash", line_color="#ff5252")
             fig_bar_cr.update_layout(height=360, template="plotly_dark", yaxis=dict(range=[0, 100], title="Puntaje (0-100)"), xaxis=dict(title="Fecha"), margin=dict(l=20, r=20, t=30, b=20))
-            st.plotly_chart(fig_bar_cr, use_container_width=True)
+            st.plotly_chart(fig_bar_cr, width="stretch")
 
     st.markdown("---")
 
@@ -1807,13 +1741,13 @@ elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
             xaxis=dict(range=[0, 100], title="Porcentaje (%)"),
             margin=dict(l=20, r=20, t=20, b=30)
         )
-        st.plotly_chart(fig_ls, use_container_width=True)
+        st.plotly_chart(fig_ls, width="stretch")
     else:
         st.info("El feed externo de ratio Long/Short no devolvió lectura en este momento; se muestra el balance real de velas alcistas vs. bajistas y volumen de `yfinance` (último mes).")
 
     if flujo_data["muestra_velas"]:
         df_flujo = pd.DataFrame(flujo_data["muestra_velas"])
-        st.dataframe(df_flujo, use_container_width=True)
+        st.dataframe(df_flujo, width="stretch")
 
         activos_lbl = df_flujo["Activo"].tolist()
         alc_vals = [float(str(x).split("%")[0]) for x in df_flujo["Velas Alcistas (1M)"]]
@@ -1823,7 +1757,7 @@ elif modulo == "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)":
         fig_cv.add_trace(go.Bar(name="% Velas Alcistas (Cierre > Apertura)", x=activos_lbl, y=alc_vals, marker_color="#00e676"))
         fig_cv.add_trace(go.Bar(name="% Velas Bajistas (Cierre < Apertura)", x=activos_lbl, y=baj_vals, marker_color="#ff5252"))
         fig_cv.update_layout(barmode="group", height=340, template="plotly_dark", yaxis=dict(range=[0, 100], title="% de Velas (1M)"), margin=dict(l=20, r=20, t=30, b=20))
-        st.plotly_chart(fig_cv, use_container_width=True)
+        st.plotly_chart(fig_cv, width="stretch")
 
 # =========================================================================
 # MÓDULO 5: BÚSQUEDA DE ACTIVO INDIVIDUAL
@@ -1866,13 +1800,11 @@ elif modulo == "5. 🔎 Búsqueda de Activo Individual":
                     "Señal": sn
                 })
         if filas_tf:
-            st.dataframe(pd.DataFrame(filas_tf), use_container_width=True)
+            st.dataframe(pd.DataFrame(filas_tf), width="stretch")
 
         mostrar_grafico_institucional(ticker_input, nombre_ind, intervalo=tf_m5)
 
-        if info.get("longBusinessSummary"):
-            with st.expander("📄 Perfil y Resumen del Negocio"):
-                st.write(info["longBusinessSummary"])
+        mostrar_ficha(ticker_input)
 
 # =========================================================================
 # MÓDULO 6: ESCÁNER PRÁCTICO DE OPCIONES (ACCIONES & ETFs EN 4H, 1D Y 1W)
@@ -2081,10 +2013,10 @@ elif modulo == "6. 📈 Opciones & Flujo Institucional (Smart Money)":
 
     if "df_opt_corto_m6" in st.session_state and not st.session_state["df_opt_corto_m6"].empty:
         st.markdown("### ⚡ Opciones Corto Plazo (0–65 DTE)")
-        st.dataframe(st.session_state["df_opt_corto_m6"], use_container_width=True)
+        st.dataframe(st.session_state["df_opt_corto_m6"], width="stretch")
 
         st.markdown("### 📊 Opciones Mediano Plazo (66–240 DTE)")
-        st.dataframe(st.session_state["df_opt_med_m6"], use_container_width=True)
+        st.dataframe(st.session_state["df_opt_med_m6"], width="stretch")
 
         col_g1, col_g2 = st.columns(2)
         with col_g1:
@@ -2251,13 +2183,13 @@ elif modulo == "7. 🚨 Detección de Activos - Atención Urgente":
 
         st.markdown("### 🟢 1. Gráficos Alcistas en Retroceso hacia MA 100 / MA 200 (Oportunidad de Compra / Call)")
         if not df_alc_m7.empty:
-            st.dataframe(df_alc_m7, use_container_width=True)
+            st.dataframe(df_alc_m7, width="stretch")
         else:
             st.info("No se detectaron activos alcistas dentro del margen configurado cerca de MA 100 o MA 200.")
 
         st.markdown("### 🔴 2. Gráficos Bajistas en Rebote hacia Resistencia MA 100 / MA 200 (Oportunidad de Corto / Put)")
         if not df_baj_m7.empty:
-            st.dataframe(df_baj_m7, use_container_width=True)
+            st.dataframe(df_baj_m7, width="stretch")
         else:
             st.info("No se detectaron activos bajistas dentro del margen configurado cerca de MA 100 o MA 200.")
 

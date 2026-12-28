@@ -1,0 +1,115 @@
+simbolo|descripcion
+AAPL|Fabrica el iPhone, las computadoras Mac y otros aparatos. También gana mucho con servicios como la App Store, iCloud y Apple Music.
+GOOGL|Dueña de Google, YouTube y Android. Gana sobre todo con publicidad y crece con su nube y la inteligencia artificial.
+MSFT|Hace Windows, Office y la nube Azure. Cobra sobre todo suscripciones a empresas e invierte mucho en inteligencia artificial.
+NVDA|Diseña los chips más usados para entrenar y usar inteligencia artificial. Nació haciendo tarjetas gráficas para videojuegos. La mayor parte de sus ventas viene de los centros de datos.
+AMZN|La mayor tienda por internet de Estados Unidos. Gran parte de su ganancia viene de su nube, AWS.
+META|Dueña de Facebook, Instagram y WhatsApp. Casi todo su dinero viene de la publicidad.
+AVGO|Hace chips para redes y centros de datos, y programas para empresas (VMware).
+TSM|Fabrica los chips que diseñan otras empresas, como Apple y Nvidia. Es de Taiwán.
+TSLA|Fabrica autos eléctricos y baterías, y desarrolla conducción autónoma y robots.
+LLY|Farmacéutica conocida por sus medicinas para la diabetes y la obesidad, Mounjaro y Zepbound.
+BRK-B|La empresa que construyó Warren Buffett. Tiene seguros, trenes, energía y acciones de otras compañías.
+WMT|La mayor cadena de supermercados del mundo por ventas.
+MU|Fabrica memorias para computadoras, teléfonos y centros de datos.
+JPM|El banco más grande de Estados Unidos.
+V|Red de pagos con tarjeta. Cobra una pequeña parte de cada compra y no presta el dinero.
+MA|Red de pagos con tarjeta, competidora de Visa. No presta el dinero.
+AMD|Diseña chips para computadoras, consolas y centros de datos. Compite con Intel y Nvidia.
+JNJ|Hace medicinas y aparatos médicos.
+XOM|Una de las petroleras más grandes del mundo.
+CVX|Una de las mayores petroleras de Estados Unidos.
+ABBV|Farmacéutica conocida por Skyrizi, Rinvoq, Humira y Botox.
+ASML|Hace las máquinas con las que se fabrican los chips más avanzados. Es de Países Bajos.
+CSCO|Hace equipos y programas para redes de internet de empresas.
+COST|Cadena de almacenes por membresía. Gran parte de su ganancia viene de las cuotas de los socios.
+PLTR|Hace programas que analizan datos para gobiernos y empresas, con inteligencia artificial.
+KO|Dueña de Coca-Cola, Sprite, Fanta y otras bebidas.
+PEP|Dueña de Pepsi, Gatorade y las botanas Lay's y Doritos.
+PG|Hace productos del hogar como Tide, Pampers y Gillette.
+PANW|Protege a empresas contra ataques informáticos.
+CRWD|Protege computadoras y nubes de empresas contra ataques informáticos.
+FTNT|Hace equipos y programas de seguridad informática.
+ZS|Seguridad informática en la nube para empresas.
+NET|Hace que las páginas web sean más rápidas y seguras.
+GE|Fabrica y mantiene motores de avión.
+GEV|Hace turbinas y equipos para producir y repartir electricidad.
+CAT|Fabrica maquinaria de construcción y minería, y motores.
+DE|Fabrica tractores y maquinaria agrícola (John Deere).
+BA|Fabrica aviones comerciales y equipo militar.
+LMT|Fabrica aviones de combate, misiles y otro equipo militar.
+RTX|Hace motores de avión, misiles y equipos aeronáuticos.
+HD|La mayor cadena de tiendas para mejoras del hogar.
+LOW|Cadena de tiendas para mejoras del hogar, competidora de Home Depot.
+ORCL|Hace bases de datos y programas para empresas, y ofrece nube.
+CRM|Hace programas para que las empresas manejen sus ventas y clientes.
+NOW|Hace programas que automatizan tareas dentro de las empresas.
+ADBE|Hace Photoshop, Acrobat y otros programas de diseño y documentos.
+IBM|Ofrece programas, consultoría y computadoras para grandes empresas.
+INTC|Diseña y fabrica chips para computadoras y servidores.
+QCOM|Hace chips para teléfonos y cobra por sus patentes.
+TXN|Hace chips sencillos que se usan en autos, fábricas y aparatos.
+AMAT|Hace máquinas para fabricar chips.
+LRCX|Hace máquinas para fabricar chips, sobre todo memorias.
+KLAC|Hace equipos que revisan la calidad de los chips al fabricarlos.
+ARM|Diseña la base de los chips de casi todos los teléfonos y cobra por usarla.
+MRVL|Hace chips para redes y centros de datos.
+ANET|Hace equipos de red para grandes centros de datos.
+DELL|Vende computadoras y servidores, también para inteligencia artificial.
+SMCI|Vende servidores para centros de datos e inteligencia artificial.
+APP|Tecnología de publicidad para aplicaciones del teléfono.
+SNOW|Ofrece una nube para guardar y analizar datos de empresas.
+SHOP|Da a los negocios las herramientas para vender por internet.
+NFLX|Servicio de películas y series por suscripción y con anuncios.
+DIS|Parques, películas, Disney+ y ESPN.
+SPOT|Servicio de música y pódcast por suscripción y con anuncios.
+UBER|Aplicación de viajes y de entrega de comida.
+ABNB|Plataforma para alquilar casas y habitaciones por días.
+BKNG|Dueña de Booking.com y otras páginas para reservar viajes.
+BAC|Uno de los mayores bancos de Estados Unidos.
+WFC|Gran banco de Estados Unidos, fuerte en hipotecas y cuentas personales.
+C|Gran banco con presencia en muchos países.
+GS|Banco de inversión: asesora empresas y opera en los mercados.
+MS|Banco de inversión y administración del dinero de clientes.
+SCHW|Bróker y administrador de inversiones para personas.
+BLK|El mayor administrador de inversiones del mundo, dueño de los ETFs iShares.
+AXP|Tarjetas de crédito y pagos. A diferencia de Visa, también presta el dinero.
+PYPL|Pagos por internet. También es dueña de Venmo.
+COIN|Plataforma para comprar y vender criptomonedas.
+HOOD|Bróker por teléfono para acciones, opciones y criptomonedas.
+SOFI|Banco y préstamos por internet.
+MSTR|Empresa de programas que tiene una gran cantidad de Bitcoin. Su acción se mueve mucho con Bitcoin.
+UNH|La mayor aseguradora de salud de Estados Unidos.
+MRK|Farmacéutica conocida por Keytruda, contra el cáncer.
+PFE|Farmacéutica con vacunas y medicinas contra el cáncer, entre otras.
+NVO|Farmacéutica danesa conocida por Ozempic y Wegovy.
+AMGN|Hace medicinas biológicas.
+GILD|Farmacéutica conocida por sus medicinas contra el VIH.
+MRNA|Hace vacunas y medicinas con tecnología de ARN mensajero.
+TMO|Vende equipos y materiales para laboratorios.
+ISRG|Hace los robots de cirugía Da Vinci.
+MCD|La mayor cadena de comida rápida. Gana mucho con franquicias y alquileres.
+SBUX|Cadena de cafeterías.
+NKE|Ropa y calzado deportivo.
+TGT|Cadena de tiendas de artículos variados.
+F|Fabrica autos y camionetas Ford.
+GM|Fabrica autos Chevrolet, GMC y Cadillac.
+RIVN|Fabrica camionetas eléctricas.
+BABA|Comercio por internet y nube en China.
+PDD|Comercio por internet en China y dueña de Temu.
+MELI|Comercio por internet y pagos en América Latina.
+VZ|Telefonía e internet en Estados Unidos.
+T|Telefonía e internet en Estados Unidos.
+TMUS|Telefonía móvil en Estados Unidos.
+NEE|Compañía eléctrica de Florida y gran productora de energía solar y eólica.
+CEG|Productora de electricidad, sobre todo nuclear.
+VST|Produce y vende electricidad en Estados Unidos.
+FCX|Extrae cobre y oro.
+NEM|Una de las mayores mineras de oro.
+IONQ|Desarrolla computadoras cuánticas. Es un negocio en etapa temprana.
+RKLB|Lanza cohetes pequeños y fabrica partes de satélites.
+SPCX|Lanza cohetes y satélites, y ofrece internet por satélite (Starlink).
+SKHY|Fabrica memorias para computadoras y centros de datos. Es de Corea del Sur.
+SNDK|Fabrica memorias para guardar datos en teléfonos, computadoras y centros de datos.
+VRT|Hace equipos de energía y enfriamiento para centros de datos.
+ANT|Desarrolla modelos de inteligencia artificial, entre ellos Claude. Aviso: Claude es quien programó esta ficha.

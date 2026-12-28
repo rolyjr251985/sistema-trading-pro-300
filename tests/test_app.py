@@ -1,0 +1,72 @@
+"""Abre la aplicación completa con precios falsos y recorre las pantallas."""
+from pathlib import Path
+
+import pytest
+import streamlit as st
+from streamlit.testing.v1 import AppTest
+
+APP = str(Path(__file__).resolve().parent.parent / "app.py")
+
+
+@pytest.fixture
+def app(yahoo_falso):
+    st.cache_data.clear()
+    return AppTest.from_file(APP, default_timeout=300).run()
+
+
+def escanear(app):
+    return next(b for b in app.button if "Escanear" in b.label).click().run()
+
+
+def textos(app):
+    return " ".join(m.value for m in [*app.markdown, *app.caption, *app.warning, *app.error])
+
+
+def test_radar_y_ficha(app, yahoo_falso):
+    yahoo_falso["faltan"] = {"MSFT"}
+    escanear(app)
+    assert not app.exception
+    res = app.session_state["radar"]
+    assert len(res["tabla"]) > 550 and res["sin_datos"] == ["MSFT"]
+    assert res["tabla"]["Fuerza"].is_monotonic_decreasing
+    assert not res["tabla"]["Aviso"].str.contains("COMPRA|VENTA").any()
+
+    app.session_state["radar_elegido"] = "NVDA"
+    app.run()
+    assert not app.exception
+    t = textos(app)
+    assert "inteligencia artificial" in t and "Últimos reportes" in t and "puntos a favor" in t
+
+    next(b for b in app.button if "Poner en observación" in b.label).click().run()
+    assert app.query_params["obs"] in ("NVDA", ["NVDA"])
+    app.radio(key="radar_ver").set_value("⭐ En observación").run()
+    assert not app.exception
+    assert app.dataframe[0].value["Símbolo"].tolist() == ["NVDA"]
+
+
+@pytest.mark.parametrize("tf", ["Semanal", "4 horas", "1 hora"])
+def test_otras_temporalidades(app, tf):
+    app.selectbox[0].set_value(tf).run()
+    escanear(app)
+    assert not app.exception and len(app.session_state["radar"]["tabla"]) > 550
+    app.session_state["radar_elegido"] = "ES=F"
+    app.run()
+    assert not app.exception
+
+
+def test_si_yahoo_se_cae_lo_dice(app, yahoo_falso, monkeypatch):
+    from radar import datos
+    monkeypatch.setattr(datos.time, "sleep", lambda _: None)
+    yahoo_falso["caido"] = True
+    escanear(app)
+    assert not app.exception
+    assert app.session_state["radar"]["bloqueado"] and "dejó de responder" in textos(app)
+    assert yahoo_falso["llamadas"] <= 3
+
+
+@pytest.mark.parametrize("n", range(1, 7))
+def test_los_demas_modulos_siguen_funcionando(app, n):
+    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[n]).run()
+    if app.button:
+        app.button[0].click().run()
+    assert not app.exception

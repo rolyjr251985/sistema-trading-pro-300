@@ -1,0 +1,3 @@
+# Los gráficos usan líneas claras (la EMA 200 es blanca), así que necesitan fondo oscuro.
+[theme]
+base = "dark"

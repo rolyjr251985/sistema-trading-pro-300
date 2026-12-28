@@ -1,0 +1,1004 @@
+simbolo,nombre,sector,industria,pais,capitalizacion,sp500
+AAPL,Apple Inc.,Technology,Computer Manufacturing,United States,4761178788660,1
+GOOGL,Alphabet Inc.,Technology,Computer Software: Programming Data Processing,United States,3225945600000,1
+MSFT,Microsoft Corporation,Technology,Computer Software: Prepackaged Software,United States,3136156221255,1
+NVDA,NVIDIA Corporation,Technology,Semiconductors,United States,2859120000000,1
+AMZN,Amazon.com Inc.,Consumer Discretionary,Catalog/Specialty Distribution,United States,2712583875443,1
+SPCX,Space Exploration Technologies Corp.,Technology,Computer Software: Programming Data Processing,United States,2026837947931,0
+ANT,Anthropic PBC,Technology,Computer Software: Prepackaged Software,United States,1708242174905,0
+META,Meta Platforms Inc.,Technology,Computer Software: Programming Data Processing,United States,1681546621048,1
+AVGO,Broadcom Inc.,Technology,Semiconductors,United States,1670197617166,1
+TSM,Taiwan Semiconductor Manufacturing Company Ltd.,Technology,Semiconductors,Taiwan,1646404116726,0
+TSLA,Tesla Inc.,Industrials,Auto Manufacturing,United States,1447658070143,1
+LLY,Eli Lilly and Company,Health Care,Biotechnology: Pharmaceutical Preparations,United States,1267414039290,1
+BRK-B,Berkshire Hathaway Inc.,,,United States,1223024582286,1
+WMT,Walmart Inc.,Consumer Discretionary,Department/Specialty Retail Stores,United States,952987852224,1
+SKHY,SK hynix Inc.,Technology,Semiconductors,South Korea,856052529750,0
+MU,Micron Technology Inc.,Technology,Semiconductors,United States,842482037513,1
+JPM,JP Morgan Chase & Co.,Finance,Major Banks,United States,771428006269,1
+V,Visa Inc.,Consumer Discretionary,Business Services,United States,751936933616,1
+AMD,Advanced Micro Devices Inc.,Technology,Semiconductors,United States,688282740865,1
+JNJ,Johnson & Johnson,Health Care,Biotechnology: Pharmaceutical Preparations,United States,615573308119,1
+XOM,ExxonMobil Holdings Corporation,Energy,Integrated oil Companies,United States,598258763637,1
+MA,Mastercard Incorporated,Consumer Discretionary,Business Services,United States,557687745258,1
+ABBV,AbbVie Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,495869402322,1
+ASML,ASML Holding N.V.,Technology,Industrial Machinery/Components,Netherlands,490212728114,0
+CSCO,Cisco Systems Inc.,Telecommunications,Computer Communications Equipment,United States,466923850672,1
+COST,Costco Wholesale Corporation,Consumer Discretionary,Department/Specialty Retail Stores,United States,449022357939,1
+PLTR,Palantir Technologies Inc.,Technology,Computer Software: Prepackaged Software,United States,428770075498,1
+KO,Coca-Cola Company,Consumer Staples,Beverages (Production/Distribution),United States,401625601996,1
+PG,Procter & Gamble Company,Consumer Discretionary,Package Goods/Cosmetics,United States,398380566619,1
+CVX,Chevron Corporation,Energy,Integrated oil Companies,United States,376309463110,1
+PANW,Palo Alto Networks Inc.,Technology,Computer peripheral equipment,United States,360845920000,1
+GE,GE Aerospace,Technology,Consumer Electronics/Appliances,United States,340169118874,1
+MRK,Merck & Company Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,335187129969,1
+HD,Home Depot Inc.,Consumer Discretionary,RETAIL: Building Materials,United States,329620532752,1
+ORCL,Oracle Corporation,Technology,Computer Software: Prepackaged Software,United States,327636914280,1
+BAC,Bank of America Corporation,Finance,Major Banks,United States,305023739110,1
+UNH,UnitedHealth Group Incorporated,Health Care,Medical Specialities,United States,302618196526,1
+NVS,Novartis AG,Health Care,Biotechnology: Pharmaceutical Preparations,Switzerland,285173268427,0
+PM,Philip Morris International Inc,Health Care, Medicinal Chemicals and Botanical Products ,United States,281415273816,1
+AZN,AstraZeneca PLC,Health Care,Biotechnology: Pharmaceutical Preparations,United Kingdom,275329590220,0
+INTC,Intel Corporation,Technology,Semiconductors,United States,272739225000,1
+TM,Toyota Motor Corporation,Industrials,Auto Manufacturing,Japan,272448279969,0
+RTX,RTX Corporation,Industrials,Aerospace,United States,269361827786,1
+HSBC,HSBC Holdings plc.,Finance,Savings Institutions,United Kingdom,258856545426,0
+SHEL,Shell PLC,Energy,Oil & Gas Production,Netherlands,253882750000,0
+IBM,International Business Machines Corporation,Technology,Computer Manufacturing,United States,251071341848,1
+AMGN,Amgen Inc.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,250977522245,1
+MS,Morgan Stanley,Finance,Investment Bankers/Brokers/Service,United States,247723850000,1
+RY,Royal Bank Of Canada,Finance,Commercial Banks,Canada,245750133620,0
+TMO,Thermo Fisher Scientific Inc,Industrials,Industrial Machinery/Components,United States,245602000842,1
+CAT,Caterpillar Inc.,Industrials,Construction/Ag Equipment/Trucks,United States,242007830803,1
+ANET,Arista Networks Inc.,Telecommunications,Computer Communications Equipment,United States,240614974701,1
+NFLX,Netflix Inc.,Consumer Discretionary,Consumer Electronics/Video Chains,United States,240425381621,1
+SAP,SAP SE,Technology,Computer Software: Prepackaged Software,Germany,239865451298,0
+CRWD,CrowdStrike Holdings Inc.,Technology,Computer Software: Prepackaged Software,United States,238840743742,1
+TXN,Texas Instruments Incorporated,Technology,Semiconductors,United States,236611685625,1
+AMAT,Applied Materials Inc.,Technology,Semiconductors,United States,228337837071,1
+LIN,Linde plc,Basic Materials,Major Chemicals,United States,223973203261,1
+GS,Goldman Sachs Group Inc.,Finance,Investment Bankers/Brokers/Service,United States,223245482896,1
+DIS,Walt Disney Company,Consumer Discretionary,Services-Misc. Amusement & Recreation,United States,221548528236,1
+WFC,Wells Fargo & Company,Finance,Major Banks,United States,219825498714,1
+SHOP,Shopify Inc.,Technology,Computer Software: Prepackaged Software,Canada,216714633090,0
+LRCX,Lam Research Corporation,Technology,Industrial Machinery/Components,United States,213933025460,1
+MUFG,Mitsubishi UFJ Financial Group Inc.,Finance,Commercial Banks,Japan,204033247912,0
+BABA,Alibaba Group Holding Limited,Consumer Discretionary,Business Services,China,200775641172,0
+MCD,McDonald's Corporation,Consumer Discretionary,Restaurants,United States,199553578519,1
+VZ,Verizon Communications Inc.,Telecommunications,Telecommunications Equipment,United States,198173969436,1
+AXP,American Express Company,Finance,Finance: Consumer Services,United States,194191797358,1
+GILD,Gilead Sciences Inc.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,191495878615,1
+PEP,PepsiCo Inc.,Consumer Staples,Beverages (Production/Distribution),United States,189330953576,1
+GEV,GE Vernova Inc.,Technology,Consumer Electronics/Appliances,United States,186966556037,1
+DELL,Dell Technologies Inc.,Technology,Computer Manufacturing,United States,185999640942,1
+WELL,Welltower Inc.,Real Estate,Real Estate Investment Trusts,United States,184422183460,1
+BHP,BHP Group Limited,Energy,Coal Mining,Australia,179954636402,0
+ABT,Abbott Laboratories,Health Care,Biotechnology: Pharmaceutical Preparations,United States,179152039207,1
+NVO,Novo Nordisk A/S,Health Care,Biotechnology: Pharmaceutical Preparations,Denmark,176608008790,0
+APH,Amphenol Corporation,Technology,Electrical Products,United States,173786602411,1
+WMB,Williams Companies Inc.,Utilities,Natural Gas Distribution,United States,173058771260,1
+KLAC,KLA Corporation,Technology,Electronic Components,United States,172850996627,1
+TTE,TotalEnergies SE,Energy,Oil & Gas Production,France,172847092113,0
+C,Citigroup Inc.,Finance,Major Banks,United States,172653912000,1
+TD,Toronto Dominion Bank,Finance,Commercial Banks,Canada,172561564406,0
+ARM,Arm Holdings plc,Technology,Semiconductors,United Kingdom,166439522518,0
+UNP,Union Pacific Corporation,Industrials,Railroads,United States,166113790037,1
+NEE,NextEra Energy Inc.,Utilities,Electric Utilities: Central,United States,166106639081,1
+DE,Deere & Company,Industrials,Industrial Machinery/Components,United States,165040410939,1
+TMUS,T-Mobile US Inc.,Telecommunications,Telecommunications Equipment,United States,165034666562,1
+BLK,BlackRock Inc.,Finance,Investment Bankers/Brokers/Service,United States,163878767068,1
+DHR,Danaher Corporation,Industrials,Industrial Machinery/Components,United States,156106452540,1
+QCOM,QUALCOMM Incorporated,Technology,Radio And Television Broadcasting And Communications Equipment,United States,156080900000,1
+ADI,Analog Devices Inc.,Technology,Semiconductors,United States,155890001107,1
+SAN,Banco Santander S.A.,Finance,Commercial Banks,Spain,155675489218,0
+SCHW,Charles Schwab Corporation,Finance,Investment Bankers/Brokers/Service,United States,153830436708,1
+ACN,Accenture plc,Consumer Discretionary,Business Services,Ireland,152795583992,1
+BUD,Anheuser-Busch Inbev SA,Consumer Staples,Beverages (Production/Distribution),Belgium,151637310522,0
+PFE,Pfizer Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,151616109298,1
+T,AT&T Inc.,Telecommunications,Telecommunications Equipment,United States,150257039923,1
+TJX,TJX Companies Inc.,Consumer Discretionary,Clothing/Shoe/Accessory Stores,United States,149137180834,1
+SONY,Sony Group Corporation,Consumer Staples,Consumer Electronics/Appliances,Japan,148403642784,0
+HDB,HDFC Bank Limited,Finance,Commercial Banks,India,148109858929,0
+COP,ConocoPhillips,Energy,Integrated oil Companies,United States,145486328764,1
+APP,Applovin Corporation,Technology,Computer Software: Programming Data Processing,United States,143247096100,1
+UL,Unilever PLC,Consumer Discretionary,Package Goods/Cosmetics,United Kingdom,140612945743,0
+ISRG,Intuitive Surgical Inc.,Health Care,Industrial Specialties,United States,139225982898,1
+LMT,Lockheed Martin Corporation,Industrials,Military/Government/Technical,United States,135839968506,1
+CB,Chubb Limited,Finance,Property-Casualty Insurers,Switzerland,133383856400,1
+SMFG,Sumitomo Mitsui Financial Group Inc,Finance,Commercial Banks,Japan,133158464976,0
+IBN,ICICI Bank Limited,Finance,Commercial Banks,India,132462082545,0
+VRTX,Vertex Pharmaceuticals Incorporated,Health Care,Biotechnology: Pharmaceutical Preparations,United States,131847196610,1
+MRVL,Marvell Technology Inc.,Technology,Semiconductors,United States,130973590524,1
+SPOT,Spotify Technology S.A.,Consumer Discretionary,Broadcasting,Luxembourg,129194934347,0
+SNY,Sanofi,Health Care,Biotechnology: Pharmaceutical Preparations,France,129161718008,0
+UBS,UBS Group AG Registered,Finance,Major Banks,Switzerland,128358082312,0
+CRM,Salesforce Inc.,Technology,Computer Software: Prepackaged Software,United States,128299280000,1
+PGR,Progressive Corporation,Finance,Property-Casualty Insurers,United States,127645074396,1
+SPGI,S&P Global Inc.,Finance,Finance: Consumer Services,United States,127386408500,1
+FTNT,Fortinet Inc.,Technology,Computer peripheral equipment,United States,126094559299,1
+BBVA,Banco Bilbao Vizcaya Argentaria S.A.,Finance,Commercial Banks,Spain,125137962210,0
+PDD,PDD Holdings Inc.,Consumer Discretionary,Business Services,China,124461786637,0
+BTI,British American Tobacco Industries p.l.c.,Health Care, Medicinal Chemicals and Botanical Products ,United Kingdom,123668294356,0
+NET,Cloudflare Inc.,Technology,Computer Software: Prepackaged Software,United States,123161498431,0
+MO,Altria Group Inc.,Health Care, Medicinal Chemicals and Botanical Products ,United States,122478860051,1
+LOW,Lowe's Companies Inc.,Consumer Discretionary,RETAIL: Building Materials,United States,121604330553,1
+PLD,Prologis Inc.,Real Estate,Real Estate Investment Trusts,United States,120933768990,1
+MCK,McKesson Corporation,Health Care,Other Pharmaceuticals,United States,120457092118,1
+ETN,Eaton Corporation PLC,Technology,Industrial Machinery/Components,Ireland,119001435000,1
+BA,Boeing Company,Industrials,Aerospace,United States,118994282990,1
+ADP,Automatic Data Processing Inc.,Technology,EDP Services,United States,118704161202,1
+UBER,Uber Technologies Inc.,Consumer Discretionary,Business Services,United States,117643957303,1
+SBUX,Starbucks Corporation,Consumer Discretionary,Restaurants,United States,117316290000,1
+STX,Seagate Technology Holdings PLC,Technology,Electronic Components,Ireland,117257518866,1
+WDC,Western Digital Corporation,Technology,Electronic Components,United States,117208101989,1
+MDT,Medtronic plc.,Health Care,Biotechnology: Electromedical & Electrotherapeutic Apparatus,United States,115649081505,1
+PH,Parker-Hannifin Corporation,Industrials,Metal Fabrications,United States,114851482822,1
+SCCO,Southern Copper Corporation,Basic Materials,Metal Mining,United States,112335649825,0
+CME,CME Group Inc.,Finance,Investment Bankers/Brokers/Service,United States,112036098437,1
+SYK,Stryker Corporation,Health Care,Medical/Dental Instruments,United States,111723292399,1
+BMY,Bristol-Myers Squibb Company,Health Care,Biotechnology: Pharmaceutical Preparations,United States,109389253246,1
+BKNG,Booking Holdings Inc.,Consumer Discretionary,Transportation Services,United States,108959671163,1
+NEM,Newmont Corporation,Basic Materials,Precious Metals,United States,107120033510,1
+MFG,Mizuho Financial Group Inc.,Finance,Major Banks,Japan,106627766038,0
+SO,Southern Company,Utilities,Electric Utilities: Central,United States,106541526764,1
+ABNB,Airbnb Inc.,Consumer Discretionary,Diversified Commercial Services,United States,105775221726,1
+BP,BP p.l.c.,Energy,Integrated oil Companies,United Kingdom,105633491680,0
+SNDK,Sandisk Corporation,Technology,Electronic Components,United States,105304195692,1
+REGN,Regeneron Pharmaceuticals Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,104528889127,1
+MAR,Marriott International,Consumer Discretionary,Hotels/Resorts,United States,102484174962,1
+ENB,Enbridge Inc,Energy,Natural Gas Distribution,Canada,102138796633,0
+EQIX,Equinix Inc.,Real Estate,Real Estate Investment Trusts,United States,100985902257,1
+SNOW,Snowflake Inc.,Technology,Computer Software: Prepackaged Software,United States,100414561000,0
+BMO,Bank Of Montreal,Finance,Commercial Banks,Canada,100121519759,0
+CVS,CVS Health Corporation,Consumer Staples,Retail-Drug Stores and Proprietary Stores,United States,99645449761,1
+GSK,GSK plc,Health Care,Biotechnology: Pharmaceutical Preparations,United Kingdom,98879964380,0
+COF,Capital One Financial Corporation,Finance,Major Banks,United States,98639406429,1
+HCA,HCA Healthcare Inc.,Health Care,Hospital/Nursing Management,United States,98281832325,1
+GD,General Dynamics Corporation,Industrials,Marine Transportation,United States,98280362963,1
+ICE,Intercontinental Exchange Inc.,Finance,Investment Bankers/Brokers/Service,United States,98085239890,1
+MRSH,Marsh,Finance,Specialty Insurers,United States,97903644786,1
+DUK,Duke Energy Corporation,Utilities,Power Generation,United States,97775420444,1
+PBR,Petroleo Brasileiro S.A. Petrobras,Energy,Oil & Gas Production,Brazil,97696594336,0
+RIO,Rio Tinto Plc,Basic Materials,Metal Mining,Australia,94152652257,0
+WM,Waste Management Inc.,Utilities,Environmental Services,United States,93992941444,1
+BNS,Bank Nova Scotia Halifax Pfd 3,Finance,Major Banks,Canada,93936655518,0
+HWM,Howmet Aerospace Inc.,Industrials,Metal Fabrications,United States,93505887619,1
+MMM,3M Company,Health Care,Medical/Dental Instruments,United States,92132883044,1
+RACE,Ferrari N.V.,Industrials,Auto Manufacturing,Italy,92012724668,0
+CMCSA,Comcast Corporation,Telecommunications,Cable & Other Pay Television Services,United States,91580453380,1
+MPC,Marathon Petroleum Corporation,Energy,Integrated oil Companies,United States,91337090826,1
+UPS,United Parcel Service Inc.,Industrials,Trucking Freight/Courier Services,United States,91269001985,1
+VLO,Valero Energy Corporation,Energy,Integrated oil Companies,United States,91252370102,1
+CM,Canadian Imperial Bank of Commerce,Finance,Commercial Banks,Canada,90308247494,0
+PSX,Phillips 66,Energy,Integrated oil Companies,United States,89689338195,1
+MSI,Motorola Solutions Inc.,Technology,Radio And Television Broadcasting And Communications Equipment,United States,89667209020,1
+BNY,The Bank of New York Mellon Corporation,Finance,Major Banks,United States,89414751351,1
+EQNR,Equinor ASA,Energy,Integrated oil Companies,Norway,89209670350,0
+AMT,American Tower Corporation (REIT),Real Estate,Real Estate Investment Trusts,United States,88833908960,1
+MRNA,Moderna Inc.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,88490607233,1
+PWR,Quanta Services Inc.,Industrials,Engineering & Construction,United States,87594651474,1
+CNQ,Canadian Natural Resources Limited,Energy,Oil & Gas Production,Canada,86842721420,0
+CSX,CSX Corporation,Industrials,Railroads,United States,86658149852,1
+CTAS,Cintas Corporation,Industrials,Garments and Clothing,United States,85978669887,1
+SNPS,Synopsys Inc.,Technology,Computer Software: Prepackaged Software,United States,85669246228,1
+GLW,Corning Incorporated,Industrials,Telecommunications Equipment,United States,85416533671,1
+CEG,Constellation Energy Corporation,Utilities,Electric Utilities: Central,United States,85198256604,1
+TT,Trane Technologies plc,Industrials,Auto Parts:O.E.M.,Ireland,85183120394,1
+MNST,Monster Beverage Corporation,Consumer Staples,Beverages (Production/Distribution),United States,84926654736,1
+AEM,Agnico Eagle Mines Limited,Basic Materials,Precious Metals,Canada,84431317792,0
+CVNA,Carvana Co.,Consumer Discretionary,Retail-Auto Dealers and Gas Stations,United States,84245017596,1
+CDNS,Cadence Design Systems Inc.,Technology,Computer Software: Prepackaged Software,United States,82906358640,1
+RCL,Royal Caribbean Cruises Ltd.,Consumer Discretionary,Marine Transportation,United States,82802311607,1
+EMR,Emerson Electric Company,Technology,Consumer Electronics/Appliances,United States,82550451519,1
+ECL,Ecolab Inc.,Consumer Discretionary,Package Goods/Cosmetics,United States,82502403636,1
+BX,Blackstone Inc.,Finance,Investment Managers,United States,81661257264,1
+SHW,Sherwin-Williams Company,Consumer Discretionary,RETAIL: Building Materials,United States,80992401138,1
+ING,ING Group N.V.,Finance,Commercial Banks,Netherlands,80629718973,0
+NOW,ServiceNow Inc.,Technology,Computer Software: Prepackaged Software,United States,80206260000,1
+MDLZ,Mondelez International Inc.,Consumer Staples,Packaged Foods,United States,80140227774,1
+NGG,National Grid Transco PLC National Grid PLC (NEW),Utilities,Natural Gas Distribution,United Kingdom,80059457649,0
+JCI,Johnson Controls International plc,Industrials,Industrial Machinery/Components,Switzerland,79364411091,1
+NOC,Northrop Grumman Corporation,Industrials,Industrial Machinery/Components,United States,79330941625,1
+USB,U.S. Bancorp,Finance,Major Banks,United States,78705127751,1
+BAM,Brookfield Asset Management Inc,Real Estate,Building operators,,78551692115,0
+MCO,Moody's Corporation,Finance,Finance: Consumer Services,United States,78470446000,1
+HLT,Hilton Worldwide Holdings Inc.,Consumer Discretionary,Hotels/Resorts,United States,78223631044,1
+ADBE,Adobe Inc.,Technology,Computer Software: Prepackaged Software,United States,77073276000,1
+ELV,Elevance Health Inc.,Health Care,Medical Specialities,United States,76989356199,1
+E,ENI S.p.A.,Energy,Oil & Gas Production,Italy,76434924619,0
+CP,Canadian Pacific Kansas City Limited,Industrials,Railroads,Canada,76433861646,0
+TRV,The Travelers Companies Inc.,Finance,Property-Casualty Insurers,United States,76383503527,1
+EPD,Enterprise Products Partners L.P.,Utilities,Natural Gas Distribution,United States,76289896852,0
+KKR,KKR & Co. Inc.,Finance,Investment Managers,United States,75894310157,1
+ITW,Illinois Tool Works Inc.,Industrials,Industrial Machinery/Components,United States,75787614000,1
+PNC,PNC Financial Services Group Inc.,Finance,Major Banks,United States,75562404034,1
+CL,Colgate-Palmolive Company,Consumer Discretionary,Package Goods/Cosmetics,United States,75310769402,1
+RSG,Republic Services Inc.,Utilities,Environmental Services,United States,73351135649,1
+DASH,DoorDash Inc.,Consumer Discretionary,Business Services,United States,73148114092,1
+SU,Suncor Energy Inc.,Energy,Integrated oil Companies,Canada,72653761282,0
+INTU,Intuit Inc.,Technology,Computer Software: Prepackaged Software,United States,72126257850,1
+TGT,Target Corporation,Consumer Discretionary,Department/Specialty Retail Stores,United States,71818485510,1
+RELX,RELX PLC PLC,Consumer Discretionary,Business Services,United Kingdom,71335418059,0
+CNI,Canadian National Railway Company,Industrials,Railroads,Canada,71244360000,0
+SPG,Simon Property Group Inc.,Real Estate,Real Estate Investment Trusts,United States,70982142845,1
+BN,Brookfield Corporation Ltd.,Real Estate,Building operators,,70912708729,0
+MELI,MercadoLibre Inc.,Consumer Discretionary,Business Services,Argentina,70694409033,0
+AJG,Arthur J. Gallagher & Co.,Finance,Specialty Insurers,United States,70625380000,1
+NSC,Norfolk Southern Corporation,Industrials,Railroads,United States,70356684556,1
+EOG,EOG Resources Inc.,Energy,Oil & Gas Production,United States,70332384986,1
+ARGX,argenx SE,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),Netherlands,69918187734,0
+NTES,NetEase Inc.,Technology,Computer Software: Prepackaged Software,China,69338999889,0
+HON,Honeywell International Inc.,Industrials,Aerospace,United States,68952485206,1
+TAK,Takeda Pharmaceutical Company Limited,Health Care,Biotechnology: Pharmaceutical Preparations,Japan,68884612454,0
+ORLY,O'Reilly Automotive Inc.,Consumer Discretionary,Auto & Home Supply Stores,United States,68839842753,1
+KMI,Kinder Morgan Inc.,Utilities,Natural Gas Distribution,United States,68691599086,1
+FCX,Freeport-McMoRan Inc.,Basic Materials,Metal Mining,United States,68554069024,1
+GM,General Motors Company,Industrials,Auto Manufacturing,United States,68209406344,1
+TDG,Transdigm Group Incorporated,Industrials,Military/Government/Technical,United States,68198536216,1
+FDX,FedEx Corporation,Consumer Discretionary,Air Freight/Delivery Services,United States,67875656486,1
+DDOG,Datadog Inc.,Technology,Computer Software: Prepackaged Software,United States,67533008042,1
+COR,Cencora Inc.,Health Care,Other Pharmaceuticals,United States,67238329641,1
+AON,Aon plc,Finance,Specialty Insurers,United States,66666149414,1
+BCS,Barclays PLC,Finance,Commercial Banks,United Kingdom,66348500447,0
+BSX,Boston Scientific Corporation,Health Care,Medical/Dental Instruments,United States,66153957852,1
+AEP,American Electric Power Company Inc.,Utilities,Electric Utilities: Central,United States,65898576457,1
+CI,The Cigna Group,Health Care,Medical Specialities,United States,65764969174,1
+GWW,W.W. Grainger Inc.,Industrials,Office Equipment/Supplies/Services,United States,65225684267,1
+VRT,Vertiv Holdings LLC,Technology,Industrial Machinery/Components,United States,64774864021,1
+MFC,Manulife Financial Corporation,Finance,Life Insurance,Canada,64591628102,0
+ASX,ASE Technology Holding Co. Ltd.,Technology,Semiconductors,Taiwan,64190357651,0
+TRP,TC Energy Corporation,Utilities,Natural Gas Distribution,Canada,63715000000,0
+KMB,Kimberly-Clark Corporation,Consumer Discretionary,Containers/Packaging,United States,63607446296,1
+URI,United Rentals Inc.,Consumer Discretionary,Diversified Commercial Services,United States,63547161345,1
+APD,Air Products and Chemicals Inc.,Basic Materials,Major Chemicals,United States,63120219847,1
+APO,Apollo Global Management Inc. (New),Finance,Investment Managers,United States,62538619297,1
+MPWR,Monolithic Power Systems Inc.,Technology,Semiconductors,United States,62428404480,1
+DLR,Digital Realty Trust Inc.,Real Estate,Real Estate Investment Trusts,United States,62377225235,1
+TRGP,Targa Resources Inc.,Utilities,Natural Gas Distribution,United States,62368705458,1
+LNG,Cheniere Energy Inc.,Utilities,Oil/Gas Transmission,United States,62100452287,1
+SLB,SLB Limited,Energy,Oilfield Services/Equipment,France,61690657675,1
+ROST,Ross Stores Inc.,Consumer Discretionary,Clothing/Shoe/Accessory Stores,United States,61238954944,1
+DEO,Diageo plc,Consumer Staples,Beverages (Production/Distribution),United Kingdom,61083572776,0
+ALL,Allstate Corporation,Finance,Property-Casualty Insurers,United States,61033418188,1
+CAH,Cardinal Health Inc.,Health Care,Other Pharmaceuticals,United States,61001585988,1
+NXPI,NXP Semiconductors N.V.,Technology,Semiconductors,Netherlands,60906084020,1
+NU,Nu Holdings Ltd.,Finance,Finance: Consumer Services,Cayman Islands,60841590609,0
+NDAQ,Nasdaq Inc.,Finance,Investment Bankers/Brokers/Service,United States,60285603641,1
+EW,Edwards Lifesciences Corporation,Health Care,Industrial Specialties,United States,60139250000,1
+WPM,Wheaton Precious Metals Corp,Basic Materials,Precious Metals,Canada,60002905223,0
+PSA,Public Storage,Real Estate,Real Estate Investment Trusts,United States,59397532437,1
+FAST,Fastenal Company,Consumer Discretionary,RETAIL: Building Materials,United States,58879512364,1
+CMI,Cummins Inc.,Industrials,Industrial Machinery/Components,United States,58062081867,1
+TEL,TE Connectivity plc,Technology,Electronic Components,Ireland,57694521320,1
+HOOD,Robinhood Markets Inc.,Finance,Investment Bankers/Brokers/Service,United States,57568407339,1
+DB,Deutsche Bank AG,Finance,Major Banks,Germany,57311280000,0
+NWG,NatWest Group plc,Finance,Commercial Banks,United Kingdom,56786972127,0
+CRH,CRH PLC,Industrials,Building Materials,Ireland,56235281536,1
+HPE,Hewlett Packard Enterprise Company,Technology,Retail: Computer Software & Peripheral Equipment,United States,56024052269,1
+O,Realty Income Corporation,Real Estate,Real Estate Investment Trusts,United States,55623817338,1
+BDX,Becton Dickinson and Company,Health Care,Medical/Dental Instruments,United States,55321246551,1
+D,Dominion Energy Inc.,Utilities,Electric Utilities: Central,United States,55263136681,1
+B,Barrick Mining Corporation,Basic Materials,Precious Metals,Canada,55178075537,0
+AFL,AFLAC Incorporated,Finance,Accident &Health Insurance,United States,55161052367,1
+PCAR,PACCAR Inc.,Industrials,Auto Manufacturing,United States,54519626818,1
+IDXX,IDEXX Laboratories Inc.,Health Care,Biotechnology: In Vitro & In Vivo Diagnostic Substances,United States,54406643158,1
+OKE,ONEOK Inc.,Utilities,Oil & Gas Production,United States,54382654696,1
+NUE,Nucor Corporation,Industrials,Steel/Iron Ore,United States,54231791633,1
+MDLN,Medline Inc.,Health Care,Medical/Dental Instruments,United States,54178089866,0
+MET,MetLife Inc.,Finance,Life Insurance,United States,53599830376,1
+LITE,Lumentum Holdings Inc.,Telecommunications,Telecommunications Equipment,United States,53079363300,1
+DAL,Delta Air Lines Inc.,Consumer Discretionary,Air Freight/Delivery Services,United States,52876417981,1
+BE,Bloom Energy Corporation,Energy,Industrial Machinery/Components,United States,52657934594,1
+GRMN,Garmin Ltd.,Industrials,Industrial Machinery/Components,Switzerland,52235841382,1
+HONA,Honeywell Aerospace Inc.,Industrials,Aerospace,United States,51720573725,1
+KEYS,Keysight Technologies Inc.,Industrials,Industrial Machinery/Components,United States,51536489206,1
+AME,AMETEK Inc.,Industrials,Industrial Machinery/Components,United States,51525460971,1
+CCEP,Coca-Cola Europacific Partners plc,Consumer Staples,Beverages (Production/Distribution),United Kingdom,51417020242,0
+VMRK,Vivmark Residential,Real Estate,Real Estate Investment Trusts,United States,51384639504,1
+RBLX,Roblox Corporation,Technology,Computer Software: Prepackaged Software,United States,51252232850,0
+INFY,Infosys Limited,Technology,EDP Services,India,50704501138,0
+SRE,DBA Sempra,Utilities,Natural Gas Distribution,United States,50583067972,1
+NKE,Nike Inc.,Consumer Discretionary,Shoe Manufacturing,United States,50210864964,1
+HUM,Humana Inc.,Health Care,Medical Specialities,United States,50111880030,1
+HEI,Heico Corporation,Industrials,Aerospace,United States,49931128084,0
+ONC,BeOne Medicines Ltd.,Health Care,Biotechnology: Pharmaceutical Preparations,Cayman Islands,49525001072,0
+XEL,Xcel Energy Inc.,Utilities,Power Generation,United States,49504566802,1
+A,Agilent Technologies Inc.,Industrials,Biotechnology: Laboratory Analytical Instruments,United States,49499658541,1
+COHR,Coherent Corp.,Technology,Electronic Components,United States,49452382613,1
+LHX,L3Harris Technologies Inc.,Industrials,Industrial Machinery/Components,United States,48820901189,1
+FNV,Franco-Nevada Corporation,Basic Materials,Precious Metals,Canada,48468082432,0
+TFC,Truist Financial Corporation,Finance,Major Banks,United States,48251143467,1
+OXY,Occidental Petroleum Corporation,Energy,Oil & Gas Production,United States,47844963548,1
+ETR,Entergy Corporation,Utilities,Electric Utilities: Central,United States,47787490371,1
+AZO,AutoZone Inc.,Consumer Discretionary,Auto & Home Supply Stores,United States,47512586896,1
+CMG,Chipotle Mexican Grill Inc.,Consumer Discretionary,Restaurants,United States,46935632400,1
+VTR,Ventas Inc.,Real Estate,Real Estate Investment Trusts,United States,46435684200,1
+WAB,Westinghouse Air Brake Technologies Corporation,Industrials,Railroads,United States,46350374508,1
+KDP,Keurig Dr Pepper Inc.,Consumer Staples,Beverages (Production/Distribution),United States,46083412749,1
+FERG,Ferguson Enterprises Inc.,Miscellaneous,Miscellaneous,United Kingdom,45929091301,1
+LYV,Live Nation Entertainment Inc.,Consumer Discretionary,Services-Misc. Amusement & Recreation,United States,45557784796,1
+TEVA,Teva Pharmaceutical Industries Limited,Health Care,Biotechnology: Pharmaceutical Preparations,Israel,45471239772,0
+FANG,Diamondback Energy Inc.,Energy,Oil & Gas Production,United States,45462482907,1
+F,Ford Motor Company,Industrials,Auto Manufacturing,United States,45342984326,1
+WAT,Waters Corporation,Industrials,Biotechnology: Laboratory Analytical Instruments,United States,45303780136,1
+YUM,Yum! Brands Inc.,Consumer Discretionary,Restaurants,United States,45161344906,1
+VYLR,Vylor Inc.,Consumer Staples,Farming/Seeds/Milling,United States,45146386495,1
+ADSK,Autodesk Inc.,Technology,Computer Software: Prepackaged Software,United States,45113120000,1
+DVN,Devon Energy Corporation,Energy,Oil & Gas Production,United States,45013016673,1
+MSCI,MSCI Inc.,Consumer Discretionary,Business Services,United States,44906290000,1
+CVE,Cenovus Energy Inc,Energy,Oil & Gas Production,Canada,44859875115,0
+SE,Sea Limited,Consumer Discretionary,Other Consumer Services,United States,44824679743,0
+EXC,Exelon Corporation,Utilities,Power Generation,United States,44283229194,1
+ROP,Roper Technologies Inc.,Industrials,Industrial Machinery/Components,United States,44255418663,1
+HMC,Honda Motor Company Ltd.,Industrials,Auto Manufacturing,Japan,44102936408,0
+PYPL,PayPal Holdings Inc.,Industrials,Diversified Commercial Services,United States,44066422709,1
+EBAY,eBay Inc.,Consumer Discretionary,Business Services,United States,44018530000,1
+FER,Ferrovial N.V.,Industrials,Military/Government/Technical,Netherlands,43994841535,0
+VST,Vistra Corp.,Utilities,Electric Utilities: Central,United States,43917671980,1
+UI,Ubiquiti Inc.,Technology,Radio And Television Broadcasting And Communications Equipment,United States,43668002555,0
+XYZ,Block Inc.,Technology,Computer Software: Prepackaged Software,United States,43646488400,1
+RKT,Rocket Companies Inc.,Finance,Finance: Consumer Services,United States,43618470204,1
+BIIB,Biogen Inc.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,43547837696,1
+BKR,Baker Hughes Company,Consumer Discretionary,Oil and Gas Field Machinery,United States,43308152208,1
+TRI,Thomson Reuters Corporation,Consumer Discretionary,Publishing,United States,43233187195,0
+MT,Arcelor Mittal NY,Industrials,Steel/Iron Ore,Luxembourg,43220529632,0
+NTRA,Natera Inc.,Health Care,Medical Specialities,United States,43140295043,0
+VEEV,Veeva Systems Inc.,Technology,Computer Software: Prepackaged Software,United States,43056509630,1
+NOK,Nokia Corporation Sponsored,Technology,Radio And Television Broadcasting And Communications Equipment,Finland,42750974537,0
+WCN,Waste Connections Inc.,Utilities,Environmental Services,Canada,42573619627,0
+ED,Consolidated Edison Inc.,Utilities,Power Generation,United States,42491104182,1
+ZS,Zscaler Inc.,Technology,EDP Services,United States,42423988961,0
+IQV,IQVIA Holdings Inc.,Health Care,Biotechnology: Commercial Physical & Biological Resarch,United States,42225056000,1
+HLN,Haleon plc,Consumer Discretionary,Package Goods/Cosmetics,United Kingdom,41707496576,0
+TKO,TKO Group Holdings Inc.,Consumer Discretionary,Services-Misc. Amusement & Recreation,United States,41653941128,1
+VIK,Viking Holdings Ltd,Consumer Discretionary,Marine Transportation,United States,41591837439,0
+FMX,Fomento Economico Mexicano S.A.B. de C.V.,Consumer Staples,Beverages (Production/Distribution),Mexico,41311034810,0
+ROK,Rockwell Automation Inc.,Industrials,Industrial Machinery/Components,United States,40684247321,1
+STT,State Street Corporation,Finance,Major Banks,United States,40613089479,1
+ARES,Ares Management Corporation,Finance,Investment Managers,United States,40609409623,1
+VALE,VALE S.A.,Basic Materials,Metal Mining,Brazil,40560386354,0
+FITB,Fifth Third Bancorp,Finance,Major Banks,United States,40415556840,1
+CHT,Chunghwa Telecom Co. Ltd.,Telecommunications,Telecommunications Equipment,Taiwan,40400781580,0
+CARR,Carrier Global Corporation,Industrials,Industrial Machinery/Components,United States,40310753350,1
+PCG,Pacific Gas & Electric Co.,Utilities,Power Generation,United States,39572758671,1
+AMP,Ameriprise Financial Inc.,Finance,Investment Managers,United States,39531794009,1
+FOXA,Fox Corporation,Industrials,Broadcasting,United States,39250351004,1
+SKYD,Skydance Corporation,Industrials,Broadcasting,United States,39092723352,1
+MLM,Martin Marietta Materials Inc.,Industrials,Mining & Quarrying of Nonmetallic Minerals (No Fuels),United States,38876919825,1
+TTWO,Take-Two Interactive Software Inc.,Technology,Computer Software: Prepackaged Software,United States,38876752918,1
+FIX,Comfort Systems USA Inc.,Industrials,Engineering & Construction,United States,38605545628,1
+KR,Kroger Company,Consumer Staples,Food Chains,United States,38576031337,1
+WDAY,Workday Inc.,Technology,EDP Services,United States,38367980000,1
+EL,Estee Lauder Companies Inc.,Consumer Discretionary,Package Goods/Cosmetics,United States,38352679191,1
+RPRX,Royalty Pharma plc,Health Care,Biotechnology: Pharmaceutical Preparations,United States,38259473710,0
+WDS,Woodside Energy Group Limited,Energy,Oil & Gas Production,Australia,38098046866,0
+ESLT,Elbit Systems Ltd.,Industrials,Military/Government/Technical,Israel,38096862288,0
+CCL,Carnival Corporation Ltd.,Consumer Discretionary,Marine Transportation,United States,38092804955,1
+RVMD,Revolution Medicines Inc.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,37931184685,0
+AU,AngloGold Ashanti PLC,Basic Materials,Precious Metals,South Africa,37897290352,0
+PAYX,Paychex Inc.,Industrials,Diversified Commercial Services,United States,37862083108,1
+AIG,American International Group Inc. New,Finance,Property-Casualty Insurers,United States,37752719096,1
+SYY,Sysco Corporation,Consumer Discretionary,Food Distributors,United States,37575026805,1
+CBRE,CBRE Group Inc,Finance,Real Estate,United States,37485686758,1
+WEC,WEC Energy Group Inc.,Utilities,Power Generation,United States,37406427807,1
+INSM,Insmed Incorporated,Health Care,Biotechnology: Pharmaceutical Preparations,United States,37340722395,0
+SLF,Sun Life Financial Inc.,Finance,Life Insurance,Canada,36868650000,0
+BIP,Brookfield Infrastructure Partners Inc.,Utilities,Oil & Gas Production,Canada,36840423990,0
+CCI,Crown Castle Inc.,Real Estate,Real Estate Investment Trusts,United States,36544579323,1
+P,Everpure Inc.,Technology,Electronic Components,United States,36252207951,1
+ALC,Alcon Inc.,Health Care,Ophthalmic Goods,Switzerland,36185775500,0
+OKTA,Okta Inc.,Technology,Computer Software: Prepackaged Software,United States,36128467924,1
+RKLB,Rocket Lab Corporation,Industrials,Military/Government/Technical,United States,36031512364,0
+DHI,D.R. Horton Inc.,Consumer Discretionary,Homebuilding,United States,35952749267,1
+JD,JD.com Inc.,Consumer Discretionary,Other Specialty Stores,China,35736960000,0
+STM,STMicroelectronics N.V.,Technology,Semiconductors,Switzerland,35649536140,0
+PEG,Public Service Enterprise Group Incorporated,Utilities,Power Generation,United States,35648837470,1
+VOD,Vodafone Group Plc,Telecommunications,Telecommunications Equipment,United Kingdom,35612290000,0
+VMC,Vulcan Materials Company,Industrials,Mining & Quarrying of Nonmetallic Minerals (No Fuels),United States,35527019454,1
+PRU,Prudential Financial Inc.,Finance,Life Insurance,United States,35495355000,1
+KB,KB Financial Group Inc,Finance,Commercial Banks,South Korea,35436851504,0
+QSR,Restaurant Brands International Inc.,Consumer Discretionary,Restaurants,Canada,35380117584,0
+UAL,United Airlines Holdings Inc.,Consumer Discretionary,Air Freight/Delivery Services,United States,35098339331,1
+CIEN,Ciena Corporation,Utilities,Telecommunications Equipment,United States,34846677830,1
+HSY,The Hershey Company,Consumer Staples,Specialty Foods,United States,34837940629,1
+GEHC,GE HealthCare Technologies Inc.,Health Care,Medical Electronics,United States,34317261373,1
+SN,SharkNinja Inc.,Consumer Discretionary,Consumer Electronics/Appliances,United States,34293631998,1
+IX,ORIX Corporation,Finance,Diversified Financial Services,Japan,34115400453,0
+IBKR,Interactive Brokers Group Inc.,Finance,Investment Bankers/Brokers/Service,United States,34055281533,1
+TER,Teradyne Inc.,Industrials,Electrical Products,United States,34016460748,1
+ODFL,Old Dominion Freight Line Inc.,Industrials,Trucking Freight/Courier Services,United States,33654554979,1
+RMD,ResMed Inc.,Health Care,Medical/Dental Instruments,United States,33380736090,1
+GMAB,Genmab A/S,Health Care,Biotechnology: Pharmaceutical Preparations,Denmark,33206155446,0
+NTAP,NetApp Inc.,Technology,Electronic Components,United States,33166438737,1
+ERIC,Ericsson,Technology,Radio And Television Broadcasting And Communications Equipment,Sweden,33005533486,0
+HIG,The Hartford Insurance Group Inc.,Finance,Property-Casualty Insurers,United States,32957364113,1
+ALAB,Astera Labs Inc.,Technology,Semiconductors,United States,32797856374,0
+GFI,Gold Fields Limited,Basic Materials,Precious Metals,South Africa,32569932348,0
+ACGL,Arch Capital Group Ltd.,Finance,Property-Casualty Insurers,Bermuda,32181434717,1
+AXON,Axon Enterprise Inc.,Industrials,Ordnance And Accessories,United States,31938723974,1
+ILMN,Illumina Inc.,Health Care,Medical Specialities,United States,31854816000,1
+EXR,Extra Space Storage Inc,Real Estate,Real Estate Investment Trusts,United States,31844384616,1
+MTD,Mettler-Toledo International Inc.,Industrials,Biotechnology: Laboratory Analytical Instruments,Switzerland,31824648000,1
+ZTS,Zoetis Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,31546385653,1
+ROIV,Roivant Sciences Ltd.,Health Care,Biotechnology: Pharmaceutical Preparations,United Kingdom,31532914739,1
+IRM,Iron Mountain Incorporated,Real Estate,Real Estate Investment Trusts,United States,31434866943,1
+SUNB,Sunbelt Rentals Holdings Inc.,Consumer Discretionary,Diversified Commercial Services,United States,31380938890,0
+CPNG,Coupang Inc.,Consumer Discretionary,Catalog/Specialty Distribution,United States,31150132948,0
+TEAM,Atlassian Corporation,Technology,Computer Software: Prepackaged Software,Australia,31117694203,0
+IR,Ingersoll Rand Inc.,Industrials,Industrial Machinery/Components,United States,31047999051,1
+WTW,Willis Towers Watson Public Limited Company,Finance,Specialty Insurers,United Kingdom,30969899355,1
+AWK,American Water Works Company Inc.,Utilities,Water Supply,United States,30899052341,1
+MCHP,Microchip Technology Incorporated,Technology,Semiconductors,United States,30884690832,1
+NTR,Nutrien Ltd.,Industrials,Agricultural Chemicals,Canada,30690479823,0
+LH,Labcorp Holdings Inc.,Health Care,Medical Specialities,United States,30384228000,1
+FTS,Fortis Inc.,Utilities,Electric Utilities: Central,United States,30349672000,0
+UMC,United Microelectronics Corporation (NEW),Technology,Semiconductors,Taiwan,30287104166,0
+RYAAY,Ryanair Holdings plc,Consumer Discretionary,Air Freight/Delivery Services,Ireland,30258442868,0
+DG,Dollar General Corporation,Consumer Discretionary,Department/Specialty Retail Stores,United States,29965127111,1
+TS,Tenaris S.A.,Industrials,Steel/Iron Ore,Luxembourg,29847762410,0
+TDY,Teledyne Technologies Incorporated,Industrials,Industrial Machinery/Components,United States,29544330974,1
+STLD,Steel Dynamics Inc.,Industrials,Steel/Iron Ore,United States,29239915327,1
+CNC,Centene Corporation,Health Care,Medical Specialities,United States,29149603840,1
+BSP,Bending Spoons S.p.A.,Technology,Computer Software: Programming Data Processing,Italy,29108251172,0
+VRSN,VeriSign Inc.,Technology,EDP Services,United States,29089710000,1
+ADM,Archer-Daniels-Midland Company,Consumer Staples,Packaged Foods,United States,29050107480,1
+EQT,EQT Corporation,Energy,Oil & Gas Production,United States,29012982471,1
+AEE,Ameren Corporation,Utilities,Power Generation,United States,28920582185,1
+DGX,Quest Diagnostics Incorporated,Health Care,Medical Specialities,United States,28913012384,1
+TW,Tradeweb Markets Inc.,Finance,Investment Bankers/Brokers/Service,United States,28821783017,0
+DXCM,DexCom Inc.,Health Care,Medical/Dental Instruments,United States,28620253754,1
+CPRT,Copart Inc. (DE),Consumer Discretionary,Retail-Auto Dealers and Gas Stations,United States,28562233598,1
+PUK,Prudential Public Limited Company,Finance,Life Insurance,United Kingdom,28296402285,0
+PBA,Pembina Pipeline Corp.,Energy,Oil & Gas Production,Canada,28265225400,0
+CASY,Casey's General Stores Inc.,Consumer Discretionary,Retail-Auto Dealers and Gas Stations,United States,28228238841,1
+RJF,Raymond James Financial Inc.,Finance,Investment Bankers/Brokers/Service,United States,28160826336,1
+KHC,The Kraft Heinz Company,Consumer Staples,Packaged Foods,United States,27985716283,1
+EME,EMCOR Group Inc.,Industrials,Engineering & Construction,United States,27951744814,1
+CCJ,Cameco Corporation,Basic Materials,Other Metals and Minerals,Canada,27789181661,0
+ATO,Atmos Energy Corporation,Utilities,Oil/Gas Transmission,United States,27699235173,1
+CPAY,Corpay Inc.,Consumer Discretionary,Business Services,United States,27691484753,1
+SHG,Shinhan Financial Group Co Ltd,Finance,Major Banks,South Korea,27674091589,0
+VLTO,Veralto Corp,Industrials,Electrical Products,United States,27635499716,1
+DTE,DTE Energy Company,Utilities,Electric Utilities: Central,United States,27602424541,1
+FLEX,Flex Ltd.,Technology,Electrical Products,Singapore,27580249019,1
+ATI,ATI Inc.,Industrials,Steel/Iron Ore,United States,27547559406,0
+ECHO,EchoStar Corporation,Consumer Discretionary,Telecommunications Equipment,United States,27535262808,1
+PHG,Koninklijke Philips N.V. NY,Health Care,Medical Electronics,Netherlands,27461800949,0
+FWONK,Liberty Media Corporation,Industrials,Broadcasting,United States,27404889338,0
+TWLO,Twilio Inc.,Technology,Computer Software: Prepackaged Software,United States,27338408774,1
+BAP,Credicorp Ltd.,Finance,Commercial Banks,Peru,27320245048,0
+EXPE,Expedia Group Inc.,Consumer Discretionary,Transportation Services,United States,27120314811,1
+NTRS,Northern Trust Corporation,Finance,Major Banks,United States,27115146736,1
+WRB,W.R. Berkley Corporation,Finance,Property-Casualty Insurers,United States,27038918177,1
+TCOM,Trip.com Group Limited,Consumer Discretionary,Business Services,China,27014354024,0
+CINF,Cincinnati Financial Corporation,Finance,Property-Casualty Insurers,United States,26627900801,1
+VRSK,Verisk Analytics Inc.,Technology,EDP Services,United States,26606602886,1
+CBRS,Cerebras Systems Inc.,Technology,Semiconductors,United States,26492226743,0
+DLTR,Dollar Tree Inc.,Consumer Discretionary,Department/Specialty Retail Stores,United States,26480516664,1
+CTSH,Cognizant Technology Solutions Corporation,Technology,EDP Services,United States,26459730856,1
+MTB,M&T Bank Corporation,Finance,Major Banks,United States,26427794280,1
+VICI,VICI Properties Inc.,Real Estate,Real Estate Investment Trusts,United States,26320129583,1
+OTIS,Otis Worldwide Corporation,Technology,Consumer Electronics/Appliances,United States,26232857898,1
+CNP,CenterPoint Energy Inc (Holding Co),Utilities,Electric Utilities: Central,United States,25945107779,1
+CHD,Church & Dwight Company Inc.,Consumer Discretionary,Package Goods/Cosmetics,United States,25871473220,1
+AER,AerCap Holdings N.V.,Consumer Discretionary,Diversified Commercial Services,Netherlands,25831516973,0
+ES,Eversource Energy (D/B/A),Utilities,Electric Utilities: Central,United States,25773603660,1
+ZM,Zoom Communications Inc.,Technology,Computer Software: Programming Data Processing,United States,25695089115,0
+DRI,Darden Restaurants Inc.,Consumer Discretionary,Restaurants,United States,25690300441,1
+CLS,Celestica Inc.,Technology,Electrical Products,Canada,25661785584,0
+WST,West Pharmaceutical Services Inc.,Health Care,Medical/Dental Instruments,United States,25603217171,1
+IHG,Intercontinental Hotels Group,Consumer Discretionary,Hotels/Resorts,United Kingdom,25564127662,0
+VG,Venture Global Inc.,Utilities,Oil/Gas Transmission,United States,25516373041,0
+HBAN,Huntington Bancshares Incorporated,Finance,Major Banks,United States,25484571789,1
+FE,FirstEnergy Corp.,Utilities,Electric Utilities: Central,United States,25438806239,1
+PPG,PPG Industries Inc.,Consumer Discretionary,Paints/Coatings,United States,25211317000,1
+ULTA,Ulta Beauty Inc.,Consumer Discretionary,Other Specialty Stores,United States,25166925364,1
+DOV,Dover Corporation,Industrials,Industrial Machinery/Components,United States,25110521229,1
+NMR,Nomura Holdings Inc ADR,Finance,Investment Bankers/Brokers/Service,Japan,25110013946,0
+NBIS,Nebius Group N.V.,Technology,Computer Software: Programming Data Processing,Netherlands,25049013676,0
+EC,Ecopetrol S.A.,Energy,Oil & Gas Production,Colombia,24998950378,0
+EXPD,Expeditors International of Washington Inc.,Industrials,Integrated Freight & Logistics,United States,24995825518,1
+FISV,Fiserv Inc.,Consumer Discretionary,Business Services,United States,24910474250,1
+TECK,Teck Resources Ltd,Industrials,Mining & Quarrying of Nonmetallic Minerals (No Fuels),Canada,24874060000,0
+JBL,Jabil Inc.,Technology,Electrical Products,United States,24408209339,1
+EIX,Edison International,Utilities,Electric Utilities: Central,United States,24368574706,1
+IOT,Samsara Inc.,Technology,EDP Services,United States,24351865011,0
+PPL,PPL Corporation,Utilities,Electric Utilities: Central,United States,24317518487,1
+HPQ,HP Inc.,Technology,Computer Manufacturing,United States,24227001878,1
+STE,STERIS plc (Ireland),Health Care,Industrial Specialties,United States,24090309522,1
+BRO,Brown & Brown Inc.,Finance,Specialty Insurers,United States,24024439174,1
+MSTR,Strategy Inc,Technology,Computer Software: Prepackaged Software,United States,23960176855,0
+INCY,Incyte Corp.,Health Care,Biotechnology: Commercial Physical & Biological Resarch,United States,23952356135,1
+OMC,Omnicom Group Inc.,Consumer Discretionary,Advertising,United States,23917809045,1
+COIN,Coinbase Global Inc.,Finance,Finance: Consumer Services,United States,23894898475,1
+STZ,Constellation Brands Inc.,Consumer Staples,Beverages (Production/Distribution),United States,23814687045,1
+ON,ON Semiconductor Corporation,Technology,Semiconductors,United States,23590640033,1
+USFD,US Foods Holding Corp.,Consumer Discretionary,Food Distributors,United States,23470103094,0
+UTHR,United Therapeutics Corporation,Health Care,Biotechnology: Pharmaceutical Preparations,United States,23435298256,0
+FFIV,F5 Inc.,Telecommunications,Computer Communications Equipment,United States,23390484494,1
+CRWV,CoreWeave Inc.,Technology,Computer Software: Prepackaged Software,United States,23228936115,0
+TPR,Tapestry Inc.,Consumer Discretionary,Apparel,United States,23114270260,1
+LVS,Las Vegas Sands Corp.,Consumer Discretionary,Hotels/Resorts,United States,22860020581,1
+ARXS,Arxis Inc.,Industrials,Military/Government/Technical,United States,22850657827,0
+GH,Guardant Health Inc.,Health Care,Medical Specialities,United States,22626579319,0
+GPN,Global Payments Inc.,Consumer Discretionary,Business Services,United States,22544324654,1
+THC,Tenet Healthcare Corporation,Health Care,Hospital/Nursing Management,United States,22506690520,0
+AMRZ,Amrize Ltd,Industrials,Building Materials,Switzerland,22504184309,0
+LSCC,Lattice Semiconductor Corporation,Technology,Semiconductors,United States,22353611854,0
+RBRK,Rubrik Inc.,Technology,Computer Software: Prepackaged Software,United States,22334528438,0
+HAL,Halliburton Company,Energy,Oilfield Services/Equipment,United States,22315868707,1
+ALNY,Alnylam Pharmaceuticals Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,22261764507,0
+FTI,TechnipFMC plc,Consumer Discretionary,Oil and Gas Field Machinery,,22260709059,0
+RL,Ralph Lauren Corporation,Industrials,Garments and Clothing,United States,22233767417,1
+MKL,Markel Group Inc.,Finance,Property-Casualty Insurers,United States,22154228459,0
+CFG,Citizens Financial Group Inc.,Finance,Major Banks,United States,22116729730,1
+TSN,Tyson Foods Inc.,Consumer Staples,Meat/Poultry/Fish,United States,21850103128,1
+VTRS,Viatris Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,21811301219,1
+AFRM,Affirm Holdings Inc.,Finance,Finance: Consumer Services,United States,21788425795,0
+HUBB,Hubbell Inc,Technology,Electrical Products,United States,21754561486,1
+BR,Broadridge Financial Solutions Inc.,Consumer Discretionary,Business Services,United States,21516199274,1
+CMS,CMS Energy Corporation,Utilities,Power Generation,United States,21486177464,1
+Q,Qnity Electronics Inc.,Technology,Semiconductors,United States,21475023859,1
+XPO,XPO Inc.,Consumer Discretionary,Transportation Services,United States,21443462125,0
+RGLD,Royal Gold Inc.,Industrials,Precious Metals,United States,21414253102,0
+PTC,PTC Inc.,Technology,Computer Software: Prepackaged Software,United States,21405012932,1
+KGC,Kinross Gold Corporation,Basic Materials,Precious Metals,Canada,21389775000,0
+PHM,PulteGroup Inc.,Consumer Discretionary,Homebuilding,United States,21381676477,1
+SYM,Symbotic Inc.,Industrials,Industrial Machinery/Components,United States,21251268433,0
+CDW,CDW Corporation,Consumer Discretionary,Catalog/Specialty Distribution,United States,21248787241,1
+BIDU,Baidu Inc.,Technology,Computer Software: Programming Data Processing,China,21207948235,0
+NRG,NRG Energy Inc.,Utilities,Electric Utilities: Central,United States,21199548003,1
+XYL,Xylem Inc.,Industrials,Fluid Controls,United States,21197396339,1
+U,Unity Software Inc.,Technology,Computer Software: Prepackaged Software,United States,21179505993,0
+FCNCA,First Citizens BancShares Inc.,Finance,Major Banks,United States,21062178033,0
+BEKE,KE Holdings Inc,Finance,Real Estate,China,20998074802,0
+BNTX,BioNTech SE,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),Germany,20937883906,0
+MDB,MongoDB Inc.,Technology,Computer Software: Prepackaged Software,United States,20847793638,0
+PKG,Packaging Corporation of America,Consumer Discretionary,Containers/Packaging,United States,20814294703,1
+LUV,Southwest Airlines Company,Consumer Discretionary,Air Freight/Delivery Services,United States,20729764769,1
+WWD,Woodward Inc.,Energy,Industrial Machinery/Components,United States,20697515553,0
+WSM,Williams-Sonoma Inc.,Consumer Discretionary,Home Furnishings,United States,20665873699,1
+L,Loews Corporation,Finance,Property-Casualty Insurers,United States,20640118100,1
+ENTG,Entegris Inc.,Industrials,Plastic Products,United States,20597440000,0
+NI,NiSource Inc,Utilities,Power Generation,United States,20069335981,1
+GFS,GlobalFoundries Inc.,Technology,Semiconductors,United States,20039198778,0
+IFF,International Flavors & Fragrances Inc.,Industrials,Major Chemicals,United States,19861037361,1
+CHTR,Charter Communications Inc.,Telecommunications,Cable & Other Pay Television Services,United States,19854373890,1
+RF,Regions Financial Corporation,Finance,Major Banks,United States,19820585389,1
+ZBH,Zimmer Biomet Holdings Inc.,Health Care,Industrial Specialties,United States,19811096996,1
+PFG,Principal Financial Group Inc,Finance,Accident &Health Insurance,United States,19797734254,1
+RCI,Rogers Communication Inc.,Telecommunications,Cable & Other Pay Television Services,Canada,19734429405,0
+SW,Smurfit WestRock plc,Consumer Discretionary,Containers/Packaging,Ireland,19732704837,1
+DD,DuPont de Nemours Inc.,Industrials,Major Chemicals,United States,19730089158,1
+TROW,T. Rowe Price Group Inc.,Finance,Investment Managers,United States,19687849987,1
+JBHT,J.B. Hunt Transport Services Inc.,Industrials,Trucking Freight/Courier Services,United States,19683133150,1
+BCE,BCE Inc.,Telecommunications,Telecommunications Equipment,Canada,19489789575,0
+EFX,Equifax Inc.,Finance,Finance: Consumer Services,United States,19477508612,1
+ITT,ITT Inc.,Industrials,Fluid Controls,United States,19439356000,0
+RS,Reliance Inc.,Industrials,Metal Fabrications,United States,19323794720,0
+VIV,Telefonica Brasil S.A.,Telecommunications,Telecommunications Equipment,Brazil,19317440398,0
+BBY,Best Buy Co. Inc.,Consumer Discretionary,Consumer Electronics/Video Chains,United States,18983965586,1
+SBAC,SBA Communications Corporation,Real Estate,Real Estate Investment Trusts,United States,18936971525,1
+EVRG,Evergy Inc.,Utilities,Power Generation,United States,18886360755,1
+AMCR,Amcor plc,Consumer Discretionary,Miscellaneous manufacturing industries,United Kingdom,18761988100,1
+LPLA,LPL Financial Holdings Inc.,Finance,Investment Bankers/Brokers/Service,United States,18688419120,0
+EXE,Expand Energy Corporation,Energy,Oil & Gas Production,United States,18640567557,1
+BCH,Banco De Chile,Finance,Commercial Banks,Chile,18607346357,0
+RDDT,Reddit Inc.,Technology,EDP Services,United States,18546652863,1
+SYF,Synchrony Financial,Finance,Finance: Consumer Services,United States,18486549158,1
+APG,APi Group Corporation,Consumer Discretionary,Diversified Commercial Services,United States,18468974614,0
+FTV,Fortive Corporation,Industrials,Industrial Machinery/Components,United States,18397403825,1
+KEY,KeyCorp,Finance,Major Banks,United States,18321248992,1
+GEN,Gen Digital Inc.,Technology,Computer Software: Prepackaged Software,United States,18172046330,1
+DOW,Dow Inc.,Industrials,Major Chemicals,United States,18162197047,1
+SMMT,Summit Therapeutics Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,18058669268,0
+TOST,Toast Inc.,Technology,EDP Services,United States,18045860000,0
+FTAI,FTAI Aviation Ltd.,Industrials,Misc Corporate Leasing Services,United States,18042011618,0
+SWKS,Skyworks Solutions Inc.,Technology,Semiconductors,United States,17956984245,1
+LNT,Alliant Energy Corporation,Utilities,Power Generation,United States,17933561428,1
+TSCO,Tractor Supply Company,Consumer Discretionary,RETAIL: Building Materials,United States,17792263304,1
+MTSI,MACOM Technology Solutions Holdings Inc.,Technology,Semiconductors,United States,17766338220,0
+NDSN,Nordson Corporation,Industrials,Industrial Machinery/Components,United States,17754172913,1
+BBIO,BridgeBio Pharma Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,17740507217,0
+TPL,Texas Pacific Land Corporation,Energy,Oil & Gas Production,United States,17708904987,1
+NVT,nVent Electric plc,Industrials,Industrial Machinery/Components,United Kingdom,17677211783,0
+YUMC,Yum China Holdings Inc.,Consumer Discretionary,Restaurants,United States,17664947892,0
+PFGC,Performance Food Group Company,Consumer Discretionary,Food Distributors,United States,17605598081,0
+ESS,Essex Property Trust Inc.,Real Estate,Real Estate Investment Trusts,United States,17514601436,1
+GFL,GFL Environmental Inc.,Utilities,Environmental Services,Canada,17472765221,0
+ROL,Rollins Inc.,Consumer Discretionary,Diversified Commercial Services,United States,17458213626,1
+ASND,Ascendis Pharma A/S,Health Care,Biotechnology: Pharmaceutical Preparations,Denmark,17456650076,0
+WMG,Warner Music Group Corp.,Consumer Discretionary,Services-Misc. Amusement & Recreation,United States,17374325689,0
+FDXF,FedEx Freight Holding Company Inc.,Consumer Discretionary,Air Freight/Delivery Services,United States,17354933345,1
+SSNC,SS&C Technologies Holdings Inc.,Technology,Computer Software: Prepackaged Software,United States,17338809083,0
+SNX,TD SYNNEX Corporation,Technology,Retail: Computer Software & Peripheral Equipment,United States,17335653140,0
+GIB,CGI Inc.,Consumer Discretionary,Professional Services,Canada,17312366935,0
+SNA,Snap-On Incorporated,Consumer Discretionary,Industrial Machinery/Components,United States,17244637817,1
+CHKP,Check Point Software Technologies Ltd.,Technology,Computer Software: Prepackaged Software,Israel,17233566013,0
+CW,Curtiss-Wright Corporation,Technology,Industrial Machinery/Components,United States,17211368731,0
+RIVN,Rivian Automotive Inc.,Industrials,Auto Manufacturing,United States,17156123402,0
+H,Hyatt Hotels Corporation,Consumer Discretionary,Hotels/Resorts,United States,17085249649,0
+ONON,On Holding AG,Consumer Discretionary,Shoe Manufacturing,,17065030660,0
+LEN,Lennar Corporation,Consumer Discretionary,Homebuilding,United States,16992024571,1
+MEDP,Medpace Holdings Inc.,Health Care,Biotechnology: Commercial Physical & Biological Resarch,United States,16859094586,0
+TME,Tencent Music Entertainment Group,Consumer Discretionary,Broadcasting,United States,16785691493,0
+NBIX,Neurocrine Biosciences Inc.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,16583662469,0
+BG,Bunge Limited,Consumer Staples,Packaged Foods,United States,16576244246,1
+J,Jacobs Solutions Inc.,Industrials,Military/Government/Technical,United States,16562657508,1
+HTHT,H World Group Limited,Consumer Discretionary,Hotels/Resorts,China,16458674793,0
+HST,Host Hotels & Resorts Inc.,Real Estate,Real Estate Investment Trusts,United States,16457448633,1
+LDOS,Leidos Holdings Inc.,Technology,EDP Services,United States,16452814811,1
+RBC,RBC Bearings Incorporated,Industrials,Metal Fabrications,United States,16429038102,0
+GIS,General Mills Inc.,Consumer Staples,Packaged Foods,United States,16420188724,1
+TPG,TPG Inc.,Finance,Investment Managers,United States,16415912154,0
+RBA,RB Global Inc.,Consumer Discretionary,Business Services,Canada,16409463000,0
+RVTY,Revvity Inc.,Industrials,Biotechnology: Laboratory Analytical Instruments,United States,16407548116,1
+IEX,IDEX Corporation,Industrials,Fluid Controls,United States,16368956703,1
+BALL,Ball Corporation,Industrials,Containers/Packaging,United States,16265618460,1
+KIM,Kimco Realty Corporation (HC),Real Estate,Real Estate Investment Trusts,United States,16260079280,1
+PKX,POSCO HOLDINGS INC.,Industrials,Steel/Iron Ore,South Korea,16257811398,0
+HAS,Hasbro Inc.,Consumer Discretionary,Recreational Games/Products/Toys,United States,16243641086,1
+TLN,Talen Energy Corporation,Utilities,Electric Utilities: Central,United States,16207033879,0
+EXEL,Exelixis Inc.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,16199883319,0
+AS,Amer Sports Inc.,Consumer Discretionary,Apparel,,16150047528,0
+EMA,Emera Incorporated,Utilities,Electric Utilities: Central,Canada,15945276000,0
+CRDO,Credo Technology Group Holding Ltd,Technology,Semiconductors,United States,15940452902,0
+ZTO,ZTO Express (Cayman) Inc.,Industrials,Trucking Freight/Courier Services,China,15925395835,0
+TYL,Tyler Technologies Inc.,Technology,Computer Software: Prepackaged Software,United States,15840393159,1
+CHRW,C.H. Robinson Worldwide Inc.,Industrials,Integrated Freight & Logistics,United States,15803565015,1
+KSPI,Joint Stock Company Kaspi.kz American Depository Shares,,,Kazakhstan,15773370969,0
+ULS,UL Solutions Inc.,Health Care,Precision Instruments,United States,15762563072,0
+CACI,CACI International Inc.,Technology,EDP Services,United States,15748857370,0
+IP,International Paper Company,Basic Materials,Paper,United States,15734491463,1
+AKAM,Akamai Technologies Inc.,Consumer Discretionary,Business Services,United States,15713768616,1
+INVH,Invitation Homes Inc.,Finance,Real Estate,United States,15705973197,1
+PR,Permian Resources Corporation,Energy,Oil & Gas Production,United States,15688366052,0
+GPC,Genuine Parts Company,Consumer Discretionary,Automotive Aftermarket,United States,15666942462,1
+RGA,Reinsurance Group of America Incorporated,Finance,Life Insurance,United States,15626939879,0
+SOFI,SoFi Technologies Inc.,Finance,Finance: Consumer Services,United States,15619509780,0
+TU,Telus Corporation,Telecommunications,Telecommunications Equipment,Canada,15561800000,0
+CF,CF Industries Holdings Inc.,Industrials,Agricultural Chemicals,United States,15510589113,1
+CRS,Carpenter Technology Corporation,Industrials,Steel/Iron Ore,United States,15475038767,0
+GKOS,Glaukos Corporation,Health Care,Medical/Dental Instruments,United States,15472877881,0
+WF,Woori Financial Group Inc.,Finance,Commercial Banks,South Korea,15470061742,0
+JAZZ,Jazz Pharmaceuticals plc,Health Care,Biotechnology: Pharmaceutical Preparations,Ireland,15454798050,0
+CRL,Charles River Laboratories International Inc.,Health Care,Biotechnology: Commercial Physical & Biological Resarch,United States,15392048750,1
+JLL,Jones Lang LaSalle Incorporated,Finance,Real Estate,United States,15340029914,0
+BEN,Franklin Templeton Inc.,Finance,Investment Managers,United States,15291246129,1
+CSL,Carlisle Companies Incorporated,Industrials,Specialty Chemicals,United States,15237805358,0
+MGA,Magna International Inc.,Consumer Discretionary,Auto Parts:O.E.M.,Canada,15207931692,0
+ARMK,Aramark,Consumer Discretionary,Restaurants,United States,15168067756,0
+LAMR,Lamar Advertising Company,Real Estate,Real Estate Investment Trusts,United States,15146660303,0
+ICLR,ICON plc,Health Care,Biotechnology: Commercial Physical & Biological Resarch,Ireland,15105201876,0
+LTM,LATAM Airlines Group S.A.,Consumer Discretionary,Air Freight/Delivery Services,Chile,15104751459,0
+ALLE,Allegion plc,Consumer Discretionary,Diversified Commercial Services,United States,15085947399,1
+KYMR,Kymera Therapeutics Inc.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,15051179273,0
+WPC,W. P. Carey Inc. REIT,Real Estate,Real Estate Investment Trusts,United States,15038243452,0
+LYB,LyondellBasell Industries NV,Industrials,Major Chemicals,Netherlands,15004916664,1
+CLH,Clean Harbors Inc.,Industrials,Environmental Services,United States,14879306533,0
+EWBC,East West Bancorp Inc.,Finance,Major Banks,United States,14876771568,0
+MAS,Masco Corporation,Industrials,Industrial Specialties,United States,14874063987,1
+FSLR,First Solar Inc.,Technology,Semiconductors,United States,14843146953,1
+MAIR,Madison Air Solutions Corporation,Industrials,Pollution Control Equipment,United States,14724320158,0
+SOLV,Solventum Corporation,Health Care,Medical/Dental Instruments,United States,14684149871,1
+OHI,Omega Healthcare Investors Inc.,Real Estate,Real Estate Investment Trusts,United States,14674647940,0
+DOCU,DocuSign Inc.,Technology,Computer Software: Prepackaged Software,United States,14651319566,0
+AIZ,Assurant Inc.,Finance,Property-Casualty Insurers,United States,14510049178,1
+QNT,Quantinuum Inc.,Technology,EDP Services,United States,14444444537,0
+BSAC,Banco Santander - Chile,Finance,Commercial Banks,Chile,14439684466,0
+JBS,JBS N.V.,Consumer Staples,Meat/Poultry/Fish,Netherlands,14405790497,0
+AHR,American Healthcare REIT Inc.,Real Estate,Real Estate Investment Trusts,United States,14358073888,0
+EG,Everest Group Ltd.,Finance,Property-Casualty Insurers,Bermuda,14337491602,1
+AEG,Aegon Ltd.,Finance,Life Insurance,Netherlands,14334440877,0
+JHX,James Hardie Industries plc.,Industrials,Building Materials,Ireland,14320330072,0
+WSE,Wise Group plc,Industrials,Diversified Commercial Services,United Kingdom,14235718330,0
+ZBRA,Zebra Technologies Corporation,Industrials,Industrial Machinery/Components,United States,14217585861,1
+CNH,CNH Industrial N.V.,Industrials,Construction/Ag Equipment/Trucks,United Kingdom,14201080275,0
+WY,Weyerhaeuser Company,Real Estate,Real Estate Investment Trusts,United States,14190776800,1
+NTSK,Netskope Inc.,Technology,Computer Software: Prepackaged Software,United States,14180338403,0
+SWK,Stanley Black & Decker Inc.,Consumer Discretionary,Industrial Machinery/Components,United States,14179672111,1
+SUI,Sun Communities Inc.,Real Estate,Real Estate Investment Trusts,United States,14144845404,0
+WCC,WESCO International Inc.,Consumer Discretionary,Telecommunications Equipment,United States,14090888313,0
+OVV,Ovintiv Inc. (DE),Energy,Oil & Gas Production,Canada,14087020203,0
+PAG,Penske Automotive Group Inc.,Consumer Discretionary,Retail-Auto Dealers and Gas Stations,United States,13944581175,0
+SMCI,Super Micro Computer Inc.,Technology,Computer Manufacturing,United States,13943748623,1
+SAIL,SailPoint Inc.,Technology,Computer Software: Prepackaged Software,United States,13928537413,0
+TSEM,Tower Semiconductor Ltd.,Technology,Semiconductors,Israel,13919767650,0
+DT,Dynatrace Inc.,Technology,Computer Software: Prepackaged Software,United States,13908182127,0
+PAAS,Pan American Silver Corp.,Basic Materials,Precious Metals,Canada,13893189790,0
+BURL,Burlington Stores Inc.,Consumer Discretionary,Department/Specialty Retail Stores,United States,13829932391,0
+COKE,Coca-Cola Consolidated Inc.,Consumer Staples,Beverages (Production/Distribution),United States,13804103290,0
+IONQ,IonQ Inc.,Technology,EDP Services,United States,13784622863,0
+TIGO,Millicom International Cellular S.A.,Telecommunications,Telecommunications Equipment,Luxembourg,13781908594,0
+NWSA,News Corporation,Consumer Discretionary,Newspapers/Magazines,United States,13757055182,1
+NLY,Annaly Capital Management Inc.,Real Estate,Real Estate Investment Trusts,United States,13756087491,0
+DINO,HF Sinclair Corporation,Energy,Natural Gas Distribution,United States,13731971371,0
+DOC,Healthpeak Properties Inc.,Real Estate,Real Estate Investment Trusts,United States,13725368384,1
+ELAN,Elanco Animal Health Incorporated,Health Care,Biotechnology: Pharmaceutical Preparations,United States,13710256448,0
+VNOM,Viper Energy Inc.,Energy,Oil & Gas Production,United States,13700824049,0
+MANH,Manhattan Associates Inc.,Technology,Computer Software: Prepackaged Software,United States,13700284272,0
+SGI,Somnigroup International Inc.,Consumer Discretionary,Home Furnishings,United States,13692963397,0
+SQM,Sociedad Quimica y Minera S.A.,Industrials,Mining & Quarrying of Nonmetallic Minerals (No Fuels),Chile,13650630844,0
+CX,Cemex S.A.B. de C.V.,Industrials,Building Materials,Mexico,13567449229,0
+MAA,Mid-America Apartment Communities Inc.,Real Estate,Real Estate Investment Trusts,United States,13535827758,1
+MOD,Modexus Solutions Inc.,Consumer Discretionary,Auto Parts:O.E.M.,United States,13473715391,0
+LECO,Lincoln Electric Holdings Inc.,Industrials,Industrial Machinery/Components,United States,13461255718,0
+WTRG,Essential Utilities Inc.,Utilities,Water Supply,United States,13452514385,0
+YPF,YPF Sociedad Anonima,Energy,Integrated oil Companies,Argentina,13427698753,0
+SJM,The J.M. Smucker Company,Consumer Staples,Packaged Foods,United States,13415977469,1
+SNN,Smith & Nephew SNATS Inc.,Health Care,Industrial Specialties,United Kingdom,13402861134,0
+CLX,Clorox Company,Consumer Discretionary,Specialty Chemicals,United States,13351654513,1
+REG,Regency Centers Corporation,Real Estate,Real Estate Investment Trusts,United States,13344324434,1
+FROG,JFrog Ltd.,Technology,Computer Software: Prepackaged Software,United States,13307192152,0
+TXT,Textron Inc.,Industrials,Aerospace,United States,13302980351,1
+MTZ,MasTec Inc.,Industrials,Water Sewer Pipeline Comm & Power Line Construction,United States,13284969812,0
+BAX,Baxter International Inc.,Health Care,Medical/Dental Instruments,United States,13254460577,1
+CART,Maplebear Inc.,Consumer Discretionary,Business Services,United States,13253651341,0
+TRU,TransUnion,Finance,Finance: Consumer Services,United States,13253650000,0
+CRBG,Corebridge Financial Inc.,Finance,Life Insurance,United States,13233202994,0
+OWL,Blue Owl Capital Inc.,Finance,Investment Managers,United States,13199491285,0
+BEPC,Brookfield Renewable Corporation Brookfield Renewable Corporation,Utilities,Electric Utilities: Central,United States,13163385248,0
+PAC,Grupo Aeroportuario Del Pacifico S.A. B. de C.V. Grupo Aeroportuario Del Pacifico S.A. de C.V.,Consumer Discretionary,Aerospace,Mexico,13151687275,0
+NVR,NVR Inc.,Consumer Discretionary,Homebuilding,United States,13084109565,1
+BTSG,BrightSpring Health Services Inc.,Health Care,Medical/Nursing Services,United States,13081248393,0
+AVY,Avery Dennison Corporation,Consumer Discretionary,Containers/Packaging,United States,13055172343,1
+FICO,Fair Isaac Corporation,Consumer Discretionary,Business Services,United States,13035738602,1
+KEP,Korea Electric Power Corporation,Utilities,Electric Utilities: Central,South Korea,13012611841,0
+MKSI,MKS Inc.,Industrials,Industrial Machinery/Components,United States,12991921862,0
+MKC,McCormick & Company Incorporated,Consumer Staples,Packaged Foods,United States,12920476282,1
+PEN,Penumbra Inc.,Health Care,Medical/Dental Instruments,United States,12819528721,0
+RNR,RenaissanceRe Holdings Ltd.,Finance,Property-Casualty Insurers,Bermuda,12807301039,0
+CCK,Crown Holdings Inc.,Industrials,Containers/Packaging,United States,12801938521,0
+RPM,RPM International Inc.,Consumer Discretionary,Paints/Coatings,United States,12800556465,0
+CHYM,Chime Financial Inc.,Finance,Finance: Consumer Services,United States,12791446094,0
+APA,APA Corporation,Energy,Oil & Gas Production,United States,12782231110,1
+BMRN,BioMarin Pharmaceutical Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,12721870129,0
+ARCC,Ares Capital Corporation,Finance,Finance: Consumer Services,United States,12710631525,0
+RDY,Dr. Reddy's Laboratories Ltd,Health Care,Biotechnology: Pharmaceutical Preparations,India,12665919520,0
+CDE,Coeur Mining Inc.,Basic Materials,Precious Metals,United States,12635836468,0
+SITM,SiTime Corporation,Technology,Semiconductors,United States,12618315211,0
+CG,The Carlyle Group Inc.,Finance,Investment Managers,United States,12608212684,0
+LOGI,Logitech International S.A.,Technology,Computer peripheral equipment,United States,12584977595,0
+MICC,The Magnum Ice Cream Company N.V.,Consumer Staples,Specialty Foods,,12581937636,0
+NTNX,Nutanix Inc.,Technology,Computer Software: Prepackaged Software,United States,12536444177,0
+PS,Pershing Square Inc.,Finance,Investment Managers,United States,12478000000,0
+EQH,Equitable Holdings Inc.,Finance,Specialty Insurers,United States,12435163105,0
+CR,Crane Company,Industrials,Metal Fabrications,United States,12433550638,0
+BAH,Booz Allen Hamilton Holding Corporation,Consumer Discretionary,Professional Services,United States,12320442035,0
+PNFP,Pinnacle Financial Partners Inc.,Finance,Major Banks,United States,12314893317,0
+EHC,Encompass Health Corporation,Health Care,Hospital/Nursing Management,United States,12288020056,0
+FLUT,Flutter Entertainment plc,Technology,Computer Software: Programming Data Processing,Ireland,12277048609,0
+AMH,American Homes 4 Rent,Real Estate,Real Estate Investment Trusts,United States,12258005712,0
+FUTU,Futu Holdings Limited,Finance,Investment Bankers/Brokers/Service,Hong Kong,12245043895,0
+WSO,Watsco Inc.,Consumer Discretionary,Industrial Machinery/Components,United States,12199102667,0
+W,Wayfair Inc.,Consumer Discretionary,Catalog/Specialty Distribution,United States,12166439065,0
+BJ,BJ's Wholesale Club Holdings Inc.,Consumer Discretionary,Department/Specialty Retail Stores,United States,12163968560,0
+FRHC,Freedom Holding Corp.,Finance,Investment Bankers/Brokers/Service,Kazakhstan,12111425807,0
+CSGP,CoStar Group Inc.,Finance,Real Estate,United States,12110353573,1
+GNRC,Generac Holdlings Inc.,Consumer Discretionary,Metal Fabrications,United States,12103949217,1
+RTO,Rentokil Initial plc,Consumer Discretionary,Other Consumer Services,United States,12060204000,0
+CNA,CNA Financial Corporation,Finance,Property-Casualty Insurers,United States,12058577352,0
+LII,Lennox International Inc.,Industrials,Industrial Machinery/Components,United States,12029394761,1
+ELS,Equity Lifestyle Properties Inc.,Real Estate,Real Estate Investment Trusts,United States,12014376795,0
+JAN,Janus Living Inc.,Real Estate,Real Estate Investment Trusts,United States,11909930094,0
+TOL,Toll Brothers Inc.,Consumer Discretionary,Homebuilding,United States,11898020640,0
+PNW,Pinnacle West Capital Corporation,Utilities,Electric Utilities: Central,United States,11895898467,1
+FIS,Fidelity National Information Services Inc.,Consumer Discretionary,Business Services,United States,11879011773,1
+TXRH,Texas Roadhouse Inc.,Consumer Discretionary,Restaurants,United States,11855880248,0
+DPZ,Domino's Pizza Inc,Consumer Discretionary,Food Distributors,United States,11841922239,1
+AFG,American Financial Group Inc.,Finance,Property-Casualty Insurers,United States,11840128831,0
+TRMB,Trimble Inc.,Industrials,Industrial Machinery/Components,United States,11828938852,1
+DTM,DT Midstream Inc.,Utilities,Natural Gas Distribution,United States,11807250359,0
+HII,Huntington Ingalls Industries Inc.,Industrials,Marine Transportation,United States,11740247456,1
+BSY,Bentley Systems Incorporated,Technology,Computer Software: Prepackaged Software,United States,11722505523,0
+UDR,UDR Inc.,Real Estate,Real Estate Investment Trusts,United States,11697948945,1
+FN,Fabrinet,Utilities,Telecommunications Equipment,Cayman Islands,11657840047,0
+ERIE,Erie Indemnity Company,Finance,Specialty Insurers,United States,11641209552,1
+NYT,New York Times Company,Consumer Discretionary,Newspapers/Magazines,United States,11570750837,0
+BWXT,BWX Technologies Inc.,Industrials,Industrial Machinery/Components,United States,11565848617,0
+IVZ,Invesco Ltd,Finance,Investment Managers,United States,11550820491,1
+LI,Li Auto Inc.,Industrials,Auto Manufacturing,China,11507406920,0
+SEIC,SEI Investments Company,Finance,Investment Bankers/Brokers/Service,United States,11465074401,0
+AGI,Alamos Gold Inc.,Basic Materials,Precious Metals,Canada,11441370675,0
+RYAN,Ryan Specialty Holdings Inc.,Finance,Specialty Insurers,United States,11439398119,0
+GDDY,GoDaddy Inc.,Technology,EDP Services,United States,11420819551,1
+SKM,SK Telecom Co. Ltd.,Telecommunications,Telecommunications Equipment,South Korea,11411505000,0
+WTS,Watts Water Technologies Inc.,Industrials,Metal Fabrications,United States,11409364423,0
+HALO,Halozyme Therapeutics Inc.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,11404420300,0
+TLK,PT Telekomunikasi Indonesia Tbk,Telecommunications,Telecommunications Equipment,Indonesia,11293092692,0
+GSAT,Globalstar Inc.,Consumer Discretionary,Telecommunications Equipment,United States,11249664168,0
+FNF,Fidelity National Financial Inc.,Finance,Specialty Insurers,United States,11197050527,0
+MOH,Molina Healthcare Inc,Health Care,Medical Specialities,United States,11171844000,0
+ENSG,The Ensign Group Inc.,Health Care,Hospital/Nursing Management,United States,11130232259,0
+FMS,Fresenius Medical Care AG,Health Care,Misc Health and Biotechnology Services,Germany,11112904734,0
+PINS,Pinterest Inc.,Technology,Computer Software: Programming Data Processing,United States,11103111782,0
+GGG,Graco Inc.,Industrials,Fluid Controls,United States,11065884108,0
+S,SentinelOne Inc.,Technology,Computer Software: Prepackaged Software,United States,11049293455,0
+MLI,Mueller Industries Inc.,Industrials,Metal Fabrications,United States,11049121373,0
+QXO,QXO Inc.,Consumer Discretionary,RETAIL: Building Materials,United States,11044360895,0
+GWRE,Guidewire Software Inc.,Technology,Computer Software: Prepackaged Software,United States,11038718440,0
+PCOR,Procore Technologies Inc.,Technology,Computer Software: Prepackaged Software,United States,10989525938,0
+UNM,Unum Group,Finance,Accident &Health Insurance,United States,10907635271,0
+COO,The Cooper Companies Inc.,Health Care,Ophthalmic Goods,United States,10902344379,1
+PRAX,Praxis Precision Medicines Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,10864209620,0
+RGEN,Repligen Corporation,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,10807586384,0
+TEM,Tempus AI Inc.,Technology,Computer Software: Programming Data Processing,United States,10805788032,0
+GLPI,Gaming and Leisure Properties Inc.,Real Estate,Real Estate Investment Trusts,United States,10784525285,0
+SOLS,Solstice Advanced Materials Inc.,Industrials,Major Chemicals,United States,10783104685,0
+SMDS,DS Smith plc,Consumer Discretionary,Containers/Packaging,United Kingdom,10751399729,0
+PAYC,Paycom Software Inc.,Technology,Computer Software: Prepackaged Software,United States,10739896481,0
+KRYS,Krystal Biotech Inc.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,10738873918,0
+GL,Globe Life Inc.,Finance,Life Insurance,United States,10712442512,1
+RRX,Regal Rexnord Corporation,Industrials,Industrial Machinery/Components,United States,10710831214,0
+IT,Gartner Inc.,Consumer Discretionary,Other Consumer Services,United States,10662640760,1
+MOG-B,Moog Inc.,Industrials,Military/Government/Technical,United States,10642913880,0
+SUZ,Suzano S.A.,Basic Materials,Paper,Brazil,10631229142,0
+RRC,Range Resources Corporation,Energy,Oil & Gas Production,United States,10621247269,0
+DKS,Dick's Sporting Goods Inc,Consumer Discretionary,Other Specialty Stores,United States,10593949714,0
+NXT,Nextpower Inc.,Technology,Semiconductors,United States,10580942844,0
+MDGL,Madrigal Pharmaceuticals Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,10578277488,0
+SIRI,SiriusXM Holdings Inc.,Consumer Discretionary,Broadcasting,United States,10538763914,0
+EGP,EastGroup Properties Inc.,Real Estate,Real Estate Investment Trusts,United States,10533915209,0
+ENLT,Enlight Renewable Energy Ltd.,Utilities,Electric Utilities: Central,Israel,10510702492,0
+EMBJ,Embraer S.A.,Industrials,Aerospace,Brazil,10499995578,0
+ALLY,Ally Financial Inc.,Finance,Major Banks,United States,10494618691,0
+CRCL,Circle Internet Group Inc.,Finance,Finance: Consumer Services,United States,10458387285,0
+ACM,AECOM,Consumer Discretionary,Military/Government/Technical,United States,10458088528,0
+UHS,Universal Health Services Inc.,Health Care,Hospital/Nursing Management,United States,10432727092,1
+PNR,Pentair plc.,Industrials,Industrial Machinery/Components,Switzerland,10425450735,1
+LLYVK,Liberty Live Holdings Inc.,Consumer Discretionary,Services-Misc. Amusement & Recreation,United States,10424222017,0
+GME,GameStop Corporation,Consumer Discretionary,Electronics Distribution,United States,10420829352,0
+KLAR,Klarna Group plc,Finance,Finance: Consumer Services,,10380030580,0
+HZN,Bright Horizon Energy Corporation,Utilities,Electric Utilities: Central,United States,10336395182,0
+HRL,Hormel Foods Corporation,Consumer Staples,Meat/Poultry/Fish,United States,10322379001,1
+GMED,Globus Medical Inc.,Health Care,Medical/Dental Instruments,United States,10318220168,0
+AIT,Applied Industrial Technologies Inc.,Consumer Discretionary,Industrial Specialties,United States,10280793182,0
+FDS,FactSet Research Systems Inc.,Technology,Computer Software: Programming Data Processing,United States,10270586144,1
+R,Ryder System Inc.,Consumer Discretionary,Rental/Leasing Companies,United States,10244717649,0
+OGE,OGE Energy Corp,Utilities,Electric Utilities: Central,United States,10199859607,0
+JKHY,Jack Henry & Associates Inc.,Technology,EDP Services,United States,10096105759,1
+LTH,Life Time Group Holdings Inc.,Consumer Discretionary,Hotels/Resorts,United States,10088719523,0
+EVR,Evercore Inc.,Finance,Investment Managers,United States,10087702074,0
+PSO,Pearson Plc,Consumer Discretionary,Books,United Kingdom,10082453346,0
+SMTC,Semtech Corporation,Technology,Semiconductors,United States,10051287336,0
+CHWY,Chewy Inc.,Consumer Discretionary,Catalog/Specialty Distribution,United States,10039178497,0
+QGEN,Qiagen N.V.,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),Netherlands,10024506360,0
+AGNC,AGNC Investment Corp.,Real Estate,Real Estate Investment Trusts,United States,10005743318,0
+INIO,INNIO N.V.,Consumer Discretionary,Metal Fabrications,Germany,9963750000,0
+BXP,BXP Inc.,Real Estate,Real Estate Investment Trusts,United States,9954927745,1
+CTRE,CareTrust REIT Inc.,Real Estate,Real Estate Investment Trusts,United States,9950749836,0
+FIVE,Five Below Inc.,Consumer Discretionary,Department/Specialty Retail Stores,United States,9926154810,0
+ALGN,Align Technology Inc.,Health Care,Industrial Specialties,United States,9925281933,1
+SYRE,Spyre Therapeutics Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,9912883426,0
+DVA,DaVita Inc.,Health Care,Misc Health and Biotechnology Services,United States,9901089000,1
+AR,Antero Resources Corporation,Energy,Oil & Gas Production,United States,9854458560,0
+STN,Stantec Inc,Consumer Discretionary,Military/Government/Technical,Canada,9829177656,0
+DCI,Donaldson Company Inc.,Industrials,Pollution Control Equipment,United States,9798026783,0
+PODD,Insulet Corporation,Health Care,Medical/Dental Instruments,United States,9787560457,1
+ALSN,Allison Transmission Holdings Inc.,Consumer Discretionary,Auto Parts:O.E.M.,United States,9759976090,0
+CPT,Camden Property Trust,Real Estate,Real Estate Investment Trusts,United States,9754792504,1
+DECK,Deckers Outdoor Corporation,Consumer Discretionary,Shoe Manufacturing,United States,9742036851,1
+HNGE,Hinge Health Inc.,Technology,EDP Services,United States,9724923997,0
+SCI,Service Corporation International,Consumer Discretionary,Other Consumer Services,United States,9724170392,0
+FLS,Flowserve Corporation,Industrials,Fluid Controls,United States,9722222767,0
+OC,Owens Corning Inc,Industrials,Industrial Machinery/Components,United States,9708090535,0
+YMM,Full Truck Alliance Co. Ltd.,Technology,Computer Software: Prepackaged Software,China,9664725425,0
+DRS,Leonardo DRS Inc.,Industrials,Industrial Machinery/Components,Israel,9654349488,0
+IAG,Iamgold Corporation,Basic Materials,Precious Metals,Canada,9591369604,0
+SARO,StandardAero Inc.,Industrials,Aerospace,United States,9567946272,0
+TX,Ternium S.A. Ternium S.A.,Industrials,Steel/Iron Ore,Luxembourg,9558220842,0
+MTCH,Match Group Inc.,Technology,Computer Software: Programming Data Processing,United States,9456124524,0
+TGTX,TG Therapeutics Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,9431624405,0
+CUBE,CubeSmart,Real Estate,Real Estate Investment Trusts,United States,9427593391,0
+ADC,Agree Realty Corporation,Real Estate,Real Estate Investment Trusts,United States,9418013634,0
+NVMI,Nova Ltd.,Technology,Electronic Components,Israel,9410620179,0
+TTC,Toro Company,Consumer Discretionary,Tools/Hardware,United States,9386820562,0
+AM,Antero Midstream Corporation,Utilities,Natural Gas Distribution,United States,9366621180,0
+BWA,BorgWarner Inc.,Consumer Discretionary,Auto Parts:O.E.M.,United States,9321788665,0
+KNX,Knight-Swift Transportation Holdings Inc.,Industrials,Trucking Freight/Courier Services,United States,9320611020,0
+FRT,Federal Realty Investment Trust,Real Estate,Real Estate Investment Trusts,United States,9320435918,1
+PTGX,Protagonist Therapeutics Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,9315350670,0
+SF,Stifel Financial Corporation,Finance,Investment Bankers/Brokers/Service,United States,9301930243,0
+LULU,lululemon athletica inc.,Consumer Discretionary,Apparel,Canada,9300462109,1
+FHN,First Horizon Corporation,Finance,Major Banks,United States,9273662344,0
+CAE,CAE Inc.,Miscellaneous,Industrial Machinery/Components,Canada,9257280502,0
+HSIC,Henry Schein Inc.,Health Care,Medical Specialities,United States,9243232882,1
+KNTK,Kinetik Holdings Inc.,Utilities,Natural Gas Distribution,United States,9214680402,0
+FRO,Frontline Plc,Consumer Discretionary,Marine Transportation,Bermuda,9206569575,0
+ASTS,AST SpaceMobile Inc.,Consumer Discretionary,Telecommunications Equipment,United States,9192628871,0
+RHP,Ryman Hospitality Properties Inc. (REIT),Real Estate,Real Estate Investment Trusts,United States,9174954566,0
+BIO,Bio-Rad Laboratories Inc.,Industrials,Biotechnology: Laboratory Analytical Instruments,United States,9160274926,0
+LFUS,Littelfuse Inc.,Energy,Electrical Products,United States,9149341488,0
+SNAP,Snap Inc.,Technology,Computer Software: Programming Data Processing,United States,9098714168,0
+HMY,Harmony Gold Mining Company Limited,Basic Materials,Precious Metals,South Africa,9090305240,0
+JEF,Jefferies Financial Group Inc.,Finance,Investment Bankers/Brokers/Service,United States,9067357269,0
+ALB,Albemarle Corporation,Industrials,Major Chemicals,United States,9060796206,1
+PAYP,PayPay Corporation American Depository Shares,Consumer Discretionary,Business Services,Japan,9060175146,0
+BRX,Brixmor Property Group Inc.,Real Estate,Real Estate Investment Trusts,United States,9028183537,0
+ORI,Old Republic International Corporation,Finance,Property-Casualty Insurers,United States,9016783808,0
+AMG,Affiliated Managers Group Inc.,Finance,Investment Managers,United States,8975148183,0
+ALKS,Alkermes plc,Health Care,Biotechnology: Pharmaceutical Preparations,Ireland,8971844601,0
+VSAT,ViaSat Inc.,Consumer Discretionary,Telecommunications Equipment,United States,8924835805,0
+AYI,Acuity Inc.,Consumer Discretionary,Building Products,United States,8906990824,0
+AA,Alcoa Corporation,Industrials,Aluminum,United States,8906105976,0
+ZETA,Zeta Global Holdings Corp.,Technology,Computer Software: Prepackaged Software,United States,8904888909,0
+PCTY,Paylocity Holding Corporation,Technology,Computer Software: Prepackaged Software,United States,8892481411,0
+UHAL-B,U-Haul Holding Company,Consumer Discretionary,Rental/Leasing Companies,United States,8885192168,0
+KNSL,Kinsale Capital Group Inc.,Finance,Property-Casualty Insurers,United States,8849334678,0
+RYTM,Rhythm Pharmaceuticals Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,8846276951,0
+TIMB,TIM S.A.,Telecommunications,Telecommunications Equipment,Brazil,8846081541,0
+AVTR,Avantor Inc.,Industrials,Biotechnology: Laboratory Analytical Instruments,United States,8836109628,0
+HLI,Houlihan Lokey Inc.,Finance,Investment Managers,United States,8823505639,0
+XP,XP Inc.,Finance,Investment Bankers/Brokers/Service,Brazil,8777373769,0
+RMBS,Rambus Inc.,Technology,Semiconductors,United States,8766877332,0
+MUSA,Murphy USA Inc.,Consumer Discretionary,Retail-Auto Dealers and Gas Stations,United States,8749859942,0
+DOCN,DigitalOcean Holdings Inc.,Technology,Computer Software: Programming Data Processing,United States,8749463832,0
+CELH,Celsius Holdings Inc.,Consumer Staples,Beverages (Production/Distribution),United States,8684281670,0
+STRL,Sterling Infrastructure Inc.,Industrials,Military/Government/Technical,United States,8680411979,0
+TTEK,Tetra Tech Inc.,Consumer Discretionary,Military/Government/Technical,United States,8606595281,0
+UMBF,UMB Financial Corporation,Finance,Major Banks,United States,8591331808,0
+EAT,Brinker International Inc.,Consumer Discretionary,Restaurants,United States,8591030567,0
+ATR,AptarGroup Inc.,Industrials,Plastic Products,United States,8584769561,0
+WTFC,Wintrust Financial Corporation,Finance,Major Banks,United States,8569834813,0
+XPEV,XPeng Inc.,Industrials,Auto Manufacturing,China,8536405215,0
+SANM,Sanmina Corporation,Technology,Electrical Products,United States,8485347174,0
+AEIS,Advanced Energy Industries Inc.,Technology,Industrial Machinery/Components,United States,8442519223,0
+WMS,Advanced Drainage Systems Inc.,Consumer Discretionary,Containers/Packaging,United States,8429125889,0
+NAVN,Navan Inc.,Technology,Computer Software: Prepackaged Software,United States,8390144611,0
+WYNN,Wynn Resorts Limited,Consumer Discretionary,Hotels/Resorts,United States,8383594199,1
+BRKR,Bruker Corporation,Industrials,Biotechnology: Laboratory Analytical Instruments,United States,8370713922,0
+CORT,Corcept Therapeutics Incorporated,Health Care,Biotechnology: Pharmaceutical Preparations,United States,8317676284,0
+ARW,Arrow Electronics Inc.,Technology,Electronic Components,United States,8292442790,0
+KT,KT Corporation,Telecommunications,Telecommunications Equipment,South Korea,8286437315,0
+AAL,American Airlines Group Inc.,Consumer Discretionary,Air Freight/Delivery Services,United States,8272791148,0
+ALV,Autoliv Inc.,Consumer Discretionary,Auto Parts:O.E.M.,Sweden,8265288486,0
+MGM,MGM Resorts International,Consumer Discretionary,Hotels/Resorts,United States,8260794360,1
+SSB,SouthState Bank Corporation,Finance,Major Banks,United States,8246384059,0
+LEVI,Levi Strauss & Co,Consumer Discretionary,Apparel,United States,8187078928,0
+AOS,A.O. Smith Corporation,Consumer Discretionary,Consumer Electronics/Appliances,United States,8186006579,1
+KNSA,Kiniksa Pharmaceuticals International plc,Health Care,Biotechnology: Pharmaceutical Preparations,United States,8171457320,0
+NCLH,Norwegian Cruise Line Holdings Ltd.,Consumer Discretionary,Marine Transportation,United States,8149842772,1
+ESTC,Elastic N.V.,Technology,Computer Software: Prepackaged Software,United States,8148887688,0
+ONTO,Onto Innovation Inc.,Industrials,Industrial Machinery/Components,United States,8103576966,0
+MORN,Morningstar Inc.,Finance,Investment Managers,United States,8089852927,0
+QLYS,Qualys Inc.,Technology,Computer Software: Prepackaged Software,United States,8086417122,0
+BPOP,Popular Inc.,Finance,Major Banks,United States,8083197938,0
+DBX,Dropbox Inc.,Technology,Computer Software: Prepackaged Software,United States,8072642656,0
+KOD,Kodiak Sciences Inc,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),United States,8055424219,0
+TXG,10x Genomics Inc.,Industrials,Biotechnology: Laboratory Analytical Instruments,United States,8027531555,0
+DKNG,DraftKings Inc.,Consumer Discretionary,Services-Misc. Amusement & Recreation,United States,8017503638,0
+GTLB,GitLab Inc.,Technology,Computer Software: Prepackaged Software,United States,8007319062,0
+PRMB,Primo Brands Corporation,Consumer Staples,Beverages (Production/Distribution),United States,7961288303,0
+HUBS,HubSpot Inc.,Technology,Computer Software: Prepackaged Software,United States,7954726950,0
+COMP,Compass Inc.,Finance,Real Estate,United States,7914250527,0
+AXSM,Axsome Therapeutics Inc.,Health Care,Biotechnology: Pharmaceutical Preparations,United States,7910511744,0
+CBC,Central Bancompany Inc.,Finance,Major Banks,United States,7906796081,0
+SAIA,Saia Inc.,Industrials,Trucking Freight/Courier Services,United States,7905392742,0
+AXTA,Axalta Coating Systems Ltd.,Consumer Discretionary,Paints/Coatings,United States,7881140472,0
+HQY,HealthEquity Inc.,Consumer Discretionary,Business Services,United States,7861000841,0
+OSK,Oshkosh Corporation,Industrials,Auto Manufacturing,United States,7859902711,0
+HL,Hecla Mining Company,Industrials,Mining & Quarrying of Nonmetallic Minerals (No Fuels),United States,7853076941,0
+NNN,NNN REIT Inc.,Real Estate,Real Estate Investment Trusts,United States,7836547204,0
+IDA,IDACORP Inc.,Utilities,Electric Utilities: Central,United States,7834671339,0
+FIG,Figma Inc.,Technology,Computer Software: Prepackaged Software,United States,7830974168,0
+HBM,Hudbay Minerals Inc.,Basic Materials,Metal Mining,Canada,7785963910,0
+ZION,Zions Bancorporation N.A.,Finance,Major Banks,United States,7745187747,0
+RAL,Ralliant Corporation,Industrials,Industrial Machinery/Components,United States,7744986999,0
+MAAS,Maase Inc.,Finance,Investment Managers,China,7742494371,0
+PRI,Primerica Inc.,Finance,Life Insurance,United States,7731027007,0
+CGNX,Cognex Corporation,Industrials,Industrial Machinery/Components,United States,7711715148,0
+ONB,Old National Bancorp,Finance,Major Banks,United States,7710789330,0
+VIRT,Virtu Financial Inc.,Finance,Investment Bankers/Brokers/Service,United States,7709726872,0
+VIAV,Viavi Solutions Inc.,Technology,Semiconductors,United States,7709658525,0
+ELPC,Companhia Paranaense de Energia (COPEL),Utilities,Electric Utilities: Central,Brazil,7673280248,0
+ASR,Grupo Aeroportuario del Sureste S.A. de C.V.,Consumer Discretionary,Aerospace,Mexico,7670100000,0
+MHK,Mohawk Industries Inc.,Consumer Discretionary,Home Furnishings,United States,7667629765,0
+MSGK,MSG Knickerbockers Corp.,Consumer Discretionary,Services-Misc. Amusement & Recreation,United States,7660200117,0
+TBBB,BBB Foods Inc.,Consumer Staples,Food Chains,Mexico,7659536114,0
+THG,Hanover Insurance Group Inc,Finance,Property-Casualty Insurers,United States,7648766075,0
+DUOL,Duolingo Inc.,Technology,Computer Software: Prepackaged Software,United States,7605607295,0
+EGO,Eldorado Gold Corporation,Basic Materials,Precious Metals,Canada,7568150088,0
+EPAM,EPAM Systems Inc.,Technology,EDP Services,United States,7543289846,0
+APTV,Aptiv PLC,Consumer Discretionary,Auto Parts:O.E.M.,United Kingdom,6919059929,1
+BF-B,Brown–Forman,Consumer Staples,Distillers & Vintners,United States,0,1
+CBOE,Cboe Global Markets,Financials,Financial Exchanges & Data,United States,0,1

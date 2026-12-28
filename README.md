@@ -1,1 +1,34 @@
-# sistema-trading-pro-300
+# Sistema Trading Pro 300
+
+Aplicación web (Streamlit) para encontrar e investigar acciones, ETFs, índices, futuros,
+materias primas y criptomonedas. **Solo informa:** no envía órdenes ni se conecta a un bróker.
+
+## Módulo 1: Radar del mercado
+- Revisa las 500 empresas más grandes de NYSE y Nasdaq, el S&P 500 o unas 1,000 acciones, más 89 activos de otros grupos.
+- Marca los activos con RSI extremo (30 o menos, 70 o más) o con divergencia, y explica el motivo.
+- Usa solo velas cerradas. Las velas de 4 horas se cortan según el horario de cada mercado.
+- La divergencia usa los mismos valores que el indicador "RSI Divergence" de TradingView (giros de 5 velas, separados de 5 a 60).
+- La "Fuerza" solo sirve para ordenar. **No es una probabilidad y todavía no se ha probado con datos históricos.**
+- La lista "En observación" se guarda en la dirección de la página.
+
+## Carpetas
+| Ruta | Contenido |
+|---|---|
+| `app.py` | Pantalla principal y módulos 2 a 7 |
+| `radar/` | Módulo 1 y ficha de cada activo |
+| `data/` | Listas de activos y descripciones en español |
+| `scripts/actualizar_universo.py` | Actualiza la lista de acciones |
+| `tests/` | Pruebas automáticas, con precios falsos |
+
+## Uso
+```
+pip install -r requirements.txt
+streamlit run app.py
+```
+Pruebas: `pip install pytest` y luego `pytest`.
+
+## Límites conocidos
+- Los datos son de Yahoo Finance a través de `yfinance`: no es un servicio oficial, es para uso personal y puede fallar.
+- La lista de acciones es una foto de una fecha. Conviene actualizarla cada mes. Las 10 criptos y los ETFs se cambian a mano en `data/otros_activos.csv`.
+- No incluye sociedades limitadas (como MPLX), empresas de menos de 5 dólares ni algunas extranjeras (como AMX o ITUB).
+- Los módulos 2, 3, 6 y 7 siguen usando la lista de activos antigua.
