@@ -1,5 +1,8 @@
 # Cambios
 
+## Arreglo al publicar (diciembre de 2026)
+- La app ya no mezcla piezas viejas y nuevas al publicar una versión (error "ImportError").
+
 ## Módulo 3: confluencia de temporalidades (diciembre de 2026)
 - Busca el mismo patrón en varias temporalidades. Ya no cuenta una compra y una venta como confluencia.
 - Añade la tendencia y la fuerza frente al S&P 500.

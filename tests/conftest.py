@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import actualizar  # noqa: E402, F401  Antes que radar: al cargarse, olvida las piezas de radar.
 
 VELAS = {"3mo": 63, "6mo": 125, "1y": 252, "2y": 504, "5y": 1260, "10y": 2520, "1mo": 21}
 

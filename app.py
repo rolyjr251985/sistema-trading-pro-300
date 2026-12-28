@@ -6,6 +6,11 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import requests
 
+# Al publicar una versión nueva, Streamlit puede quedarse con piezas viejas de radar/ en memoria.
+# Si los archivos cambiaron desde la última vez, se olvidan para volver a leerlos.
+import actualizar
+actualizar.olvidar_piezas_viejas()
+
 from radar import indicadores as ind_radar
 from radar.datos import velas_4h
 from radar.universo import CRIPTOS, seleccionar, tipo_mercado
