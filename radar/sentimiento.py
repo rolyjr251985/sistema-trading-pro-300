@@ -1,6 +1,8 @@
 """Datos y reglas del clima del mercado: qué hace la multitud y qué puede pasar."""
 from __future__ import annotations
 
+from time import sleep
+
 import numpy as np
 import pandas as pd
 import requests
@@ -20,7 +22,7 @@ OPCIONES = {"SPY": "S&P 500", "QQQ": "Nasdaq 100", "IWM": "Empresas pequeñas", 
 VENCIMIENTOS = 5
 MACRO = {"^GSPC": "S&P 500", "^NDX": "Nasdaq 100", "^VIX": "VIX", "^VIX3M": "VIX a 3 meses",
          "DX-Y.NYB": "Dólar (índice DXY)", "CL=F": "Petróleo WTI", "GC=F": "Oro",
-         "^TNX": "Interés del bono a 10 años", "HYG": "Bonos de alto riesgo", "IEF": "Bonos del gobierno",
+         "^TNX": "Interés del bono a 10 años", "HYG": "Bonos de alto riesgo",
          "BTC-USD": "Bitcoin"}
 MUCHO, POCO = 90, 10  # percentil a partir del cual se avisa
 
@@ -84,8 +86,18 @@ def leer_financiacion(simbolo: str = "PF_XBTUSD") -> dict:
     return {"anual": float(diario.iloc[-1]), "percentil": percentil(diario, 365)}
 
 
-def leer_opciones(simbolo: str) -> dict:
+def leer_opciones(simbolo: str, intentos: int = 2) -> dict:
     """Puts por cada call en los próximos vencimientos, por volumen y por contratos abiertos."""
+    try:
+        return _leer_opciones(simbolo)
+    except Exception:
+        if intentos <= 1:
+            raise
+        sleep(1)
+        return leer_opciones(simbolo, intentos - 1)
+
+
+def _leer_opciones(simbolo: str) -> dict:
     tk = yf.Ticker(simbolo)
     total = dict.fromkeys(["vc", "vp", "ac", "ap"], 0.0)
     for fecha in list(tk.options)[:VENCIMIENTOS]:
@@ -192,7 +204,8 @@ EFECTOS = {
 
 
 def avisos(m: dict[str, pd.Series], amplitud, posiciones: pd.DataFrame | None, financiacion: dict | None,
-           miedo_bolsa: float | None, miedo_cripto: float | None) -> list[tuple[str, str]]:
+           miedo_bolsa: float | None, miedo_cripto: float | None,
+           credito: pd.DataFrame | None = None) -> list[tuple[str, str]]:
     """Lista de ("cuidado" | "oportunidad" | "vigilar", texto)."""
     out = []
     for valor, que in ((miedo_bolsa, "la bolsa"), (miedo_cripto, "las criptomonedas")):
@@ -247,9 +260,8 @@ def avisos(m: dict[str, pd.Series], amplitud, posiciones: pd.DataFrame | None, f
             verbo, efecto = ("subió", sube) if mov[0] > 0 else ("bajó", baja)
             out.append(("vigilar", f"**{MACRO[s]} {verbo} {cuanto} en un mes,** más de lo normal. "
                                    f"Esto {efecto}"))
-    if "HYG" in m and "IEF" in m:
-        mov = movimiento((m["HYG"] / m["IEF"]).dropna())
-        if mov and mov[1] <= -1.5:
+    if credito is not None:
+        if (credito["fuerza"] <= -1.5).any():
             out.append(("cuidado", "**Los inversionistas huyen de los bonos de alto riesgo.** Temen que las "
                                    "empresas no paguen. A veces avisa antes que la bolsa."))
     if amplitud and "^GSPC" in m:

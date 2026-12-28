@@ -5,6 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from . import lectura, liquidez
 from . import sentimiento as s
 from .universo import ACCIONES, seleccionar
 from .vista import _lote, por_lotes
@@ -31,6 +32,17 @@ def _opciones(simbolo: str) -> dict:
     return s.leer_opciones(simbolo)
 
 
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def _liquidez(cual: str):
+    return {"eeuu": liquidez.leer_eeuu, "europa": liquidez.leer_europa, "china": liquidez.leer_china,
+            "cambios": liquidez.leer_cambios}[cual]()
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def _credito() -> pd.DataFrame:
+    return liquidez.leer_credito()
+
+
 def _intentar(fallos: list[str], nombre: str, funcion, *args):
     try:
         return funcion(*args)
@@ -53,6 +65,11 @@ def revisar(avance) -> dict:
     avance(0.15, "Compradores contra vendedores")
     posiciones = _intentar(fallos, "CFTC: compradores y vendedores en futuros", _posiciones)
     financiacion = _intentar(fallos, "Kraken: compras de Bitcoin con dinero prestado", _financiacion)
+    avance(0.18, "Liquidez de Estados Unidos, Europa y China")
+    dinero = liquidez.resumir(*(_intentar(fallos, nombre, _liquidez, cual) for cual, nombre in (
+        ("eeuu", "Reserva Federal (FRED): liquidez de EE. UU."), ("europa", "Banco Central Europeo: M2"),
+        ("china", "M2 y M1 de China"), ("cambios", "Yahoo: euro y yuan"))))
+    credito = _intentar(fallos, "Yahoo: bonos de empresas", _credito)
     opciones = []
     for n, simbolo in enumerate(s.OPCIONES):
         avance(0.2 + 0.3 * n / len(s.OPCIONES), f"Opciones de {simbolo}")
@@ -66,7 +83,8 @@ def revisar(avance) -> dict:
     if amplitud is None:
         fallos.append("Yahoo: las 500 acciones más grandes")
     return {"cierres": cierres, "posiciones": posiciones, "financiacion": financiacion,
-            "opciones": pd.DataFrame(opciones), "amplitud": amplitud, "fallos": fallos,
+            "opciones": pd.DataFrame(opciones), "amplitud": amplitud, "liquidez": dinero,
+            "credito": credito, "fallos": fallos,
             "hora": pd.Timestamp.now(tz="America/Chicago")}
 
 
@@ -173,9 +191,71 @@ def _tabla_macro(cierres: dict[str, pd.Series]) -> None:
                       "Tendencia": {"Alcista": "▲ Sube", "Bajista": "▼ Baja"}.get(t, "Lateral")})
     if filas:
         st.dataframe(pd.DataFrame(filas), hide_index=True, width="stretch",
-                     column_config={"Valor": st.column_config.NumberColumn(format="%.2f")})
+                     column_config={
+            "Valor": st.column_config.NumberColumn(format="%.2f"),
+            "Tendencia": st.column_config.TextColumn(
+                help="Compara el precio con sus medias de 20 y 50 días. Puede decir Baja aunque el mes sea "
+                     "positivo, si el precio viene cayendo en las últimas semanas.")})
     else:
         st.info("Yahoo no respondió. Vuelve a intentarlo en unos minutos.")
+
+
+def _explicaciones(res: dict, clima: dict | None, gente: dict | None) -> None:
+    medidas = lectura.medir(res["cierres"])
+    parrafos = lectura.resumen(res["cierres"], medidas, clima, gente, res["liquidez"]["nombre"], res["credito"])
+    if parrafos:
+        with st.container(border=True):
+            st.markdown("### 📝 A qué prestar atención hoy")
+            for p in parrafos:
+                st.markdown(p)
+    textos, tranquilos = lectura.explicar(medidas)
+    if textos:
+        st.markdown("#### Qué significa cada movimiento")
+        for t in textos:
+            st.markdown(t)
+    if tranquilos:
+        st.caption("Sin movimientos fuera de lo normal este mes: " + ", ".join(s.MACRO[t] for t in tranquilos) + ".")
+        with st.expander("¿Y qué pasaría si estos se mueven?"):
+            for t in lectura.guia(tranquilos):
+                st.markdown(t)
+    st.caption("La app escribe estos textos sola, con reglas fijas y los precios de hoy. Dicen lo que **suele** "
+               "pasar. No leen noticias, así que no saben la causa exacta de cada movimiento.")
+
+
+def _dinero(dinero: dict, credito: pd.DataFrame | None) -> None:
+    st.markdown("### 💧 Liquidez: cuánto dinero hay")
+    if dinero["nombre"]:
+        marca = {"Mejorando": "🟢", "Estable": "🟡", "Empeorando": "🔴"}[dinero["nombre"]]
+        st.markdown(f"#### {marca} {dinero['nombre']}")
+        for puntos, texto in dinero["razones"]:
+            st.write(f"{ {1: '🟢', 0: '🟡', -1: '🔴'}[puntos]} {texto}")
+        st.dataframe(dinero["tabla"], hide_index=True, width="stretch", column_config={
+            "Qué mide": st.column_config.TextColumn(width=240),
+            "Antes": st.column_config.TextColumn(help="Cuánto crecía hace 3 meses."),
+            "Va": st.column_config.TextColumn(help="Acelera: ahora crece más rápido que hace 3 meses.")})
+        with st.expander("Qué es cada cosa"):
+            st.markdown(
+                "- **Liquidez neta de la Fed:** el dinero que la Reserva Federal deja disponible para el mercado. "
+                "Es todo lo que tiene la Fed, menos lo que guarda el gobierno en su cuenta y lo que los fondos "
+                "dejan estacionado en ella.\n"
+                "- **M1:** efectivo y cuentas que se usan a diario.\n"
+                "- **M2:** la M1 más ahorros y depósitos. Es la medida que más se cita.\n"
+                "- **M2 global:** suma de EE. UU., zona euro y China en dólares, con el cambio de moneda fijo.\n"
+                "- Un billón es un millón de millones (en inglés, *trillion*).")
+        st.caption("La M2 sale una vez al mes y con retraso. La liquidez es un viento de fondo, no una señal de "
+                   "entrada: ha habido años en que la bolsa subió con la liquidez quieta o bajando.")
+    else:
+        st.info("Las fuentes de liquidez no respondieron. Vuelve a intentarlo en unos minutos.")
+    st.markdown("#### Bonos de empresas: ¿quién presta con miedo?")
+    if credito is None:
+        st.info("Yahoo no respondió con los bonos de empresas.")
+        return
+    st.dataframe(credito.drop(columns="fuerza"), hide_index=True, width="stretch", column_config={
+        "Mes": st.column_config.NumberColumn(format="%+.1f %%", help="Frente a los bonos del gobierno."),
+        "3 meses": st.column_config.NumberColumn(format="%+.1f %%", help="Frente a los bonos del gobierno."),
+        "Dato original": st.column_config.LinkColumn(display_text="Ver en FRED")})
+    st.caption("Compara fondos de bonos de empresas (XBB, XB, XCCC, HYG) con bonos del gobierno (IEI). Si bajan "
+               "frente al gobierno, hay miedo a que las empresas no paguen. El problema suele empezar en los CCC.")
 
 
 def _historial(titulo: str, info: dict, clave: str) -> None:
@@ -235,17 +315,18 @@ def _resultado(res: dict, cnn: dict, cripto: dict) -> None:
     st.caption(f"Revisado: {res['hora']:%d/%m/%Y %H:%M} (Chicago).")
     if res["fallos"]:
         st.warning("No respondieron: " + "; ".join(res["fallos"]) + ". Lo demás sí está al día.")
+    clima = s.clima_bolsa(m, res["amplitud"])
+    gente = s.multitud({"miedo y codicia": miedo_bolsa, "opciones según CNN": _de_cnn(cnn, "Put and Call"),
+                        "pequeños en futuros": _promedio_percentil(pos, s.DE_BOLSA)})
     c1, c2 = st.columns(2)
     with c1:
-        _tarjeta("🏛️ Bolsa", s.clima_bolsa(m, res["amplitud"]), s.multitud({
-            "miedo y codicia": miedo_bolsa, "opciones según CNN": _de_cnn(cnn, "Put and Call"),
-            "pequeños en futuros": _promedio_percentil(pos, s.DE_BOLSA)}))
+        _tarjeta("🏛️ Bolsa", clima, gente)
     with c2:
         _tarjeta("₿ Bitcoin", s.clima_bitcoin(m), s.multitud({
             "miedo y codicia": miedo_cripto, "pequeños en futuros": _promedio_percentil(pos, ["Bitcoin"]),
             "compras con préstamo": fin["percentil"] if fin else None}))
     st.markdown("### 🔔 Ojo, puede pasar esto")
-    lista = s.avisos(m, res["amplitud"], pos, fin, miedo_bolsa, miedo_cripto)
+    lista = s.avisos(m, res["amplitud"], pos, fin, miedo_bolsa, miedo_cripto, res["credito"])
     if not lista:
         st.info("No hay nada extremo ahora mismo en los datos que respondieron.")
     for tipo, (titulo, caja) in TIPOS.items():
@@ -254,5 +335,7 @@ def _resultado(res: dict, cnn: dict, cripto: dict) -> None:
             caja(f"**{titulo}**\n\n" + "\n".join(f"- {t}" for t in textos))
     st.caption("Son posibilidades, no predicciones. Un mercado eufórico puede seguir subiendo mucho tiempo. "
                "Úsalo para cuidar el riesgo, no como señal de compra o venta por sí solo.")
-    _compradores(res)
     _tabla_macro(m)
+    _explicaciones(res, clima, gente)
+    _dinero(res["liquidez"], res["credito"])
+    _compradores(res)

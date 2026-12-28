@@ -27,7 +27,10 @@ materias primas y criptomonedas. **Solo informa:** no envía órdenes ni se cone
 ## Módulo 4: Clima del mercado y sentimiento
 - Clima: tendencia y media de 200 días del S&P 500 y el Nasdaq, VIX y cuántas de las 500 acciones más grandes están sobre su media de 200 días. Para Bitcoin, su tendencia y su media de 200 días.
 - Multitud (0 a 100): promedio de miedo y codicia, inversionistas pequeños en futuros, opciones según CNN y, en Bitcoin, compras con dinero prestado. Se lee al revés: si casi todos compran, cuidado.
-- Fuentes gratis: Yahoo, CNN, Alternative.me, CFTC (semanal) y Kraken. Si una no responde, la pantalla lo dice.
+- Explicaciones: reglas fijas en `radar/lectura.py`. Un activo "se mueve" si su cambio de un mes es al menos 0.75 veces lo normal para él. No leen noticias.
+- Liquidez: liquidez neta de la Fed (balance menos cuenta del Tesoro menos repo inverso), M1 y M2 de EE. UU. y China, M2 de la zona euro y M2 global (las tres sumadas, con cambio de moneda fijo).
+- Crédito: ETFs XBB, XB, XCCC y HYG frente a IEI. No se copian los índices ICE BofA de FRED porque su dueño prohíbe reproducirlos; se enlazan.
+- Fuentes gratis: Yahoo, CNN, Alternative.me, CFTC (semanal), Kraken, FRED, Banco Central Europeo y Eastmoney (China, no oficial). Si una no responde, la pantalla lo dice.
 - Los umbrales de los avisos son reglas generales. Falta probarlos con datos históricos.
 
 ## Carpetas

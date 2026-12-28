@@ -78,5 +78,6 @@ def yahoo_falso(monkeypatch):
     monkeypatch.setattr(yf, "Ticker", TickerFalso)
     monkeypatch.setattr(TickerFalso, "rechazos", 0)
     monkeypatch.setattr("radar.ficha.sleep", lambda _: None)
+    monkeypatch.setattr("radar.sentimiento.sleep", lambda _: None)
     monkeypatch.setattr(requests, "get", sin_red)
     return estado

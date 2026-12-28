@@ -156,7 +156,13 @@ def test_modulo_4_sin_internet_lo_dice(app):
 def test_modulo_4_con_todas_las_fuentes(app, monkeypatch):
     import pandas as pd
 
-    from radar import sentimiento
+    from radar import liquidez, sentimiento
+    from test_liquidez import china, credito, eeuu, europa
+    monkeypatch.setattr(liquidez, "leer_eeuu", eeuu)
+    monkeypatch.setattr(liquidez, "leer_europa", europa)
+    monkeypatch.setattr(liquidez, "leer_china", china)
+    monkeypatch.setattr(liquidez, "leer_cambios", lambda: {"euro": 1.1, "yuan": 7.0})
+    monkeypatch.setattr(liquidez, "leer_credito", credito)
     pos = pd.DataFrame({"Mercado": list(sentimiento.CONTRATOS.values()), "Compradores": 62.0,
                         "Vendedores": 38.0, "Percentil": 95.0, "Grandes": 40.0, "Percentil grandes": 20.0,
                         "Fecha": pd.Timestamp("2026-12-22")})
@@ -168,3 +174,5 @@ def test_modulo_4_con_todas_las_fuentes(app, monkeypatch):
     next(b for b in app.button if "Revisar el clima" in b.label).click().run()
     assert not app.exception and "No respondieron" not in textos(app)
     assert "muy compradores en Bitcoin" in textos(app)
+    assert "A qué prestar atención hoy" in textos(app) and "Cuidado con" in textos(app)
+    assert any("M2 global" in str(d.value) for d in app.dataframe)
