@@ -78,7 +78,7 @@ def escanear(activos: list[Activo], temporalidad: str, avance: Callable[[float],
                 "Símbolo": a.simbolo, "Nombre": a.nombre, "Grupo": a.grupo,
                 "Precio": r["precio"],
                 "Día %": None if temporalidad == "1w" else r["dia"], "Semana %": r["semana"],
-                "RSI": r["rsi"], "Aviso": r["tipo"], "Fuerza": r["fuerza"], "Motivo": r["motivo"],
+                "RSI": r["rsi"], "Candidato": r["tipo"], "Motivo": r["motivo"], "Fuerza": r["fuerza"],
                 "Última vela": df.index[-1],
             })
         avance((n + 1) / len(lotes))
@@ -98,7 +98,12 @@ FORMATO = {
     "Día %": st.column_config.NumberColumn(format="%+.1f"),
     "Semana %": st.column_config.NumberColumn(format="%+.1f"),
     "RSI": st.column_config.NumberColumn(format="%.0f"),
-    "Motivo": st.column_config.TextColumn(width="large"),
+    "Nombre": st.column_config.TextColumn(width=170),
+    "Candidato": st.column_config.TextColumn(width=85),
+    "Motivo": st.column_config.TextColumn(
+        width=240, help="Muy vendida: RSI de 30 o menos. Muy comprada: RSI de 70 o más. "
+                        "Divergencia: el precio y el RSI van en direcciones contrarias; entre "
+                        "paréntesis, hace cuántas velas. ✓: el Squeeze Momentum lo confirma."),
     "Fuerza": st.column_config.NumberColumn(
         help="Sirve para ordenar: suma puntos por RSI extremo y por divergencia. "
              "No es una probabilidad de ganar."),
@@ -182,7 +187,7 @@ def mostrar_radar(grafico: Callable[[str, str, str], None]) -> None:
                    "después de agregar o quitar activos.")
     else:
         parte = tabla if vista == "Todos" else tabla[tabla["Grupo"] == vista]
-        avisos = parte[parte["Aviso"] != ""]
+        avisos = parte[parte["Candidato"] != ""]
 
     base = f"radar_{res['hora'].value}_{vista}_{len(parte)}"
     if avisos.empty:
@@ -197,7 +202,7 @@ def mostrar_radar(grafico: Callable[[str, str, str], None]) -> None:
                 _tabla(avisos.iloc[CUANTOS_PRIMERO:], base + "_resto")
     if vista != OBSERVACION and len(parte) > len(avisos):
         with st.expander(f"Ver los {len(parte) - len(avisos)} activos sin aviso"):
-            _tabla(parte[parte["Aviso"] == ""], base + "_sin")
+            _tabla(parte[parte["Candidato"] == ""], base + "_sin")
 
     elegido = st.session_state.get("radar_elegido")
     if elegido in universo:

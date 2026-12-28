@@ -59,7 +59,7 @@ def test_divergencia_no_cambia_el_pasado():
 
 def test_analizar_no_da_orden_y_explica_el_motivo():
     r = ind.analizar(velas(np.linspace(100, 60, 80)))
-    assert r["tipo"] == "Candidato alcista" and "RSI en 0" in r["motivo"]
+    assert r["tipo"] == "Alcista" and "Muy vendida" in r["motivo"]
     assert ind.analizar(velas(azar(20))) is None
 
 

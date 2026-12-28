@@ -97,23 +97,21 @@ def analizar(df: pd.DataFrame, bajo: float = 30, alto: float = 70) -> dict | Non
     motivos = []
     if ultimo <= bajo:
         alza += 1 + (ultimo <= bajo - 5) + (ultimo <= bajo - 10)
-        motivos.append(f"RSI en {ultimo:.0f}, muy vendida")
+        motivos.append("Muy vendida")
     elif ultimo >= alto:
         baja += 1 + (ultimo >= alto + 5) + (ultimo >= alto + 10)
-        motivos.append(f"RSI en {ultimo:.0f}, muy comprada")
+        motivos.append("Muy comprada")
     if div:
         puntos = 2 + div["confirmada"]
-        extra = " (Squeeze lo confirma)" if div["confirmada"] else ""
+        motivos.append(f"Divergencia ({div['velas']} velas)" + (" ✓" if div["confirmada"] else ""))
         if div["alcista"]:
             alza += puntos
-            motivos.append(f"Divergencia alcista hace {div['velas']} velas{extra}")
         else:
             baja += puntos
-            motivos.append(f"Divergencia bajista hace {div['velas']} velas{extra}")
     if alza and baja:
         tipo = "Mixto"
     else:
-        tipo = "Candidato alcista" if alza else "Candidato bajista" if baja else ""
+        tipo = "Alcista" if alza else "Bajista" if baja else ""
     return {
         "precio": float(df["Close"].iloc[-1]),
         "dia": cambio_pct(df["Close"], 1),

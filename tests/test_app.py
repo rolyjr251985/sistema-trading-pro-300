@@ -29,7 +29,7 @@ def test_radar_y_ficha(app, yahoo_falso):
     res = app.session_state["radar"]
     assert len(res["tabla"]) > 550 and res["sin_datos"] == ["MSFT"]
     assert res["tabla"]["Fuerza"].is_monotonic_decreasing
-    assert not res["tabla"]["Aviso"].str.contains("COMPRA|VENTA").any()
+    assert not res["tabla"]["Candidato"].str.contains("COMPRA|VENTA").any()
 
     app.session_state["radar_elegido"] = "NVDA"
     app.run()
