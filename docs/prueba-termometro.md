@@ -13,12 +13,19 @@ Hechas el 27/12/2026 con precios de Yahoo ajustados por dividendos y divisiones.
 
 Los puntos se fijaron antes de medir y no se cambiaron después. Ninguna fila es una ventaja demostrada.
 
-## Media de 200 semanal (unas 500 acciones, desde 1990, 13 semanas después)
-| Caso | Casos | Terminó más arriba | Frente a la lista | Cayó 10 % o más antes |
-|---|---|---|---|---|
-| La toca viniendo de más de 20 % arriba | 2,678 | 67 % | -0.26 % | 46 % |
-| La toca y confirma con vela alcista | 2,259 | 61 % | -1.55 % | 43 % |
-| Cualquier semana sobre la media, con la media subiendo | 443,408 | 62 % | -0.18 % | 34 % |
+## Volver a la media de 100 o de 200 (unas 500 acciones, tendencia alcista)
+Diario desde 2017, 20 sesiones después; semanal desde los años 80, 13 semanas después; mensual, 6 meses después. Entre paréntesis, diferencia frente al promedio de la lista en las mismas fechas y número de casos.
+
+| Gráfico y media | Al tocarla | Al confirmar | Confirmar + divergencia | Confirmar + sobreventa | Cualquier momento |
+|---|---|---|---|---|---|
+| Diario, 100 | 57 % (-0.07; 6,756) | 57 % (-0.25; 6,378) | 59 % (+0.25; 821) | 53 % (-0.67; 1,142) | 57 % |
+| Diario, 200 | 54 % (-0.36; 4,765) | 56 % (-0.18; 4,443) | 58 % (+0.23; 809) | 54 % (-0.20; 1,591) | 57 % |
+| Semanal, 100 | 65 % (-0.06; 5,247) | 61 % (-1.05; 4,810) | 53 % (-1.88; 258) | 64 % (-3.08; 306) | 62 % |
+| Semanal, 200 | 65 % (-0.61; 3,204) | 63 % (-1.35; 2,834) | 62 % (-1.42; 289) | 63 % (-2.24; 620) | 62 % |
+| Mensual, 100 | 67 % (-0.45; 1,024) | 67 % (-0.96; 796) | 76 % (+4.80; 21) | 75 % (+5.46; 16) | 66 % |
+| Mensual, 200 | 70 % (+1.43; 349) | 64 % (-1.59; 274) | 75 % (+5.54; 12) | 70 % (+2.31; 40) | 66 % |
+
+Ninguna combinación tiene una ventaja demostrada. Lo bajista no se midió con esta regla. Los parámetros se fijaron antes de medir.
 
 ## Límites
 Solo empresas que existen hoy, así que los resultados salen mejores de lo que fueron. Sin comisiones, sin stops ni salidas.

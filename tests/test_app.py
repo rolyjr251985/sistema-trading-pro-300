@@ -127,11 +127,17 @@ def test_modulo_6_termometro(app):
     next(b for b in app.button if "Medir la temperatura" in b.label).click().run()
     assert not app.exception
     t = textos(app)
-    assert "Más calientes para compra" in t and "Más calientes para venta" in t and "Bitcoin" in t
+    assert "Para compra" in t and "Para venta" in t and "Bitcoin" in t and "Clima de la bolsa" in t
+    assert not app.session_state["urgente"]["zonas"].empty
+    for grafico in ("Diario", "Mensual"):
+        app.selectbox(key="urgente_grafico").set_value(grafico).run()
+        assert not app.exception
+    app.selectbox(key="urgente_senal").set_value("Con alguna señal").run()
+    assert not app.exception
     res = app.session_state["urgente"]
-    assert len(res["tabla"]) > 550 and res["termometro"]["Puntos"].is_monotonic_decreasing
+    assert len(res["tabla"]) > 550 and res["termometro"].groupby("_lado")["Puntos"].apply(lambda p: p.is_monotonic_decreasing).all()
     assert res["termometro"]["Puntos"].min() >= 3
-    assert all(len(d.value) <= 10 for d in app.dataframe[:2])
+    assert all(len(d.value) <= 10 for d in app.dataframe[:3])
     app.toggle(key="urgente_criptos").set_value(True).run()
     assert not app.exception
 

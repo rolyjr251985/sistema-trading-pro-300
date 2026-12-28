@@ -12,7 +12,7 @@ NY = "America/New_York"
 COLUMNAS = ["Open", "High", "Low", "Close", "Volume"]
 RESUMEN = {"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volume": "sum"}
 # temporalidad: (intervalo que se pide, historia que se pide)
-PEDIDO = {"1h": ("1h", "3mo"), "4h": ("1h", "6mo"), "1d": ("1d", "1y"), "1w": ("1wk", "5y"),
+PEDIDO = {"1h": ("1h", "3mo"), "4h": ("1h", "6mo"), "1d": ("1d", "2y"), "1w": ("1wk", "5y"),
           "1mo": ("1mo", "max")}
 TAMANO_LOTE = 100
 # Yahoo entrega los precios de la bolsa con unos 15 minutos de retraso.

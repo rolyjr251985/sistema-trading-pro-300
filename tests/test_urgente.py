@@ -3,7 +3,8 @@ import pandas as pd
 import pytest
 
 from radar.indicadores import posicion_medias, revisar_temporalidad
-from radar.urgente import REBOTO, ROMPIO, TOCANDO, media_200_semanal, nivel, puntuar
+from radar.urgente import (CONFIRMO, ESCAPO, ROMPIO, VIGILAR, nivel, plan, puntuar, sin_repetidos,
+                           zona_media)
 
 
 def vista(**k):
@@ -48,21 +49,49 @@ def test_posicion_medias():
     assert posicion_medias(c[::-1])["estructura"] == "bajista" and posicion_medias(c.head(203)) is None
 
 
-def semanas(final):
-    c = np.concatenate([100 * 1.01 ** np.arange(240), final])
+def semanas(final, signo=1):
+    c = np.concatenate([100 * (1 + .01 * signo) ** np.arange(240), final])
     s = pd.Series(c, index=pd.date_range("2021-01-04", periods=len(c), freq="W-MON"))
     return pd.DataFrame({"Open": s, "High": s * 1.01, "Low": s * .99, "Close": s, "Volume": 1e6})
 
 
-def test_media_200_semanal():
-    media = semanas([])["Close"].tail(200).mean()
-    estado = lambda *f: (media_200_semanal(semanas([x * media for x in f])) or {}).get("estado")  # noqa: E731
-    assert estado(1.4, 1.02) == TOCANDO
-    assert estado(1.4, 1.02, 1.2) == REBOTO
-    assert estado(1.4, 1.02, .85) == ROMPIO
-    assert estado(1.4, 1.3) is None  # no llegó a tocarla
-    assert estado(1.02, *[1.5] * 5) is None  # la tocó hace demasiado
-    assert media_200_semanal(semanas([]).tail(150)) is None
+def zona(*factores, signo=1, n=200):
+    media = semanas([], signo)["Close"].tail(n).mean()
+    df = semanas([x * media for x in factores], signo)
+    return zona_media(df, "1w", n, revisar_temporalidad(df))
+
+
+def test_zona_media_estados():
+    assert zona(1.4, 1.02)["estado"] == VIGILAR
+    assert zona(1.4, 1.02, 1.1)["estado"] == CONFIRMO
+    assert zona(1.4, 1.02, .85)["estado"] == ROMPIO
+    assert zona(1.4, 1.3) is None  # no llegó a tocarla
+    assert zona(1.02, *[1.5] * 5) is None  # la tocó hace demasiado
+    z = zona(1.4, 1.02, 1.1)
+    assert z["alza"] and z["anula"] < z["media"] * 1.02 < z["confirma"] and z["velas"] == 1
+
+
+def test_zona_media_bajista_es_al_reves():
+    z = zona(.7, .98, signo=-1)
+    assert not z["alza"] and z["anula"] > z["confirma"]
+
+
+def test_zona_media_necesita_historia():
+    df = semanas([]).tail(210)
+    assert zona_media(df, "1w", 200, revisar_temporalidad(df)) is None
+
+
+def test_plan_se_escapo():
+    c = pd.Series([100.0] * 30 + [101, 103, 106, 110], index=pd.bdate_range("2026-01-01", periods=34))
+    df = pd.DataFrame({"Open": c, "High": c + .5, "Low": c - .5, "Close": c, "Volume": 1.0})
+    assert plan(df, True, 10)["estado"] == ESCAPO
+
+
+def test_sin_repetidos():
+    t = pd.DataFrame({"Símbolo": ["YM=F", "NVDA", "^DJI", "DIA"], "Nombre": ["Futuro Dow", "NVIDIA", "Dow", "ETF"]})
+    r = sin_repetidos(t)
+    assert r["Símbolo"].tolist() == ["YM=F", "NVDA"]
+    assert r["Nombre"].tolist() == ["Futuro Dow (también ^DJI, DIA)", "NVIDIA"]
 
 
 def test_revisar_temporalidad_trae_lo_nuevo():

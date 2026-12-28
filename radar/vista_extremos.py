@@ -12,7 +12,7 @@ from .vista import (CUANTOS_PRIMERO, avisar_faltantes, con_observacion, elegir_u
                     leer_observacion, mostrar_detalle, por_lotes, se_negocia_poco, tabla_con_clic)
 
 TEMPORALIDADES = {"1 hora": "1h", "4 horas": "4h", "Diario": "1d", "Semanal": "1w"}
-CORTO = {"1h": "1H", "4h": "4H", "1d": "1D", "1w": "1S"}
+CORTO = {"1h": "1H", "4h": "4H", "1d": "1D", "1w": "1S", "1mo": "1M"}
 VISTAS = {
     "Todo": lambda t: t["Sobrecompra / Sobreventa"].ne("") | t["Divergencia"].ne(""),
     "Extremo + divergencia": lambda t: (t["Sobrecompra / Sobreventa"].ne("")
