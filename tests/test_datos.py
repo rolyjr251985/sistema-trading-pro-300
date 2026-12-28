@@ -60,3 +60,13 @@ def test_lote_reintenta_y_avisa(yahoo_falso, monkeypatch):
     yahoo_falso["caido"] = True
     with pytest.raises(datos.ErrorDescarga):
         datos.descargar_lote(["NVDA"], "1d")
+
+
+def test_la_sesion_del_domingo_no_esta_cerrada():
+    """Yahoo pone fecha de domingo a la vela diaria de futuros que cierra el lunes."""
+    df = pd.DataFrame({"Close": [1.0, 2.0]}, index=pd.DatetimeIndex(["2026-12-24", "2026-12-27"]))
+    domingo = pd.Timestamp("2026-12-28T03:50", tz="UTC")
+    lunes = pd.Timestamp("2026-12-28T23:00", tz="UTC")
+    assert len(datos.solo_cerradas(df, "1d", "futuro", domingo)) == 1
+    assert len(datos.solo_cerradas(df, "1d", "futuro", lunes)) == 2
+    assert len(datos.solo_cerradas(df, "1d", "cripto", domingo)) == 2

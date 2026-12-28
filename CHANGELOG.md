@@ -3,6 +3,7 @@
 ## Módulo 4: clima del mercado y sentimiento (diciembre de 2026)
 - Compradores contra vendedores con posiciones reales en futuros y opciones, leídas con opinión contraria.
 - Avisos de "ojo, puede pasar esto" con VIX, dólar, petróleo, oro, bonos y amplitud del mercado.
+- Los domingos por la noche, la vela diaria de futuros ya no se toma como cerrada (todos los módulos).
 - Se quitó el conteo de velas verdes y rojas, que no medía compradores ni vendedores.
 
 ## Arreglo al publicar (diciembre de 2026)

@@ -58,7 +58,10 @@ def fin_de_vela(inicio: pd.DatetimeIndex, temporalidad: str, mercado: str) -> pd
     if temporalidad == "1w":
         return inicio + pd.Timedelta(days=6 if mercado == "cripto" else 4) + cierre_dia
     if temporalidad == "1d":
-        return inicio.normalize() + cierre_dia
+        dia = inicio.normalize()
+        if mercado != "cripto":  # la sesión que abre el domingo por la noche cierra el lunes
+            dia = dia.where(dia.day_of_week != 6, dia + pd.Timedelta(days=1))
+        return dia + cierre_dia
     fin = inicio + pd.Timedelta(hours=1 if temporalidad == "1h" else 4)
     if mercado == "bolsa":
         tope = inicio.normalize() + cierre_dia

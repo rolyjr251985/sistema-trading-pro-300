@@ -137,7 +137,7 @@ def _compradores(res: dict) -> None:
             "Comparado con 3 años": st.column_config.ProgressColumn(
                 format="%.0f", min_value=0, max_value=100,
                 help="0: nunca habían comprado tan poco. 100: nunca habían comprado tanto.")})
-        st.caption(f"Datos oficiales de la CFTC del martes {pos['Fecha'].max():%d/%m/%Y}; salen una vez por "
+        st.caption(f"Datos oficiales de la CFTC con fecha {pos['Fecha'].max():%d/%m/%Y}; salen una vez por "
                    "semana. En cada contrato hay un comprador y un vendedor: aquí se ve de qué lado están los "
                    "pequeños y los grandes fondos.")
     op = res["opciones"]
