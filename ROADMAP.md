@@ -6,7 +6,7 @@
 
 ## Módulos
 - [x] 1 Radar, 2 Extremos, 3 Confluencia, 4 Clima y sentimiento
-- [ ] 5 Informe de un activo (en la app de prueba, falta la aprobación de Rolando)
+- [x] 5 Informe de un activo
 - [ ] 6 Opciones
 - [ ] 7 Atención urgente: termómetro de las señales más fuertes
 - [ ] Calificación institucional, en un módulo aparte
