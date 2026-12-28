@@ -11,11 +11,18 @@ materias primas y criptomonedas. **Solo informa:** no envía órdenes ni se cone
 - La "Fuerza" solo sirve para ordenar. **No es una probabilidad y todavía no se ha probado con datos históricos.**
 - La lista "En observación" se guarda en la dirección de la página.
 
+## Módulo 2: Extremos, divergencias y trivergencias
+- Mira las temporalidades que elijas (1H, 4H, diario, semanal) en todo el mercado o solo en los avisos del radar.
+- Sobreventa: RSI de 30 o menos. Sobrecompra: RSI de 70 o más.
+- Divergencia: la misma del radar. "Volumen confirma" indica que el MFI también se separa del precio.
+- Trivergencia: al menos 3 de 4 indicadores (RSI, MACD, Squeeze Momentum y MFI) entre los mismos dos giros. Los cuatro salen del mismo precio, así que no son pruebas independientes.
+- Con precios al azar, cada temporalidad dio extremo en el 9 %, divergencia en el 10 % y trivergencia en el 7 % de los casos. Falta probarlo con datos históricos.
+
 ## Carpetas
 | Ruta | Contenido |
 |---|---|
-| `app.py` | Pantalla principal y módulos 2 a 7 |
-| `radar/` | Módulo 1 y ficha de cada activo |
+| `app.py` | Pantalla principal y módulos 3 a 7 |
+| `radar/` | Módulos 1 y 2, y ficha de cada activo |
 | `data/` | Listas de activos y descripciones en español |
 | `scripts/actualizar_universo.py` | Actualiza la lista de acciones |
 | `tests/` | Pruebas automáticas, con precios falsos |
@@ -31,4 +38,4 @@ Pruebas: `pip install pytest` y luego `pytest`.
 - Los datos son de Yahoo Finance a través de `yfinance`: no es un servicio oficial, es para uso personal y puede fallar.
 - La lista de acciones es una foto de una fecha. Conviene actualizarla cada mes. Las 10 criptos y los ETFs se cambian a mano en `data/otros_activos.csv`.
 - No incluye sociedades limitadas (como MPLX), empresas de menos de 5 dólares ni algunas extranjeras (como AMX o ITUB).
-- Los módulos 2, 3, 6 y 7 siguen usando la lista de activos antigua.
+- Los módulos 3, 6 y 7 siguen usando la lista de activos antigua.

@@ -43,6 +43,28 @@ def squeeze_momentum(df: pd.DataFrame, n: int = 20) -> pd.Series:
     return regresion_final(fuente.dropna(), n).reindex(df.index)
 
 
+def macd(cierre: pd.Series) -> pd.Series:
+    """Línea MACD (12, 26)."""
+    return ema(cierre, 12) - ema(cierre, 26)
+
+
+def mfi(df: pd.DataFrame, periodo: int = 14) -> pd.Series:
+    """Money Flow Index: parecido al RSI, pero cuenta el volumen. Vacío si no hay volumen."""
+    tipico = (df["High"] + df["Low"] + df["Close"]) / 3
+    dinero = tipico * df["Volume"]
+    cambio = tipico.diff()
+    entra = dinero.where(cambio > 0, 0.0).rolling(periodo).sum()
+    sale = dinero.where(cambio < 0, 0.0).rolling(periodo).sum()
+    total = entra + sale
+    return 100 * entra / total.where(total > 0)
+
+
+def volumen_relativo(df: pd.DataFrame, n: int = 20) -> float | None:
+    """Volumen de la última vela frente al promedio de las `n` anteriores (1 = normal)."""
+    normal = df["Volume"].iloc[-n - 1:-1].mean()
+    return float(df["Volume"].iloc[-1] / normal) if normal > 0 else None
+
+
 def _pivotes(valores: np.ndarray, minimos: bool, k: int = PIVOTE) -> list[int]:
     """Posiciones que son el punto más bajo (o más alto) entre `k` velas a cada lado."""
     v = valores if minimos else -valores
@@ -75,8 +97,35 @@ def divergencia(df: pd.DataFrame, rsi_s: pd.Series, mom: pd.Series, reciente: in
                 "alcista": alcista,
                 "confirmada": bool(signo * (m[b] - m[a]) > 0),
                 "velas": len(r) - 1 - b,
+                "giros": (a, b),
             })
     return min(halladas, key=lambda d: d["velas"]) if halladas else None
+
+
+def revisar_temporalidad(df: pd.DataFrame, bajo: float = 30, alto: float = 70) -> dict | None:
+    """RSI, extremo y divergencia de una temporalidad, con los indicadores que la muestran.
+
+    Parte de la misma divergencia del RSI que usa el radar y mira si MACD, Squeeze y MFI
+    también se separan del precio entre esos mismos dos giros.
+    """
+    if df is None or len(df) < VELAS_MINIMAS:
+        return None
+    r, mom = rsi(df["Close"]), squeeze_momentum(df)
+    ultimo = float(r.iloc[-1])
+    extremo = "Sobreventa" if ultimo <= bajo else "Sobrecompra" if ultimo >= alto else ""
+    salida = {"rsi": ultimo, "extremo": extremo, "divergencia": None,
+              "volumen": volumen_relativo(df)}
+    div = divergencia(df, r, mom)
+    if div:
+        a, b = div["giros"]
+        signo = 1 if div["alcista"] else -1
+        otros = {"MACD": macd(df["Close"]), "Squeeze": mom, "MFI": mfi(df)}
+        coinciden = ["RSI"] + [n for n, x in otros.items()
+                               if signo * (x.iloc[b] - x.iloc[a]) > 0]
+        salida["divergencia"] = {"alcista": div["alcista"], "velas": div["velas"],
+                                 "indicadores": coinciden, "triple": len(coinciden) >= 3,
+                                 "volumen": "MFI" in coinciden}
+    return salida
 
 
 def cambio_pct(cierre: pd.Series, dias: int) -> float | None:

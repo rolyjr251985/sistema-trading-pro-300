@@ -10,6 +10,7 @@ from radar import indicadores as ind_radar
 from radar.datos import velas_4h
 from radar.universo import tipo_mercado
 from radar.vista import mostrar_ficha, mostrar_radar
+from radar.vista_extremos import mostrar_extremos
 
 # =========================================================================
 # CONFIGURACIÓN DE PÁGINA Y ESTILOS VISUALES
@@ -1444,7 +1445,7 @@ modulo = st.sidebar.radio(
     "Selecciona un Módulo:",
     [
         "1. 📡 Radar del Mercado",
-        "2. ⚡ Detector de Divergencias & Extremos",
+        "2. ⚡ Extremos, Divergencias y Trivergencias",
         "3. 🎯 Confluencia Multitemporal & Gráfico Pro",
         "4. 🌡️ Termómetro de Sentimiento (CNN & Cripto)",
         "5. 🔎 Búsqueda de Activo Individual",
@@ -1480,73 +1481,10 @@ if modulo == "1. 📡 Radar del Mercado":
     mostrar_radar(mostrar_grafico_institucional)
 
 # =========================================================================
-# MÓDULO 2: DETECTOR DE DIVERGENCIAS & SOBRECOMPRA/SOBREVENTA
+# MÓDULO 2: EXTREMOS, DIVERGENCIAS Y TRIVERGENCIAS (radar/vista_extremos.py)
 # =========================================================================
-elif modulo == "2. ⚡ Detector de Divergencias & Extremos":
-    st.subheader("⚡ Detector de Divergencias y Extremos (4H, 1D y 1W)")
-    col_2a, col_2b = st.columns(2)
-    with col_2a:
-        seg_m2 = st.selectbox("Segmento a escanear:", ["Todo (Top 10 Cripto + Bolsa EE. UU.)", "Solo Bolsa EE. UU.", "Solo Top 10 Criptomonedas"], index=0, key="seg_m2")
-    with col_2b:
-        limite_m2 = st.slider("Activos a analizar:", 15, len(lista_tickers), min(120, len(lista_tickers)), key="lim_m2")
-
-    base_m2 = lista_bolsa_300 if seg_m2 == "Solo Bolsa EE. UU." else (lista_top10_criptos if seg_m2 == "Solo Top 10 Criptomonedas" else lista_tickers)
-
-    if st.button("⚡ Escanear Extremos y Confluencias"):
-        triple_conf, ext_1d, ext_1w = [], [], []
-        prog2 = st.progress(0)
-        sub2 = base_m2[:limite_m2]
-
-        for i, tk in enumerate(sub2):
-            d4 = calcular_indicadores(descargar_datos(tk, "4h", "1mo"))
-            d1 = calcular_indicadores(descargar_datos(tk, "1d", "3mo"))
-            dw = calcular_indicadores(descargar_datos(tk, "1w", "1y"))
-
-            r4 = extraer_valor_seguro(d4["RSI"]) if d4 is not None else 50.0
-            r1 = extraer_valor_seguro(d1["RSI"]) if d1 is not None else 50.0
-            rw = extraer_valor_seguro(dw["RSI"]) if dw is not None else 50.0
-            precio = extraer_valor_seguro(d1["Close"]) if d1 is not None else 0.0
-
-            fila = {
-                "Símbolo": tk,
-                "Activo": diccionario_activos[tk],
-                "Precio": round(precio, 2),
-                "RSI 4H": round(r4, 1),
-                "RSI 1D": round(r1, 1),
-                "RSI 1W": round(rw, 1)
-            }
-
-            if (r4 <= 30 and r1 <= 30 and rw <= 30) or (r4 >= 70 and r1 >= 70 and rw >= 70):
-                triple_conf.append(fila)
-            if r1 <= 30 or r1 >= 70:
-                ext_1d.append(fila)
-            if rw <= 30 or rw >= 70:
-                ext_1w.append(fila)
-
-            prog2.progress((i + 1) / max(len(sub2), 1))
-        prog2.empty()
-
-        st.session_state["m2_triple"] = pd.DataFrame(triple_conf)
-        st.session_state["m2_1d"] = pd.DataFrame(ext_1d)
-        st.session_state["m2_1w"] = pd.DataFrame(ext_1w)
-
-    if "m2_1d" in st.session_state:
-        st.markdown("### 🔥 Triple Confluencia (4H + 1D + 1W)")
-        st.dataframe(st.session_state["m2_triple"], width="stretch")
-
-        st.markdown("### 📅 Extremos en Gráfico Diario (1D)")
-        st.dataframe(st.session_state["m2_1d"], width="stretch")
-
-        st.markdown("### 🗓️ Extremos en Gráfico Semanal (1W)")
-        st.dataframe(st.session_state["m2_1w"], width="stretch")
-
-        frames_m2 = [st.session_state["m2_triple"], st.session_state["m2_1d"], st.session_state["m2_1w"]]
-        no_vacios = [f for f in frames_m2 if not f.empty]
-        todos_m2 = pd.concat(no_vacios).drop_duplicates(subset=["Símbolo"]) if no_vacios else pd.DataFrame()
-        if not todos_m2.empty:
-            sel_m2 = st.selectbox("Ver gráfico de activo detectado:", todos_m2["Símbolo"].tolist())
-            if sel_m2:
-                mostrar_grafico_institucional(sel_m2, diccionario_activos[sel_m2], intervalo="1d")
+elif modulo == "2. ⚡ Extremos, Divergencias y Trivergencias":
+    mostrar_extremos(mostrar_grafico_institucional)
 
 # =========================================================================
 # MÓDULO 3: CONFLUENCIA MULTITEMPORAL & GRÁFICO PRO

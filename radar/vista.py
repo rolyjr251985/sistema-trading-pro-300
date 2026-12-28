@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import time
 from datetime import date
-from typing import Callable
+from typing import Callable, Iterator
 
 import pandas as pd
 import streamlit as st
@@ -44,52 +44,62 @@ def _lote(simbolos: tuple[str, ...], temporalidad: str) -> dict[str, pd.DataFram
     return datos.descargar_lote(list(simbolos), temporalidad)
 
 
-def escanear(activos: list[Activo], temporalidad: str, avance: Callable[[float], None]) -> dict:
-    """Revisa los activos y dice también cuáles no pudo revisar."""
-    filas, sin_datos, poca_historia, poco_volumen = [], [], [], []
+def por_lotes(activos: list[Activo], temporalidad: str, avance: Callable[[float], None],
+              estado: dict) -> Iterator[tuple[Activo, pd.DataFrame | None]]:
+    """Descarga los activos por partes y entrega sus velas (None si no llegaron)."""
     por_mercado: dict[str, list[Activo]] = {}
     for a in activos:
         por_mercado.setdefault(a.mercado, []).append(a)
     # Cada mercado va aparte porque sus horarios son distintos.
     lotes = [lista[i:i + datos.TAMANO_LOTE] for lista in por_mercado.values()
              for i in range(0, len(lista), datos.TAMANO_LOTE)]
-    fallos_seguidos = 0
     for n, lote in enumerate(lotes):
         velas = {}
-        if fallos_seguidos < 2:  # si Yahoo está bloqueando, insistir lo empeora
+        if estado.get("fallos", 0) < 2:  # si Yahoo está bloqueando, insistir lo empeora
             try:
                 velas = _lote(tuple(a.simbolo for a in lote), temporalidad)
-                fallos_seguidos = 0
+                estado["fallos"] = 0
             except Exception:
-                fallos_seguidos += 1
+                estado["fallos"] = estado.get("fallos", 0) + 1
         for a in lote:
-            df = velas.get(a.simbolo)
-            if df is None:
-                sin_datos.append(a.simbolo)
-                continue
-            if (a.grupo == ACCIONES and temporalidad != "1w"
-                    and datos.dinero_diario(df) < VOLUMEN_MINIMO):
-                poco_volumen.append(a.simbolo)
-                continue
-            r = indicadores.analizar(df)
-            if r is None:
-                poca_historia.append(a.simbolo)
-                continue
-            filas.append({
-                "Símbolo": a.simbolo, "Nombre": a.nombre, "Grupo": a.grupo,
-                "Precio": r["precio"],
-                "Día %": None if temporalidad == "1w" else r["dia"], "Semana %": r["semana"],
-                "RSI": r["rsi"], "Candidato": r["tipo"], "Motivo": r["motivo"], "Fuerza": r["fuerza"],
-                "Última vela": df.index[-1],
-            })
+            yield a, velas.get(a.simbolo)
         avance((n + 1) / len(lotes))
+
+
+def se_negocia_poco(a: Activo, df: pd.DataFrame, temporalidad: str) -> bool:
+    return (a.grupo == ACCIONES and temporalidad != "1w"
+            and datos.dinero_diario(df) < VOLUMEN_MINIMO)
+
+
+def escanear(activos: list[Activo], temporalidad: str, avance: Callable[[float], None]) -> dict:
+    """Revisa los activos y dice también cuáles no pudo revisar."""
+    filas, sin_datos, poca_historia, poco_volumen = [], [], [], []
+    estado: dict = {}
+    for a, df in por_lotes(activos, temporalidad, avance, estado):
+        if df is None:
+            sin_datos.append(a.simbolo)
+            continue
+        if se_negocia_poco(a, df, temporalidad):
+            poco_volumen.append(a.simbolo)
+            continue
+        r = indicadores.analizar(df)
+        if r is None:
+            poca_historia.append(a.simbolo)
+            continue
+        filas.append({
+            "Símbolo": a.simbolo, "Nombre": a.nombre, "Grupo": a.grupo,
+            "Precio": r["precio"],
+            "Día %": None if temporalidad == "1w" else r["dia"], "Semana %": r["semana"],
+            "RSI": r["rsi"], "Candidato": r["tipo"], "Motivo": r["motivo"], "Fuerza": r["fuerza"],
+            "Última vela": df.index[-1],
+        })
     tabla = pd.DataFrame(filas)
     if not tabla.empty:
         tabla["_extremo"] = (tabla["RSI"] - 50).abs()
         tabla = (tabla.sort_values(["Fuerza", "_extremo"], ascending=False)
                  .drop(columns="_extremo").reset_index(drop=True))
     return {"tabla": tabla, "sin_datos": sin_datos, "poca_historia": poca_historia,
-            "poco_volumen": poco_volumen, "bloqueado": fallos_seguidos >= 2,
+            "poco_volumen": poco_volumen, "bloqueado": estado.get("fallos", 0) >= 2,
             "temporalidad": temporalidad, "hora": pd.Timestamp.now(tz="America/Chicago")}
 
 
@@ -112,20 +122,22 @@ FORMATO = {
 }
 
 
-def _al_elegir(clave: str, simbolos: list[str]) -> None:
+def _al_elegir(clave: str, simbolos: list[str], destino: str) -> None:
     filas = st.session_state[clave].selection.rows
     if filas:
-        st.session_state["radar_elegido"] = simbolos[filas[0]]
+        st.session_state[destino] = simbolos[filas[0]]
 
 
-def _tabla(df: pd.DataFrame, clave: str) -> None:
+def tabla_con_clic(df: pd.DataFrame, clave: str, destino: str = "radar_elegido",
+                   formato: dict | None = None) -> None:
+    """Tabla en la que hacer clic en una fila guarda su símbolo en `destino`."""
     simbolos = df["Símbolo"].tolist()
     st.dataframe(df.drop(columns="Grupo"), hide_index=True, width="stretch",
-                 column_config=FORMATO, key=clave, selection_mode="single-row",
-                 on_select=lambda: _al_elegir(clave, simbolos))
+                 column_config=formato or FORMATO, key=clave, selection_mode="single-row",
+                 on_select=lambda: _al_elegir(clave, simbolos, destino))
 
 
-def _avisar_faltantes(res: dict) -> None:
+def avisar_faltantes(res: dict) -> None:
     if res["bloqueado"]:
         st.error("Yahoo Finance dejó de responder, probablemente por demasiadas consultas. "
                  "Espera unos minutos y vuelve a escanear. Los resultados están incompletos.")
@@ -140,6 +152,33 @@ def _avisar_faltantes(res: dict) -> None:
                     st.write(f"**{texto} ({len(simbolos)}):** {', '.join(simbolos)}")
 
 
+def elegir_universo(clave: str) -> list[Activo]:
+    """Controles para elegir grupos y acciones. Lo que está en observación se incluye siempre."""
+    c1, c2 = st.columns([2, 1])
+    elegidos = c1.multiselect("Grupos", grupos(), default=grupos(), key=f"{clave}_grupos")
+    cuales = OPCIONES_ACCIONES[c2.selectbox("Acciones", list(OPCIONES_ACCIONES),
+                                            disabled=ACCIONES not in elegidos,
+                                            key=f"{clave}_acciones")]
+    return con_observacion(seleccionar(elegidos, cuales))
+
+
+def con_observacion(activos: list[Activo]) -> list[Activo]:
+    universo, ya = cargar_universo(), {a.simbolo for a in activos}
+    return activos + [universo[s] for s in leer_observacion() if s in universo and s not in ya]
+
+
+def mostrar_detalle(simbolo: str, temporalidad: str,
+                    grafico: Callable[[str, str, str], None]) -> None:
+    """Nombre, botón de observación, gráfico y ficha del activo elegido."""
+    a = cargar_universo()[simbolo]
+    c1, c2 = st.columns([3, 1])
+    c1.markdown(f"### {a.nombre} ({a.simbolo})")
+    c2.button("Quitar de observación" if simbolo in leer_observacion() else "⭐ Poner en observación",
+              on_click=cambiar_observacion, args=(simbolo,))
+    grafico(simbolo, a.nombre, temporalidad)
+    mostrar_ficha(simbolo)
+
+
 # ---------------------------------------------------------------- Pantalla del radar
 def mostrar_radar(grafico: Callable[[str, str, str], None]) -> None:
     st.subheader("📡 Radar del mercado")
@@ -147,16 +186,8 @@ def mostrar_radar(grafico: Callable[[str, str, str], None]) -> None:
              "No dice comprar ni vender.")
 
     observacion = leer_observacion()
-    c1, c2, c3 = st.columns([1, 2, 1])
-    temporalidad = TEMPORALIDADES[c1.selectbox("Temporalidad", list(TEMPORALIDADES))]
-    elegidos = c2.multiselect("Grupos", grupos(), default=grupos())
-    cuales = OPCIONES_ACCIONES[c3.selectbox("Acciones", list(OPCIONES_ACCIONES),
-                                            disabled=ACCIONES not in elegidos)]
-    universo = cargar_universo()
-    activos = seleccionar(elegidos, cuales)
-    ya = {a.simbolo for a in activos}
-    # Lo que está en observación se revisa siempre.
-    activos += [universo[s] for s in observacion if s in universo and s not in ya]
+    temporalidad = TEMPORALIDADES[st.selectbox("Temporalidad", list(TEMPORALIDADES))]
+    activos = elegir_universo("radar")
 
     if st.button(f"📡 Escanear {len(activos)} activos", type="primary", disabled=not activos):
         barra = st.progress(0.0, "Descargando precios. Puede tardar unos minutos.")
@@ -168,7 +199,7 @@ def mostrar_radar(grafico: Callable[[str, str, str], None]) -> None:
     if res is None:
         st.info("Elige lo que quieres revisar y pulsa **Escanear**.")
         return
-    _avisar_faltantes(res)
+    avisar_faltantes(res)
     tabla = res["tabla"]
     if tabla.empty:
         st.warning("No se pudo revisar ningún activo.")
@@ -199,27 +230,20 @@ def mostrar_radar(grafico: Callable[[str, str, str], None]) -> None:
         titulo = OBSERVACION if vista == OBSERVACION else "🔥 Avisos más importantes"
         st.markdown(f"#### {titulo} ({len(primeros)})")
         st.caption("Haz clic en la casilla de una fila para ver su gráfico y su ficha.")
-        _tabla(primeros, base + "_primeros")
+        tabla_con_clic(primeros, base + "_primeros")
         if len(resto):
             nombre = "Más activos en observación" if vista == OBSERVACION else "🔔 Avisos intermedios"
             with st.expander(f"**{nombre} ({len(resto)})**"):
-                _tabla(resto, base + "_resto")
+                tabla_con_clic(resto, base + "_resto")
     if vista != OBSERVACION and len(parte) > len(avisos):
         with st.expander(f"**⚪ Sin avisos ({len(parte) - len(avisos)})**"):
             st.caption("Se revisaron y hoy no tienen nada especial. No significa que sean malos.")
-            _tabla(parte[parte["Candidato"] == ""], base + "_sin")
+            tabla_con_clic(parte[parte["Candidato"] == ""], base + "_sin")
 
     elegido = st.session_state.get("radar_elegido")
-    if elegido in universo:
+    if elegido in cargar_universo():
         st.markdown("---")
-        a = universo[elegido]
-        c1, c2 = st.columns([3, 1])
-        c1.markdown(f"### {a.nombre} ({a.simbolo})")
-        marcado = elegido in observacion
-        c2.button("Quitar de observación" if marcado else "⭐ Poner en observación",
-                  on_click=cambiar_observacion, args=(elegido,))
-        grafico(elegido, a.nombre, res["temporalidad"])
-        mostrar_ficha(elegido)
+        mostrar_detalle(elegido, res["temporalidad"], grafico)
 
 
 # ---------------------------------------------------------------- Ficha

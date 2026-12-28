@@ -1,5 +1,10 @@
 # Cambios
 
+## Módulo 2: extremos, divergencias y trivergencias (diciembre de 2026)
+- Una sola tabla con sobrecompra o sobreventa, divergencia, trivergencia y volumen en varias temporalidades.
+- Usa la lista de activos del módulo 1 y puede partir solo de sus avisos.
+- Las señales contrarias ya no se suman, y avisa qué datos faltaron (antes ponía un RSI de 50).
+
 ## Módulo 1: radar (diciembre de 2026)
 - El "Escáner Cuantitativo General" pasa a ser el "Radar del Mercado": muestra candidatos, no órdenes de compra o venta.
 - Lista nueva: unas 1,000 acciones (con el S&P 500), futuros de índices, ETFs de inteligencia artificial, agrícolas y criptos sin monedas de 1 dólar.

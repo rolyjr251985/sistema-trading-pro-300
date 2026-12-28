@@ -68,7 +68,7 @@ def test_si_yahoo_se_cae_lo_dice(app, yahoo_falso, monkeypatch):
     assert yahoo_falso["llamadas"] <= 3
 
 
-@pytest.mark.parametrize("n", range(1, 7))
+@pytest.mark.parametrize("n", range(2, 7))
 def test_los_demas_modulos_siguen_funcionando(app, n):
     app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[n]).run()
     if app.button:
@@ -88,3 +88,29 @@ def test_los_reportes_vuelven_despues_de_un_fallo(app, yahoo_falso):
     next(b for b in app.button if "Volver a pedir" in b.label).click().run()
     assert not app.exception and "Yahoo no entregó" not in textos(app)
     assert any("Resultado" in d.value for d in app.dataframe)
+
+
+def test_modulo_2(app):
+    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[1]).run()
+    app.multiselect(key="extremos_grupos").set_value(["Futuros de índices", "Agrícolas", "Criptomonedas",
+                                                      "Metales y energía", "ETFs de sectores"]).run()
+    next(b for b in app.button if "Buscar en" in b.label).click().run()
+    assert not app.exception
+    t = app.session_state["extremos"]["tabla"]
+    assert {"RSI 4H", "RSI 1D", "RSI 1S", "Divergencia", "Trivergencia"} <= set(t.columns)
+    assert (t.loc[t["Trivergencia"] != "", "Divergencia"] != "").all()
+    for vista in app.radio(key="extremos_ver").options:
+        app.radio(key="extremos_ver").set_value(vista.rsplit(" (", 1)[0]).run()
+        assert not app.exception
+    orden = (t["Sobrecompra / Sobreventa"].ne("") & t["Hacia"].ne("Mixto")).tolist()
+    assert orden == sorted(orden, reverse=True)  # los extremos van primero
+    app.session_state["extremos_elegido"] = "ES=F"
+    app.run()
+    assert not app.exception and "Futuro S&P 500" in textos(app)
+
+
+def test_modulo_2_parte_de_los_avisos_del_radar(app):
+    escanear(app)
+    avisos = (app.session_state["radar"]["tabla"]["Candidato"] != "").sum()
+    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[1]).run()
+    assert any(b.label == f"⚡ Buscar en {avisos} activos" for b in app.button)

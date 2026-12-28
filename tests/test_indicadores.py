@@ -67,3 +67,35 @@ def test_cambio_del_dia_y_de_la_semana():
     c = pd.Series([100, 101, 102, 103, 104, 110.], index=pd.bdate_range("2026-12-14", periods=6))
     assert ind.cambio_pct(c, 1) == pytest.approx((110 / 104 - 1) * 100)
     assert ind.cambio_pct(c, 7) == pytest.approx(10)
+
+
+def test_mfi_y_macd():
+    sube = velas(range(100, 160))
+    assert ind.mfi(sube).iloc[-1] == 100 and ind.macd(sube["Close"]).iloc[-1] > 0
+    assert np.isnan(ind.mfi(sube.assign(Volume=0.0)).iloc[-1])  # índices sin volumen
+
+
+def test_trivergencia_exige_tres_indicadores():
+    vistos = set()
+    for semilla in range(400):
+        df = velas(azar(200, semilla))
+        d = ind.revisar_temporalidad(df)["divergencia"]
+        if d:
+            assert d["indicadores"][0] == "RSI"
+            assert d["triple"] == (len(d["indicadores"]) >= 3)
+            vistos.add(d["triple"])
+    assert vistos == {True, False}
+
+
+def test_radar_y_modulo_2_ven_la_misma_divergencia():
+    for semilla in range(200):
+        df = velas(azar(200, semilla))
+        d = ind.revisar_temporalidad(df)["divergencia"]
+        assert bool(d) == ("Divergencia" in ind.analizar(df)["motivo"])
+
+
+def test_volumen_relativo():
+    df = velas(azar(60))
+    df.iloc[-1, df.columns.get_loc("Volume")] = 2.5
+    assert ind.volumen_relativo(df) == pytest.approx(2.5)
+    assert ind.volumen_relativo(df.assign(Volume=0.0)) is None
