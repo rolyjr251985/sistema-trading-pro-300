@@ -27,5 +27,16 @@ Diario desde 2017, 20 sesiones después; semanal desde los años 80, 13 semanas 
 
 Ninguna combinación tiene una ventaja demostrada. Lo bajista no se midió con esta regla. Los parámetros se fijaron antes de medir.
 
+## La trampa de José Luis Cava
+Rompe un giro previo, vuelve a entrar y gira con una vela de 0.7 rangos medios o más (`buscar_trampas`). Las distancias se ajustaron para reconocer los ejemplos de su entrevista (S&P 500 de marzo y octubre de 2026, Nasdaq, Bitcoin de octubre de 2025 y petróleo de noviembre de 2026) antes de medir. Mismos plazos que las medias.
+
+| Gráfico | Al alza: subió | Frente a la lista | A la baja: subió | Frente a la lista | Cualquier momento |
+|---|---|---|---|---|---|
+| Diario | 60 % (4,548) | +0.33 % (t +1.5) | 56 % (8,147) | -0.14 % (t -1.1) | 57 % |
+| Semanal | 62 % (5,764) | -0.95 % (t -2.8) | 63 % (10,157) | -0.26 % (t -2.0) | 62 % |
+| Mensual | 67 % (1,088) | -0.53 % (t -2.5) | 64 % (1,623) | -0.52 % (t -1.8) | 66 % |
+
+Trampa al alza en la media de 100 o 200 subiendo: diario 57 % (389), semanal 64 % (1,856), mensual 73 % (135). No probado con su filtro de liquidez en esta versión.
+
 ## Límites
 Solo empresas que existen hoy, así que los resultados salen mejores de lo que fueron. Sin comisiones, sin stops ni salidas.

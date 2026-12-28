@@ -21,7 +21,7 @@ def escanear(app):
 
 
 def textos(app):
-    return " ".join(m.value for m in [*app.markdown, *app.caption, *app.warning, *app.error, *app.success])
+    return " ".join(m.value for m in [*app.markdown, *app.caption, *app.warning, *app.error, *app.success, *app.info])
 
 
 def test_radar_y_ficha(app, yahoo_falso):
@@ -132,6 +132,10 @@ def test_modulo_6_termometro(app):
     for grafico in ("Diario", "Mensual"):
         app.selectbox(key="urgente_grafico").set_value(grafico).run()
         assert not app.exception
+    for buscar in ("Media de 200", "La trampa de Cava"):
+        app.selectbox(key="urgente_media").set_value(buscar).run()
+        assert not app.exception
+    app.selectbox(key="urgente_media").set_value("Media de 100").run()
     app.selectbox(key="urgente_senal").set_value("Con alguna señal").run()
     assert not app.exception
     res = app.session_state["urgente"]

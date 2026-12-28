@@ -33,9 +33,13 @@ def promedio(puntos: Puntos) -> float:
 # ---------------------------------------------------------------- técnico
 def rango_medio(df: pd.DataFrame, n: int = 14) -> float:
     """ATR: cuánto se mueve normalmente en una vela."""
+    return float(rangos(df, n).iloc[-1])
+
+
+def rangos(df: pd.DataFrame, n: int = 14) -> pd.Series:
     antes = df["Close"].shift()
     rango = pd.concat([df["High"] - df["Low"], (df["High"] - antes).abs(), (df["Low"] - antes).abs()], axis=1)
-    return float(rango.max(axis=1).ewm(alpha=1 / n, min_periods=n, adjust=False).mean().iloc[-1])
+    return rango.max(axis=1).ewm(alpha=1 / n, min_periods=n, adjust=False).mean()
 
 
 def niveles(df: pd.DataFrame, velas: int = 200, cuantos: int = 3) -> dict[str, list[float]]:

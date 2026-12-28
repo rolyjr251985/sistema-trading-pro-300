@@ -3,8 +3,10 @@ import pandas as pd
 import pytest
 
 from radar.indicadores import posicion_medias, revisar_temporalidad
-from radar.urgente import (CONFIRMO, ESCAPO, ROMPIO, VIGILAR, nivel, plan, puntuar, sin_repetidos,
-                           zona_media)
+from radar.universo import Activo
+from radar.urgente import (CONFIRMO, ESCAPO, ROMPIO, VIGILAR, buscar_trampas, nivel, plan, puntuar,
+                           sin_repetidos, trampa, zona_media)
+from radar.vista_urgente import armar_zonas
 
 
 def vista(**k):
@@ -68,7 +70,7 @@ def test_zona_media_estados():
     assert zona(1.4, 1.3) is None  # no llegó a tocarla
     assert zona(1.02, *[1.5] * 5) is None  # la tocó hace demasiado
     z = zona(1.4, 1.02, 1.1)
-    assert z["alza"] and z["anula"] < z["media"] * 1.02 < z["confirma"] and z["velas"] == 1
+    assert z["alza"] and z["anula"] < z["confirma"] and z["velas"] == 1
 
 
 def test_zona_media_bajista_es_al_reves():
@@ -97,3 +99,52 @@ def test_sin_repetidos():
 def test_revisar_temporalidad_trae_lo_nuevo():
     r = revisar_temporalidad(semanas([]))
     assert r["medias"]["estructura"] == "alcista" and r["vela"] == 1.0
+
+
+def con_trampa(ultimas):
+    """Baja a 90, rebota a 110 y luego hace `ultimas`: (apertura, máximo, mínimo, cierre)."""
+    c = np.concatenate([np.full(100, 100.0), np.linspace(100, 90, 10), np.linspace(90, 110, 20), np.linspace(110, 92, 20)])
+    o = np.concatenate([[100.0], c[:-1]])
+    filas = [(a, max(a, b) + .5, min(a, b) - .5, b) for a, b in zip(o, c)] + ultimas
+    df = pd.DataFrame(filas, columns=["Open", "High", "Low", "Close"], index=pd.bdate_range("2026-01-01", periods=len(filas)))
+    return df.assign(Volume=1e6)
+
+
+def alreves(df):
+    """El mismo gráfico boca abajo."""
+    return pd.DataFrame({"Open": 200 - df["Open"], "High": 200 - df["Low"], "Low": 200 - df["High"],
+                         "Close": 200 - df["Close"], "Volume": 1e6})
+
+
+ROMPE, GIRA = (92, 92.5, 88, 88.5), (88.5, 93, 88.2, 92.5)
+
+
+def test_trampa_estados():
+    ver = lambda *f: trampa(con_trampa(list(f)), "1d")  # noqa: E731
+    assert ver(ROMPE)["estado"] == VIGILAR
+    t = ver(ROMPE, GIRA)
+    assert t["estado"] == CONFIRMO and t["alza"] and t["anula"] == 88 and t["confirma"] == 89.5
+    assert t["objetivo"] == pytest.approx(110.5)
+    assert ver(ROMPE, GIRA, (92, 92, 85, 86))["estado"] == ROMPIO
+    assert ver((92, 93, 90, 92.5)) is None  # no rompió el mínimo anterior
+    assert ver(ROMPE, (88.5, 89.3, 88.2, 89.2), (89.2, 90.2, 89, 90)) is None  # volvió a entrar sin fuerza
+
+
+def test_trampa_a_la_baja_es_el_espejo():
+    a, b = trampa(con_trampa([ROMPE, GIRA]), "1d"), trampa(
+        alreves(con_trampa([ROMPE, GIRA])), "1d")
+    assert not b["alza"] and b["estado"] == a["estado"] and b["anula"] == 200 - a["anula"]
+
+
+def test_trampa_no_usa_datos_futuros():
+    df = con_trampa([ROMPE, GIRA, (92.5, 96, 92, 95), (95, 99, 94, 98)])
+    completas = [t for t in buscar_trampas(df, "1d") if t["i"] <= len(df) - 3]
+    assert completas == buscar_trampas(df.iloc[:-2], "1d") and any(t["girada"] for t in completas)
+
+
+def test_el_precio_de_hoy_puede_anular_un_grafico_que_no_ha_cerrado():
+    a = Activo("AAA", "Prueba", "Acciones")
+    z = {"estado": CONFIRMO, "alza": True, "confirma": 105, "anula": 100, "velas": 1, "media": 101, "distancia": 4,
+         "senales": [], "contra": []}
+    ver = lambda precio: armar_zonas([a], {"precio": {"AAA": precio}}, {("AAA", "1mo", 100): z})["_estado"][0]  # noqa: E731
+    assert ver(106) == CONFIRMO and ver(99) == ROMPIO

@@ -42,6 +42,7 @@ materias primas y criptomonedas. **Solo informa:** no envía órdenes ni se cone
 ## Módulo 6: Atención urgente
 - Termómetro en `radar/urgente.py`, con velas diarias y semanales. Salen los activos con 3 puntos netos o más y al menos 2 señales distintas, 10 por lado.
 - Medias de 100 y 200 en diario, semanal o mensual (`zona_media`): tendencia marcada que volvió a la media, con señal extra, estado, precio que confirma y precio que anula.
+- La trampa de Cava (`buscar_trampas`): rompe un mínimo o máximo previo y gira con fuerza.
 - Avisa de reportes en 14 días o menos y del clima de la bolsa y de Bitcoin. Los activos gemelos (índice, futuro y ETF) salen una vez.
 - Pruebas históricas en `docs/prueba-termometro.md`. No demostraron una ventaja clara; los puntos no se deben ajustar para mejorarla.
 

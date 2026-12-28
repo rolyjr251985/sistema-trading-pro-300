@@ -15,6 +15,7 @@ RESUMEN = {"Open": "first", "High": "max", "Low": "min", "Close": "last", "Volum
 PEDIDO = {"1h": ("1h", "3mo"), "4h": ("1h", "6mo"), "1d": ("1d", "2y"), "1w": ("1wk", "5y"),
           "1mo": ("1mo", "max")}
 TAMANO_LOTE = 100
+HILOS = 16  # consultas a la vez; con más de 16 casi no se gana tiempo
 # Yahoo entrega los precios de la bolsa con unos 15 minutos de retraso.
 RETRASO = pd.Timedelta(minutes=20)
 
@@ -26,7 +27,7 @@ class ErrorDescarga(RuntimeError):
 def _bajar(simbolos: list[str], intervalo: str, periodo: str) -> pd.DataFrame:
     # Sin ajuste por dividendos, como los gráficos de TradingView por defecto.
     return yf.download(simbolos, period=periodo, interval=intervalo, group_by="ticker",
-                       auto_adjust=False, threads=True, progress=False)
+                       auto_adjust=False, threads=HILOS, progress=False)
 
 
 def _hora_local(df: pd.DataFrame, mercado: str) -> pd.DataFrame:
