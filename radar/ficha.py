@@ -60,7 +60,7 @@ def leer_negocio(estado: pd.DataFrame | None) -> dict:
     fechas = sorted(pd.to_datetime(estado.columns), reverse=True)
     tabla = estado.set_axis(pd.to_datetime(estado.columns), axis=1)
     hace_un_ano = [f for f in fechas if 350 <= (fechas[0] - f).days <= 380]
-    salida = {"trimestre": fechas[0].date()}
+    salida = {"trimestre": fechas[0].date(), "historia": _historia(tabla, fechas)}
     for nombre, fila in (("ventas", "Total Revenue"), ("ganancia", "Net Income")):
         if fila not in tabla.index:
             continue
@@ -71,6 +71,22 @@ def leer_negocio(estado: pd.DataFrame | None) -> dict:
         if hace_un_ano and pd.notna(tabla.at[fila, hace_un_ano[0]]):
             salida[nombre + "_antes"] = float(tabla.at[fila, hace_un_ano[0]])
     return salida
+
+
+def _historia(tabla: pd.DataFrame, fechas: list) -> list[dict]:
+    """Ventas y ganancia de cada trimestre, del más viejo al más nuevo."""
+    def valor(fila, fecha):
+        x = tabla.at[fila, fecha] if fila in tabla.index else None
+        return None if x is None or pd.isna(x) else float(x)
+
+    filas = [{"trimestre": f.date(), "ventas": valor("Total Revenue", f), "ganancia": valor("Net Income", f)}
+             for f in reversed(fechas)]
+    return [x for x in filas if x["ventas"] is not None or x["ganancia"] is not None]
+
+
+def _info_accion(info: dict | None) -> dict:
+    """Con muchas consultas, Yahoo a veces manda solo una parte. Eso cuenta como incompleto."""
+    return info if info and (info.get("sector") or info.get("marketCap")) else {}
 
 
 def evaluar(f: Ficha) -> tuple[str, list[str], list[str]]:
@@ -168,7 +184,7 @@ def cargar_ficha(simbolo: str, tiene_reportes: bool) -> Ficha:
             f.fallos.append(nombre)
         return vacio if valor is None else valor
 
-    f.info = pedir("descripción", lambda: nuevo().info, {})
+    f.info = pedir("descripción", lambda: _info_accion(nuevo().info) if tiene_reportes else nuevo().info, {})
     es_fondo = f.info.get("quoteType") == "ETF"
     if es_fondo:
         f.contenido = pedir("contenido del fondo", lambda: nuevo().funds_data.top_holdings, None, False)

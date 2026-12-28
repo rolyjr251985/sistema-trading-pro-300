@@ -14,10 +14,11 @@ actualizar.olvidar_piezas_viejas()
 from radar import indicadores as ind_radar
 from radar.datos import velas_4h
 from radar.universo import CRIPTOS, seleccionar, tipo_mercado
-from radar.vista import mostrar_ficha, mostrar_radar
+from radar.vista import mostrar_radar
 from radar.vista_clima import mostrar_clima
 from radar.vista_confluencia import mostrar_confluencia
 from radar.vista_extremos import mostrar_extremos
+from radar.vista_informe import mostrar_informe
 
 # =========================================================================
 # CONFIGURACIÓN DE PÁGINA Y ESTILOS VISUALES
@@ -1269,7 +1270,7 @@ def detectar_divergencias(df):
 # =========================================================================
 def mostrar_grafico_institucional(ticker_sym, nombre_activo, intervalo="1d"):
     # Se descarga más historia de la que se dibuja para que la EMA 200 salga bien.
-    periodo_map = {"1h": "6mo", "4h": "1y", "1d": "5y", "1w": "10y"}
+    periodo_map = {"1h": "6mo", "4h": "1y", "1d": "5y", "1w": "10y", "1mo": "max"}
     df = descargar_datos(ticker_sym, intervalo=intervalo, periodo=periodo_map.get(intervalo, "6mo"))
     df_ind = calcular_indicadores(df)
 
@@ -1330,13 +1331,16 @@ def mostrar_grafico_institucional(ticker_sym, nombre_activo, intervalo="1d"):
 # FUNCIÓN DE GRÁFICO CON MEDIAS SIMPLES (MA 20, 40, 100 Y 200) PARA MÓDULO 7
 # =========================================================================
 def mostrar_grafico_ma_urgente(ticker_sym, nombre_activo, intervalo="1d"):
-    periodo_map = {"1d": "1y", "1w": "5y"}
+    # Más historia de la que se dibuja, para que la media de 200 salga completa.
+    periodo_map = {"1h": "6mo", "4h": "1y", "1d": "2y", "1w": "10y", "1mo": "max"}
     df = descargar_datos(ticker_sym, intervalo=intervalo, periodo=periodo_map.get(intervalo, "1y"))
     df_ind = calcular_indicadores(df)
 
     if df_ind is None or df_ind.empty:
         st.warning(f"No se pudieron cargar velas suficientes para {ticker_sym} en {intervalo}.")
         return
+
+    df_ind = df_ind.tail(200)
 
     fig = make_subplots(
         rows=2, cols=1,
@@ -1385,7 +1389,7 @@ modulo = st.sidebar.radio(
         "2. ⚡ Extremos, Divergencias y Trivergencias",
         "3. 🎯 Confluencia de Temporalidades",
         "4. 🌡️ Clima del Mercado y Sentimiento",
-        "5. 🔎 Búsqueda de Activo Individual",
+        "5. 🔎 Informe de un Activo",
         "6. 📈 Opciones & Flujo Institucional (Smart Money)",
         "7. 🚨 Detección de Activos - Atención Urgente"
     ]
@@ -1436,51 +1440,10 @@ elif modulo == "4. 🌡️ Clima del Mercado y Sentimiento":
     mostrar_clima(cnn_info, cripto_info)
 
 # =========================================================================
-# MÓDULO 5: BÚSQUEDA DE ACTIVO INDIVIDUAL
+# MÓDULO 5: INFORME DE UN ACTIVO (radar/vista_informe.py)
 # =========================================================================
-elif modulo == "5. 🔎 Búsqueda de Activo Individual":
-    st.subheader("🔎 Análisis Profundo de Activo Individual")
-    col_s1, col_s2 = st.columns([2, 1])
-    with col_s1:
-        ticker_input = st.text_input("Escribe el Ticker (ej. NVDA, SPY, QQQ, IWM, GLD, SLV, GC=F, BTC-USD):", value="NVDA").strip().upper()
-    with col_s2:
-        tf_m5 = st.selectbox("Temporalidad Gráfico:", ["1h", "4h", "1d", "1w"], index=2)
-
-    if ticker_input:
-        tk_obj = yf.Ticker(ticker_input)
-        try:
-            info = tk_obj.info
-        except Exception:
-            info = {}
-
-        nombre_ind = info.get("shortName", diccionario_activos.get(ticker_input, ticker_input))
-        precio_ind = info.get("currentPrice", info.get("regularMarketPrice", 0))
-        mcap = info.get("marketCap", 0)
-
-        m1, m2, m3 = st.columns(3)
-        m1.metric("Activo", nombre_ind)
-        m2.metric("Precio Actual", f"${precio_ind:,.2f}" if precio_ind else "N/D")
-        m3.metric("Capitalización", f"${mcap:,.0f}" if mcap else "N/D")
-
-        filas_tf = []
-        for tf_item in ["1h", "4h", "1d", "1w"]:
-            d_tmp = calcular_indicadores(descargar_datos(ticker_input, tf_item, "3mo"))
-            if d_tmp is not None and not d_tmp.empty:
-                r_tmp = extraer_valor_seguro(d_tmp["RSI"])
-                dv, tv, sn = detectar_divergencias(d_tmp)
-                filas_tf.append({
-                    "Temporalidad": tf_item.upper(),
-                    "RSI (14)": round(r_tmp, 2),
-                    "Divergencia": dv,
-                    "Trivergencia": tv,
-                    "Señal": sn
-                })
-        if filas_tf:
-            st.dataframe(pd.DataFrame(filas_tf), width="stretch")
-
-        mostrar_grafico_institucional(ticker_input, nombre_ind, intervalo=tf_m5)
-
-        mostrar_ficha(ticker_input)
+elif modulo == "5. 🔎 Informe de un Activo":
+    mostrar_informe(mostrar_grafico_institucional, mostrar_grafico_ma_urgente, cnn_info, cripto_info)
 
 # =========================================================================
 # MÓDULO 6: ESCÁNER PRÁCTICO DE OPCIONES (ACCIONES & ETFs EN 4H, 1D Y 1W)

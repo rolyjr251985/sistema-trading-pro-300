@@ -70,7 +70,7 @@ def test_si_yahoo_se_cae_lo_dice(app, yahoo_falso, monkeypatch):
     assert yahoo_falso["llamadas"] <= 3
 
 
-@pytest.mark.parametrize("n", range(3, 7))
+@pytest.mark.parametrize("n", [3, 5, 6])
 def test_los_demas_modulos_siguen_funcionando(app, n):
     app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[n]).run()
     if app.button:
@@ -176,3 +176,25 @@ def test_modulo_4_con_todas_las_fuentes(app, monkeypatch):
     assert "muy compradores en Bitcoin" in textos(app)
     assert "A qué prestar atención hoy" in textos(app) and "Cuidado con" in textos(app)
     assert any("M2 global" in str(d.value) for d in app.dataframe)
+
+
+@pytest.mark.parametrize("simbolo, tf", [("NVDA", "1d"), ("BTC-USD", "1mo"), ("GC=F", "4h"), ("NOLISTA", "1w")])
+def test_modulo_5(app, simbolo, tf):
+    # De una sola vez: AppTest no sabe leer un símbolo escrito a mano que no está en la lista.
+    app.session_state["informe_activo"] = simbolo
+    app.session_state["informe_tf"] = tf
+    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[4]).run()
+    assert not app.exception
+    t = textos(app)
+    for parte in ("Análisis técnico", "Análisis fundamental", "expertos", "Sentimiento", "noticias", "Conclusión",
+                  "Titular (de) prueba", simbolo):
+        assert parte in t
+    if simbolo == "NVDA":
+        assert "Fabrica" not in t and "S&P 500, Nasdaq 100, Dow Jones" in t and "Últimos reportes" in t
+        assert "De 36 analistas, 30 dicen comprar" in t
+
+
+def test_modulo_5_simbolo_que_no_existe(app, yahoo_falso):
+    yahoo_falso["caido"] = True
+    app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[4]).run()
+    assert not app.exception and "no entregó precios" in textos(app)

@@ -1,5 +1,11 @@
 # Cambios
 
+## Módulo 5: informe completo de un activo (diciembre de 2026)
+- Búsqueda por nombre, temporalidad mensual, medias de 20, 40, 100 y 200, y niveles importantes.
+- Análisis técnico, fundamental, de expertos, de sentimiento y noticias, con una conclusión.
+- La ficha muestra a qué se dedica la empresa, en qué índices está y sus ventas por trimestre.
+- Usa las mismas reglas de divergencias que los módulos 2 y 3.
+
 ## Módulo 4: clima del mercado y sentimiento (diciembre de 2026)
 - Compradores contra vendedores con posiciones reales en futuros y opciones, leídas con opinión contraria.
 - Avisos de "ojo, puede pasar esto" con VIX, dólar, petróleo, oro, bonos y amplitud del mercado.

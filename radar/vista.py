@@ -6,12 +6,13 @@ from datetime import date
 from typing import Callable, Iterator
 
 import pandas as pd
+import plotly.graph_objects as go
 import streamlit as st
 
 from . import datos, indicadores
 from .ficha import AVISO_REPORTE_DIAS, Ficha, cargar_ficha, evaluar
-from .universo import (ACCIONES, OPCIONES_ACCIONES, Activo, cargar_universo, grupos,
-                       seleccionar, tipo_mercado)
+from .universo import (ACCIONES, FECHA_INDICES, OPCIONES_ACCIONES, Activo, a_que_se_dedica,
+                       cargar_universo, grupos, indices_de, seleccionar, tipo_mercado)
 
 OBSERVACION = "⭐ En observación"
 VOLUMEN_MINIMO = 10_000_000  # dólares por día; solo se aplica a las acciones
@@ -322,6 +323,8 @@ def mostrar_ficha(simbolo: str) -> None:
         st.write(f"Empresa del sector **{activo.sector}**.{pais}")
     elif not f.info.get("longBusinessSummary"):
         st.write("Sin descripción.")
+    if tiene_reportes and f.info.get("quoteType") != "ETF":
+        _datos_empresa(simbolo, f.info)
     if f.info.get("longBusinessSummary"):
         with st.expander("Descripción completa de Yahoo Finance (en inglés)"):
             st.write(f.info["longBusinessSummary"])
@@ -341,6 +344,38 @@ def mostrar_ficha(simbolo: str) -> None:
         st.write(f"**Opciones:** sí tiene. Próximo vencimiento: {f.opciones[0]}.")
     elif (tiene_reportes or es_fondo) and "opciones" not in f.fallos and f.info:
         st.write("**Opciones:** Yahoo no muestra opciones para este activo.")
+
+
+def _datos_empresa(simbolo: str, info: dict) -> None:
+    industria, empleados, valor = info.get("industry"), info.get("fullTimeEmployees"), info.get("marketCap")
+    lineas = []
+    if industria:
+        lineas.append(f"**A qué se dedica:** {a_que_se_dedica(industria)}")
+    indices = indices_de(simbolo)
+    lineas.append("**Índices:** " + (", ".join(indices) if indices else
+                                     "no está en el S&P 500, el Nasdaq 100 ni el Dow Jones"))
+    if valor:
+        lineas.append(f"**Vale en bolsa:** {_dinero(valor, info.get('currency') or '')}")
+    if empleados:
+        lineas.append(f"**Empleados:** {empleados:,}")
+    st.markdown("\n".join(f"- {x}" for x in lineas))
+    st.caption(f"Nasdaq 100 y Dow Jones revisados el {FECHA_INDICES}.")
+
+
+def _grafico_ventas(f: Ficha) -> None:
+    h = f.negocio.get("historia") or []
+    if len(h) < 2:
+        return
+    fig = go.Figure()
+    for clave, nombre, tono in (("ventas", "Ventas", "#4aa3df"), ("ganancia", "Ganancia", "#58b368")):
+        fig.add_trace(go.Bar(x=[f"{x['trimestre']:%m/%Y}" for x in h], name=nombre, marker_color=tono,
+                             y=[None if x[clave] is None else x[clave] / 1e6 for x in h],
+                             hovertemplate="%{x}: %{y:,.0f} millones<extra>" + nombre + "</extra>"))
+    fig.update_layout(barmode="group", height=280, template="plotly_dark", margin=dict(l=10, r=10, t=30, b=10),
+                      legend=dict(orientation="h", y=1.02, yanchor="bottom"),
+                      xaxis=dict(type="category"), yaxis=dict(title=f"Millones {f.info.get('financialCurrency') or ''}"))
+    st.markdown("**Ventas y ganancia por trimestre**")
+    st.plotly_chart(fig, width="stretch", key=f"ventas_{f.simbolo}")
 
 
 def _mostrar_reportes(f: Ficha) -> None:
@@ -375,6 +410,7 @@ def _mostrar_reportes(f: Ficha) -> None:
         st.caption(f"Trimestre que terminó el {f.negocio['trimestre']:%d/%m/%Y}")
     _linea_negocio(f, "ventas", "Ventas", moneda)
     _linea_negocio(f, "ganancia", "Ganancia", moneda)
+    _grafico_ventas(f)
     deuda, efectivo = f.info.get("totalDebt"), f.info.get("totalCash")
     st.write(f"**Deuda:** {_dinero(deuda, moneda) if deuda is not None else 'sin datos'}. "
              f"**Efectivo:** {_dinero(efectivo, moneda) if efectivo is not None else 'sin datos'}.")

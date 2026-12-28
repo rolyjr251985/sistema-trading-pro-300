@@ -9,7 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import actualizar  # noqa: E402, F401  Antes que radar: al cargarse, olvida las piezas de radar.
 
-VELAS = {"3mo": 63, "6mo": 125, "1y": 252, "2y": 504, "5y": 1260, "10y": 2520, "1mo": 21}
+VELAS = {"max": 6300, "3mo": 63, "6mo": 125, "1y": 252, "2y": 504, "5y": 1260, "10y": 2520, "1mo": 21}
 
 
 def velas_falsas(simbolo, period, interval):
@@ -19,6 +19,8 @@ def velas_falsas(simbolo, period, interval):
         dias = pd.bdate_range(end=fin, periods=VELAS[period])
         idx = pd.DatetimeIndex([d + pd.Timedelta(hours=h, minutes=30) for d in dias
                                 for h in range(9, 16)]).tz_localize("America/New_York").tz_convert("UTC")
+    elif interval == "1mo":
+        idx = pd.date_range(end=fin, periods=VELAS[period] // 21, freq="MS")
     elif interval == "1wk":
         idx = pd.date_range(end=fin, periods=VELAS[period] // 5, freq="W-MON")
     else:
@@ -40,6 +42,10 @@ class TickerFalso:
 
     def get_earnings_dates(self, limit=12):
         return None
+
+    recommendations = pd.DataFrame({"strongBuy": [10], "buy": [20], "hold": [5], "sell": [1], "strongSell": [0]})
+    upgrades_downgrades = None
+    eps_revisions = pd.DataFrame({"upLast30days": [9], "downLast30days": [2]}, index=["0y"])
 
     def __init__(self, simbolo):
         trimestres = pd.to_datetime(["2025-12-31", "2026-03-31", "2026-06-30", "2026-09-30"])
@@ -71,11 +77,18 @@ def yahoo_falso(monkeypatch):
                           if t not in estado["faltan"]}, axis=1) if not isinstance(tickers, str) \
             else velas_falsas(tickers, period, interval)
 
+    class Busqueda:
+        def __init__(self, simbolo, **_):
+            self.news = [{"title": "Titular [de] prueba", "publisher": "Medio", "link": "https://example.com/a",
+                          "providerPublishTime": pd.Timestamp.now().timestamp() - 3600,
+                          "relatedTickers": [simbolo]}]
+
     def sin_red(*_, **__):
         raise requests.ConnectionError
 
     monkeypatch.setattr(yf, "download", download)
     monkeypatch.setattr(yf, "Ticker", TickerFalso)
+    monkeypatch.setattr(yf, "Search", Busqueda)
     monkeypatch.setattr(TickerFalso, "rechazos", 0)
     monkeypatch.setattr("radar.ficha.sleep", lambda _: None)
     monkeypatch.setattr("radar.sentimiento.sleep", lambda _: None)

@@ -33,11 +33,17 @@ materias primas y criptomonedas. **Solo informa:** no envía órdenes ni se cone
 - Fuentes gratis: Yahoo, CNN, Alternative.me, CFTC (semanal), Kraken, FRED, Banco Central Europeo y Eastmoney (China, no oficial). Si una no responde, la pantalla lo dice.
 - Los umbrales de los avisos son reglas generales. Falta probarlos con datos históricos.
 
+## Módulo 5: Informe de un activo
+- Se busca por nombre o símbolo, de 1 hora a mensual. Reglas en `radar/informe.py`: cada punto vale +1, 0 o -1.
+- Técnico: medias simples de 20, 40, 100 y 200, RSI, Squeeze, MACD, divergencias, temporalidad mayor y relación entre lo que se arriesga y la resistencia.
+- Conclusión: "se cumplen las condiciones" solo si el técnico es favorable y no hay avisos en contra (muy comprado, resistencia cercana, empresa débil, sentimiento en contra o reporte próximo). No está probada con datos históricos.
+- `data/indices.csv` (Nasdaq 100 y Dow Jones) se revisa a mano; `data/industrias.csv` traduce las industrias.
+
 ## Carpetas
 | Ruta | Contenido |
 |---|---|
-| `app.py` | Pantalla principal y módulos 5 a 7 |
-| `radar/` | Módulos 1 a 4, y ficha de cada activo |
+| `app.py` | Pantalla principal y módulos 6 y 7 |
+| `radar/` | Módulos 1 a 5, y ficha de cada activo |
 | `data/` | Listas de activos y descripciones en español |
 | `scripts/actualizar_universo.py` | Actualiza la lista de acciones |
 | `tests/` | Pruebas automáticas, con precios falsos |

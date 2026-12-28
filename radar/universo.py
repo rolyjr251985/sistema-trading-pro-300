@@ -94,3 +94,31 @@ def seleccionar(grupos_elegidos: list[str], acciones: str = "500") -> list[Activ
                 del_grupo = del_grupo[:500]
         salida += del_grupo
     return salida
+
+
+FECHA_INDICES = "21/12/2026"  # última revisión a mano de data/indices.csv
+
+
+@lru_cache(maxsize=1)
+def _indices() -> dict[str, list[str]]:
+    salida: dict[str, list[str]] = {}
+    for f in _leer("indices.csv", ",").itertuples():
+        salida.setdefault(f.simbolo, []).append(f.indice)
+    return salida
+
+
+def indices_de(simbolo: str) -> list[str]:
+    """Índices principales de EE. UU. en los que está la acción."""
+    a = cargar_universo().get(simbolo)
+    return (["S&P 500"] if a and a.sp500 else []) + _indices().get(simbolo, [])
+
+
+@lru_cache(maxsize=1)
+def _industrias() -> dict[str, str]:
+    t = _leer("industrias.csv", "|")
+    return dict(zip(t["industria"], t["en_espanol"]))
+
+
+def a_que_se_dedica(industria: str) -> str:
+    """Industria de Yahoo en español sencillo, o tal cual si no está traducida."""
+    return _industrias().get(industria, industria)
